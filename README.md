@@ -1,0 +1,51 @@
+# Event Ticket Booking System
+
+Project foundation for the Incubyte TDD Kata. Business features will be added on feature branches using Red-Green-Refactor.
+
+## Local setup
+
+Requirements: Java 21, Docker with Compose, and Node.js 22 with npm.
+
+```sh
+cp .env.example .env
+docker compose up -d --wait
+```
+
+PostgreSQL is available on `localhost:5432`, Redis on `localhost:6379`, and Mailpit's SMTP server on `localhost:1025`. Open Mailpit at <http://localhost:8025> to inspect local email. The services are bound to the local machine. If port 5432 is already in use, set `DB_PORT` to a free port (for example `55432`) in `.env` before starting Compose; the backend will use the same value when you load `.env`.
+
+In a shell where you start the backend, load the local environment values and run Maven:
+
+```sh
+set -a
+. ./.env
+set +a
+cd backend
+./mvnw spring-boot:run
+```
+
+In a second shell, start the frontend:
+
+```sh
+cd frontend
+npm ci
+npm run dev
+```
+
+The Vite development URL is printed by the command (normally <http://localhost:5173>). The app currently shows only a foundation shell.
+
+## Verification
+
+```sh
+cd backend && ./mvnw verify
+cd ../frontend && npm ci && npm run lint && npm test && npm run build
+```
+
+JaCoCo writes backend coverage to `backend/target/site/jacoco/index.html` after `verify`. The backend integration test uses Testcontainers, so Docker must be running. Stop local services with `docker compose down` from the repository root; this retains the PostgreSQL volume.
+
+## Configuration
+
+The backend reads database, Redis, and SMTP settings from the environment variables in `.env.example`; `application.properties` provides matching local defaults. Do not use the sample database password outside local development. Mailpit is for local email inspection only. The frontend has no API client or business functionality yet.
+
+## My AI Usage
+
+The required detailed section and original session records will be added as part of delivery documentation, based on actual work performed. Every AI-assisted commit must carry the required co-author trailer.
