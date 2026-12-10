@@ -1,5 +1,6 @@
 package com.ticketbooking.auth;
 
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.oauth2.jose.jws.MacAlgorithm;
 import org.springframework.security.oauth2.jwt.JwsHeader;
 import org.springframework.security.oauth2.jwt.JwtClaimsSet;
@@ -16,9 +17,13 @@ class TokenService {
     private final JwtEncoder encoder;
     private final Duration lifetime;
 
-    TokenService(JwtEncoder encoder) {
+    TokenService(JwtEncoder encoder,
+                 @Value("${security.jwt.access-token-lifetime:PT30M}") String configuredLifetime) {
         this.encoder = encoder;
-        this.lifetime = Duration.ofMinutes(30);
+        this.lifetime = Duration.parse(configuredLifetime);
+        if (lifetime.compareTo(Duration.ofSeconds(1)) < 0) {
+            throw new IllegalArgumentException("Access token lifetime must be at least one second");
+        }
     }
 
     LoginResponse issue(UserAccount user) {

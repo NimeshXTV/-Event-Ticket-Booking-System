@@ -47,6 +47,8 @@ JaCoCo writes backend coverage to `backend/target/site/jacoco/index.html` after 
 
 The backend reads database, Redis, and SMTP settings from the environment variables in `.env.example`; `application.properties` provides matching local defaults. Do not use the sample database password outside local development. Mailpit is for local email inspection only. The frontend has no API client or business functionality yet.
 
+Set `JWT_SECRET` to a fresh base64-encoded 32-byte value before starting the backend (for example, generate one with `openssl rand -base64 32`). `JWT_ACCESS_TOKEN_LIFETIME` accepts an ISO-8601 duration such as `PT30M` and defaults to 30 minutes.
+
 ## My AI Usage
 
 The required detailed section and original session records will be added as part of delivery documentation, based on actual work performed. Every AI-assisted commit must carry the required co-author trailer.
