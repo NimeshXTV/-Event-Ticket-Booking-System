@@ -8,6 +8,7 @@ Requirements: Java 21, Docker with Compose, and Node.js 22 with npm.
 
 ```sh
 cp .env.example .env
+# Set JWT_SECRET in .env to the output of: openssl rand -base64 32
 docker compose up -d --wait
 ```
 
@@ -45,6 +46,10 @@ JaCoCo writes backend coverage to `backend/target/site/jacoco/index.html` after 
 ## Configuration
 
 The backend reads database, Redis, and SMTP settings from the environment variables in `.env.example`; `application.properties` provides matching local defaults. Do not use the sample database password outside local development. Mailpit is for local email inspection only. The frontend has no API client or business functionality yet.
+
+Set `JWT_SECRET` to a fresh base64-encoded 32-byte value before starting the backend (for example, generate one with `openssl rand -base64 32`). `JWT_ACCESS_TOKEN_LIFETIME` accepts an ISO-8601 duration such as `PT30M` and defaults to 30 minutes.
+
+To provision the first administrator, set `ADMIN_PROVISIONING_ENABLED=true` and provide `ADMIN_NAME`, `ADMIN_EMAIL`, and a strong `ADMIN_PASSWORD` in the environment before starting the backend. Provisioning creates the admin once and does not change an existing account or reset its password on later starts. Keep these values out of Git and disable provisioning after bootstrap.
 
 ## My AI Usage
 
