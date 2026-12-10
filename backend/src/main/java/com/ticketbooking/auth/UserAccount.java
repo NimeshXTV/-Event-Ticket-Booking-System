@@ -40,10 +40,18 @@ class UserAccount {
     }
 
     UserAccount(String name, String email, String passwordHash) {
+        this(name, email, passwordHash, UserRole.USER);
+    }
+
+    private UserAccount(String name, String email, String passwordHash, UserRole role) {
         this.name = name;
         this.email = email;
         this.passwordHash = passwordHash;
-        this.role = UserRole.USER;
+        this.role = role;
+    }
+
+    static UserAccount admin(String name, String email, String passwordHash) {
+        return new UserAccount(name, email, passwordHash, UserRole.ADMIN);
     }
 
     @PrePersist

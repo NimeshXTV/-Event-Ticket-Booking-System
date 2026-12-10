@@ -49,6 +49,8 @@ The backend reads database, Redis, and SMTP settings from the environment variab
 
 Set `JWT_SECRET` to a fresh base64-encoded 32-byte value before starting the backend (for example, generate one with `openssl rand -base64 32`). `JWT_ACCESS_TOKEN_LIFETIME` accepts an ISO-8601 duration such as `PT30M` and defaults to 30 minutes.
 
+To provision the first administrator, set `ADMIN_PROVISIONING_ENABLED=true` and provide `ADMIN_NAME`, `ADMIN_EMAIL`, and a strong `ADMIN_PASSWORD` in the environment before starting the backend. Provisioning creates the admin once and does not change an existing account or reset its password on later starts. Keep these values out of Git and disable provisioning after bootstrap.
+
 ## My AI Usage
 
 The required detailed section and original session records will be added as part of delivery documentation, based on actual work performed. Every AI-assisted commit must carry the required co-author trailer.
