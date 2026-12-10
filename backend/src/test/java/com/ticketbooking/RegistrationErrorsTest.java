@@ -6,14 +6,18 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.context.annotation.Import;
 import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.test.web.servlet.MockMvc;
 
 import java.util.List;
+import java.time.OffsetDateTime;
+import java.time.ZoneOffset;
 import java.util.UUID;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.Executors;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.springframework.http.MediaType.APPLICATION_JSON;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
@@ -93,6 +97,19 @@ class RegistrationErrorsTest {
         assertThat(jdbcTemplate.queryForObject(
                 "select count(*) from users where email = ?", Long.class, email))
                 .isEqualTo(1L);
+    }
+
+    @Test
+    void databaseRejectsEmailDuplicatesRegardlessOfCase() {
+        String email = "database-" + UUID.randomUUID() + "@example.com";
+        jdbcTemplate.update(
+                "insert into users (name, email, password_hash, role, created_at) values (?, ?, ?, ?, ?)",
+                "Alice", email, "test-only-hash", "USER", OffsetDateTime.now(ZoneOffset.UTC));
+
+        assertThatThrownBy(() -> jdbcTemplate.update(
+                "insert into users (name, email, password_hash, role, created_at) values (?, ?, ?, ?, ?)",
+                "Other", email.toUpperCase(), "test-only-hash", "USER", OffsetDateTime.now(ZoneOffset.UTC)))
+                .isInstanceOf(DataIntegrityViolationException.class);
     }
 
     private int registerWhenReleased(CountDownLatch start, String email) throws Exception {
