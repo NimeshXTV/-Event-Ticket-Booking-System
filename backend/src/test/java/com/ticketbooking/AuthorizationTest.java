@@ -11,6 +11,7 @@ import org.springframework.security.oauth2.jwt.JwtClaimsSet;
 import org.springframework.security.oauth2.jwt.JwtEncoder;
 import org.springframework.security.oauth2.jwt.JwtEncoderParameters;
 import org.springframework.test.web.servlet.MockMvc;
+import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -18,6 +19,8 @@ import java.time.Instant;
 
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
 
 @Import({TestcontainersConfiguration.class, AuthorizationTest.ProbeController.class})
 @SpringBootTest
@@ -30,7 +33,9 @@ class AuthorizationTest {
     @Test
     void protectedEndpointRequiresAValidNonExpiredBearerToken() throws Exception {
         mockMvc.perform(get("/api/test/protected"))
-                .andExpect(status().isUnauthorized());
+                .andExpect(status().isUnauthorized())
+                .andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_PROBLEM_JSON))
+                .andExpect(jsonPath("$.status").value(401));
         mockMvc.perform(get("/api/test/protected")
                         .header("Authorization", "Bearer " + token("USER", Instant.now().plusSeconds(300))))
                 .andExpect(status().isOk());
@@ -51,7 +56,9 @@ class AuthorizationTest {
     void userRoleIsForbiddenFromAdminEndpointButAdminRoleIsAllowed() throws Exception {
         mockMvc.perform(get("/api/admin/probe")
                         .header("Authorization", "Bearer " + token("USER", Instant.now().plusSeconds(300))))
-                .andExpect(status().isForbidden());
+                .andExpect(status().isForbidden())
+                .andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_PROBLEM_JSON))
+                .andExpect(jsonPath("$.status").value(403));
         mockMvc.perform(get("/api/admin/probe")
                         .header("Authorization", "Bearer " + token("ADMIN", Instant.now().plusSeconds(300))))
                 .andExpect(status().isOk());
