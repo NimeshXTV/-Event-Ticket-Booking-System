@@ -57,6 +57,20 @@ class AuthorizationTest {
                 .andExpect(status().isOk());
     }
 
+    @Test
+    void signedTokenWithoutExpirationIsRejected() throws Exception {
+        JwtClaimsSet claims = JwtClaimsSet.builder()
+                .subject("123")
+                .issuedAt(Instant.now())
+                .claim("role", "USER")
+                .build();
+        String token = encoder.encode(JwtEncoderParameters.from(
+                JwsHeader.with(MacAlgorithm.HS256).build(), claims)).getTokenValue();
+        mockMvc.perform(get("/api/test/protected")
+                        .header("Authorization", "Bearer " + token))
+                .andExpect(status().isUnauthorized());
+    }
+
     private String token(String role, Instant expiresAt) {
         JwtClaimsSet claims = JwtClaimsSet.builder()
                 .subject("123")
