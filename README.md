@@ -8,6 +8,7 @@ Requirements: Java 21, Docker with Compose, and Node.js 22 with npm.
 
 ```sh
 cp .env.example .env
+# Set JWT_SECRET in .env to the output of: openssl rand -base64 32
 docker compose up -d --wait
 ```
 
