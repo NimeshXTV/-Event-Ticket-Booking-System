@@ -30,8 +30,9 @@ const date = (value: string) => `${new Intl.DateTimeFormat('en-GB', {
   timeZone: 'UTC', day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
 }).format(new Date(value))} UTC`
 const toInstant = (local: string) => `${local}:00Z`
+const toLocal = (instant: string) => new Date(instant).toISOString().slice(0, 16)
 
-function validate(values: EventFormValues): EventFormErrors {
+function validate(values: EventFormValues, withCapacity: boolean): EventFormErrors {
   const errors: EventFormErrors = {}
   const text = (key: keyof EventFormValues, label: string, max: number) => {
     const value = values[key].trim()
@@ -48,8 +49,8 @@ function validate(values: EventFormValues): EventFormErrors {
   if (!ticketPrice) errors.ticketPrice = 'Ticket price is required.'
   else if (!/^\d{1,10}(\.\d{1,2})?$/.test(ticketPrice)) errors.ticketPrice = 'Enter a non-negative price with at most two decimal places.'
   const capacity = values.totalCapacity.trim()
-  if (!capacity) errors.totalCapacity = 'Capacity is required.'
-  else if (!/^\d+$/.test(capacity) || Number(capacity) < 1 || Number(capacity) > MAX_CAPACITY) {
+  if (withCapacity && !capacity) errors.totalCapacity = 'Capacity is required.'
+  else if (withCapacity && (!/^\d+$/.test(capacity) || Number(capacity) < 1 || Number(capacity) > MAX_CAPACITY)) {
     errors.totalCapacity = `Capacity must be a whole number from 1 to ${MAX_CAPACITY}.`
   }
   if (values.coverImageUrl.trim().length > 2048) errors.coverImageUrl = 'Cover image URL must be at most 2048 characters.'
@@ -69,9 +70,18 @@ function Field({ id, label, value, error, onChange, ...input }: {
   </div>
 }
 
-function CreateEventForm({ onClose, onCreated }: { onClose: () => void; onCreated: (event: AdminEvent) => void }) {
+type FormMode = { kind: 'create' } | { kind: 'edit'; event: AdminEvent }
+
+const initialValues = (mode: FormMode): EventFormValues => mode.kind === 'create' ? emptyForm : {
+  eventCode: mode.event.eventCode, name: mode.event.name, venue: mode.event.venue, category: mode.event.category,
+  startsAt: toLocal(mode.event.startsAt), ticketPrice: mode.event.ticketPrice.toFixed(2), totalCapacity: '',
+  coverImageUrl: mode.event.coverImageUrl ?? '',
+}
+
+function EventForm({ mode, onClose, onSaved }: { mode: FormMode; onClose: () => void; onSaved: (event: AdminEvent) => void }) {
   const { request } = useAuth()
-  const [values, setValues] = useState(emptyForm)
+  const [initial] = useState(() => initialValues(mode))
+  const [values, setValues] = useState(initial)
   const [errors, setErrors] = useState<EventFormErrors>({})
   const [serverError, setServerError] = useState('')
   const [pending, setPending] = useState(false)
@@ -81,29 +91,36 @@ function CreateEventForm({ onClose, onCreated }: { onClose: () => void; onCreate
   const submit = async (submitEvent: FormEvent) => {
     submitEvent.preventDefault()
     if (inFlight.current) return
-    const found = validate(values)
+    const found = validate(values, mode.kind === 'create')
     setErrors(found)
     if (Object.keys(found).length) return
     inFlight.current = true
     setPending(true)
     setServerError('')
     try {
-      const created = await request<AdminEvent>('/api/events', { method: 'POST', body: JSON.stringify({
-        eventCode: values.eventCode.trim(), name: values.name.trim(), venue: values.venue.trim(),
-        category: values.category.trim(), startsAt: toInstant(values.startsAt), ticketPrice: Number(values.ticketPrice.trim()),
-        totalCapacity: Number(values.totalCapacity.trim()), coverImageUrl: values.coverImageUrl.trim() || null,
-      }) })
-      onCreated(created)
+      const details = {
+        eventCode: values.eventCode.trim(), name: values.name.trim(), venue: values.venue.trim(), category: values.category.trim(),
+        startsAt: mode.kind === 'edit' && values.startsAt === initial.startsAt ? mode.event.startsAt : toInstant(values.startsAt),
+        ticketPrice: Number(values.ticketPrice.trim()),
+      }
+      const saved = mode.kind === 'create'
+        ? await request<AdminEvent>('/api/events', { method: 'POST', body: JSON.stringify({
+          ...details, totalCapacity: Number(values.totalCapacity.trim()), coverImageUrl: values.coverImageUrl.trim() || null,
+        }) })
+        : await request<AdminEvent>(`/api/events/${mode.event.id}`, { method: 'PUT', body: JSON.stringify({
+          ...details, coverImageUrl: values.coverImageUrl.trim() || null,
+        }) })
+      onSaved(saved)
     } catch (cause) {
-      setServerError(cause instanceof Error ? cause.message : 'Could not create event.')
+      setServerError(cause instanceof Error ? cause.message : 'Could not save event.')
     } finally {
       inFlight.current = false
       setPending(false)
     }
   }
 
-  return <form className="admin-form" onSubmit={submit} noValidate aria-labelledby="admin-create-title">
-    <h2 id="admin-create-title">New event</h2>
+  return <form className="admin-form" onSubmit={submit} noValidate aria-labelledby="admin-form-title">
+    <h2 id="admin-form-title">{mode.kind === 'create' ? 'New event' : `Edit ${mode.event.eventCode}`}</h2>
     {serverError && <p className="form-alert" role="alert">{serverError}</p>}
     <div className="admin-form-grid">
       <Field id="eventCode" label="Event code" value={values.eventCode} error={errors.eventCode} onChange={set('eventCode')} autoFocus />
@@ -112,12 +129,12 @@ function CreateEventForm({ onClose, onCreated }: { onClose: () => void; onCreate
       <Field id="category" label="Category" value={values.category} error={errors.category} onChange={set('category')} />
       <Field id="startsAt" label="Starts at (UTC)" type="datetime-local" value={values.startsAt} error={errors.startsAt} onChange={set('startsAt')} />
       <Field id="ticketPrice" label="Ticket price (INR)" inputMode="decimal" value={values.ticketPrice} error={errors.ticketPrice} onChange={set('ticketPrice')} />
-      <Field id="totalCapacity" label="Initial capacity" inputMode="numeric" value={values.totalCapacity} error={errors.totalCapacity} onChange={set('totalCapacity')} />
+      {mode.kind === 'create' && <Field id="totalCapacity" label="Initial capacity" inputMode="numeric" value={values.totalCapacity} error={errors.totalCapacity} onChange={set('totalCapacity')} />}
       <Field id="coverImageUrl" label="Cover image URL (optional)" inputMode="url" value={values.coverImageUrl} error={errors.coverImageUrl} onChange={set('coverImageUrl')} />
     </div>
     <div className="booking-actions">
       <button type="button" className="catalog-clear" onClick={onClose}>Cancel</button>
-      <button type="submit" className="event-book-button" disabled={pending}>{pending ? 'Creating…' : 'Create event'}</button>
+      <button type="submit" className="event-book-button" disabled={pending}>{mode.kind === 'create' ? (pending ? 'Creating…' : 'Create event') : (pending ? 'Saving…' : 'Save changes')}</button>
     </div>
   </form>
 }
@@ -126,16 +143,19 @@ export function AdminEventsPage() {
   const { request } = useAuth()
   const queryClient = useQueryClient()
   const [page, setPage] = useState(0)
-  const [creating, setCreating] = useState(false)
+  const [form, setForm] = useState<FormMode | null>(null)
   const [announcement, setAnnouncement] = useState('')
   const newButton = useRef<HTMLButtonElement>(null)
+  const formTrigger = useRef<HTMLButtonElement | null>(null)
   const events = useQuery({ queryKey: ['events', 'admin', page],
     queryFn: () => request<AdminEventPage>(`/api/events?page=${page}&size=20&sortBy=startsAt&direction=asc`) })
 
-  const closeForm = () => { setCreating(false); newButton.current?.focus() }
-  const created = (event: AdminEvent) => {
+  const openForm = (mode: FormMode, trigger: HTMLButtonElement) => { formTrigger.current = trigger; setForm(mode) }
+  const closeForm = () => { setForm(null); formTrigger.current?.focus() }
+  const saved = (event: AdminEvent) => {
+    const verb = form?.kind === 'edit' ? 'updated' : 'created'
     closeForm()
-    setAnnouncement(`Event ${event.eventCode} created.`)
+    setAnnouncement(`Event ${event.eventCode} ${verb}.`)
     void queryClient.invalidateQueries({ queryKey: ['events'] })
   }
 
@@ -144,9 +164,9 @@ export function AdminEventsPage() {
     <div className="admin-heading">
       <div><span className="overline">ADMIN WORKSPACE</span><h1>Event management</h1>
         <p>Create and maintain the upcoming events customers can book.</p></div>
-      <button ref={newButton} type="button" className="event-book-button" onClick={() => setCreating(true)}>New event</button>
+      <button ref={newButton} type="button" className="event-book-button" onClick={click => openForm({ kind: 'create' }, click.currentTarget)}>New event</button>
     </div>
-    {creating && <CreateEventForm onClose={closeForm} onCreated={created} />}
+    {form && <EventForm key={form.kind === 'edit' ? `edit-${form.event.id}` : 'create'} mode={form} onClose={closeForm} onSaved={saved} />}
     {events.isPending && <p className="catalog-state" role="status">Loading events…</p>}
     {events.isError && <div className="catalog-state" role="alert">
       <p>{events.error instanceof Error ? events.error.message : 'Could not load events.'}</p>
@@ -161,7 +181,9 @@ export function AdminEventsPage() {
               <h2>{event.name}</h2>
               <p className="event-meta">{event.venue} · {date(event.startsAt)}</p></div>
             <div className="admin-event-facts"><strong>{price(event.ticketPrice)}</strong>
-              <span>{event.availableSeats} of {event.totalCapacity} seats available</span></div>
+              <span>{event.availableSeats} of {event.totalCapacity} seats available</span>
+              <button type="button" className="catalog-control" aria-label={`Edit ${event.eventCode}`}
+                onClick={click => openForm({ kind: 'edit', event }, click.currentTarget)}>Edit</button></div>
           </article>)}</div>
         <div className="catalog-pagination">
           <button type="button" className="catalog-control" disabled={!events.data.hasPrevious} onClick={() => setPage(page - 1)}>Previous page</button>
