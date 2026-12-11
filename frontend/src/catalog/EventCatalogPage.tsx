@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { Link, useParams } from 'react-router-dom'
@@ -89,10 +89,32 @@ function BookingReview({ event, onClose, onConfirmed }: {
   const [ambiguous, setAmbiguous] = useState(false)
   const [pending, setPending] = useState(false)
   const inFlight = useRef(false)
+  const dialogRef = useRef<HTMLDivElement>(null)
+  const quantityRef = useRef<HTMLInputElement>(null)
+  const confirmRef = useRef<HTMLButtonElement>(null)
   const key = useRef(newBookingKey())
   const intent = useRef<number | null>(null)
   const count = Number(quantity)
   const valid = Number.isSafeInteger(count) && count >= 1 && count <= event.availableSeats
+
+  useEffect(() => {
+    if (pending) dialogRef.current?.focus()
+  }, [pending])
+
+  const handleDialogKeyDown = (keyEvent: React.KeyboardEvent<HTMLDivElement>) => {
+    if (keyEvent.key === 'Escape' && !pending) onClose()
+    if (keyEvent.key !== 'Tab') return
+    if (pending) {
+      keyEvent.preventDefault()
+      dialogRef.current?.focus()
+    } else if (keyEvent.shiftKey && document.activeElement === quantityRef.current) {
+      keyEvent.preventDefault()
+      confirmRef.current?.focus()
+    } else if (!keyEvent.shiftKey && document.activeElement === confirmRef.current) {
+      keyEvent.preventDefault()
+      quantityRef.current?.focus()
+    }
+  }
 
   const changeQuantity = (value: string) => {
     setQuantity(value)
@@ -137,12 +159,12 @@ function BookingReview({ event, onClose, onConfirmed }: {
 
   return <div className="booking-backdrop" role="presentation">
     <div className="booking-dialog" role="dialog" aria-modal="true" aria-labelledby="booking-review-title"
-      onKeyDown={keyEvent => { if (keyEvent.key === 'Escape' && !pending) onClose() }}>
+      ref={dialogRef} tabIndex={-1} onKeyDown={handleDialogKeyDown}>
       <span className="overline">YOUR TICKETS</span>
       <h2 id="booking-review-title">Review booking</h2>
       <p className="booking-event-name">{event.name}</p>
       <label className="booking-quantity">Ticket quantity
-        <input autoFocus type="number" min="1" max={event.availableSeats} step="1" value={quantity}
+        <input ref={quantityRef} autoFocus type="number" min="1" max={event.availableSeats} step="1" value={quantity}
           disabled={pending || ambiguous} onChange={changeEvent => changeQuantity(changeEvent.target.value)} />
       </label>
       <div className="booking-total"><span>Estimated total</span><strong>{valid ? formatPrice(event.ticketPrice * count) : '—'}</strong></div>
@@ -151,7 +173,7 @@ function BookingReview({ event, onClose, onConfirmed }: {
       {ambiguous && <p className="booking-note">The server may have completed this booking. Retry this request with the same key to check its result.</p>}
       <div className="booking-actions">
         <button type="button" className="catalog-clear" disabled={pending} onClick={onClose}>Cancel</button>
-        <button type="button" className="event-book-button" disabled={pending} onClick={() => void submit()}>
+        <button ref={confirmRef} type="button" className="event-book-button" disabled={pending} onClick={() => void submit()}>
           {pending ? 'Confirming booking…' : ambiguous ? 'Retry booking' : 'Confirm booking'}
         </button>
       </div>
@@ -166,7 +188,7 @@ function BookingConfirmation({ booking }: { booking: BookingResponse }) {
   </div>
 }
 
-function EventCard({ event, observedAt, onBook }: { event: EventSummary; observedAt: number; onBook: (event: EventSummary) => void }) {
+function EventCard({ event, observedAt, onBook }: { event: EventSummary; observedAt: number; onBook: (event: EventSummary, trigger: HTMLButtonElement) => void }) {
   const soldOut = event.availableSeats === 0
   const started = Date.parse(event.startsAt) <= observedAt
   return <article className="event-card">
@@ -183,7 +205,7 @@ function EventCard({ event, observedAt, onBook }: { event: EventSummary; observe
       <div className="event-card-footer">
         <div><strong>{formatPrice(event.ticketPrice)}</strong>
           <span className="event-seats">{soldOut ? 'Sold out' : `${event.availableSeats} seats available`}</span></div>
-        <button type="button" className="event-book-button" disabled={soldOut || started} onClick={() => onBook(event)} aria-label={`Book tickets for ${event.name}`}
+        <button type="button" className="event-book-button" disabled={soldOut || started} onClick={clickEvent => onBook(event, clickEvent.currentTarget)} aria-label={`Book tickets for ${event.name}`}
           title={soldOut ? 'Sold out' : started ? 'Event has started' : 'Book tickets'}>
           Book tickets
         </button>
@@ -195,6 +217,7 @@ function EventCard({ event, observedAt, onBook }: { event: EventSummary; observe
 export function EventCatalogPage() {
   const { request } = useAuth()
   const [reviewEvent, setReviewEvent] = useState<EventSummary | null>(null)
+  const reviewTrigger = useRef<HTMLButtonElement | null>(null)
   const [confirmation, setConfirmation] = useState<BookingResponse | null>(null)
   const [page, setPage] = useState(0)
   const [sort, setSort] = useState('startsAt:asc')
@@ -244,7 +267,7 @@ export function EventCatalogPage() {
 
   return <section className="catalog-page">
     {confirmation && <BookingConfirmation booking={confirmation} />}
-    {reviewEvent && <BookingReview event={reviewEvent} onClose={() => setReviewEvent(null)}
+    {reviewEvent && <BookingReview event={reviewEvent} onClose={() => { setReviewEvent(null); reviewTrigger.current?.focus() }}
       onConfirmed={booking => { setReviewEvent(null); setConfirmation(booking) }} />}
     <div className="catalog-heading">
       <div><span className="overline">EXPLORE EVENTBOOK</span><h1>Upcoming events</h1>
@@ -278,7 +301,7 @@ export function EventCatalogPage() {
     {catalog.isSuccess && <>
       {catalog.data.content.length === 0
         ? <p className="catalog-state">{searching ? 'No events match your filters.' : 'No upcoming events right now.'}</p>
-        : <div className="event-grid">{catalog.data.content.map(event => <EventCard key={event.id} event={event} observedAt={catalog.dataUpdatedAt} onBook={selected => { setConfirmation(null); setReviewEvent(selected) }} />)}</div>}
+        : <div className="event-grid">{catalog.data.content.map(event => <EventCard key={event.id} event={event} observedAt={catalog.dataUpdatedAt} onBook={(selected, trigger) => { reviewTrigger.current = trigger; setConfirmation(null); setReviewEvent(selected) }} />)}</div>}
       {catalog.data.totalPages > 1 && <nav className="catalog-pagination" aria-label="Event pages">
         <button type="button" className="catalog-control" disabled={!catalog.data.hasPrevious}
           onClick={() => setPage(current => current - 1)}>Previous</button>
@@ -294,6 +317,7 @@ export function EventDetailPage() {
   const { id } = useParams()
   const { request } = useAuth()
   const [reviewEvent, setReviewEvent] = useState<EventSummary | null>(null)
+  const reviewTrigger = useRef<HTMLButtonElement | null>(null)
   const [confirmation, setConfirmation] = useState<BookingResponse | null>(null)
   const details = useQuery({
     queryKey: ['events', 'detail', id],
@@ -301,7 +325,7 @@ export function EventDetailPage() {
   })
   return <section className="event-detail-page">
     {confirmation && <BookingConfirmation booking={confirmation} />}
-    {reviewEvent && <BookingReview event={reviewEvent} onClose={() => setReviewEvent(null)}
+    {reviewEvent && <BookingReview event={reviewEvent} onClose={() => { setReviewEvent(null); reviewTrigger.current?.focus() }}
       onConfirmed={booking => { setReviewEvent(null); setConfirmation(booking) }} />}
     <Link className="event-back" to="/events">← Back to events</Link>
     {details.isPending && <p className="catalog-state" role="status">Loading event details…</p>}
@@ -323,7 +347,7 @@ export function EventDetailPage() {
         <strong className="event-detail-price">{formatPrice(details.data.ticketPrice)}</strong>
         <p className="event-seats">{details.data.availableSeats === 0 ? 'Sold out' : `${details.data.availableSeats} seats available`}</p>
         <button type="button" className="event-book-button" disabled={details.data.availableSeats === 0 || Date.parse(details.data.startsAt) <= details.dataUpdatedAt}
-          onClick={() => { setConfirmation(null); setReviewEvent(details.data) }}
+          onClick={clickEvent => { reviewTrigger.current = clickEvent.currentTarget; setConfirmation(null); setReviewEvent(details.data) }}
           title={details.data.availableSeats === 0 ? 'Sold out'
             : Date.parse(details.data.startsAt) <= details.dataUpdatedAt ? 'Event has started' : 'Book tickets'}>
           Book tickets
