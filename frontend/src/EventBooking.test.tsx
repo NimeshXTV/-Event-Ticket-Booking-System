@@ -74,6 +74,29 @@ async function submitReview(user: ReturnType<typeof userEvent.setup>, quantity =
 }
 
 describe('booking eligibility and review', () => {
+  test('uses singular seat wording for one remaining seat on catalog cards', async () => {
+    const fetchMock = vi.fn().mockResolvedValueOnce(login()).mockResolvedValueOnce(json(200, page([event({ availableSeats: 1 })])))
+    const user = await signIn(fetchMock)
+    await user.click(screen.getByRole('link', { name: 'Discover' }))
+    expect(await screen.findByText('1 seat available')).toBeInTheDocument()
+  })
+
+  test('uses singular seat wording for one remaining seat on event details', async () => {
+    const fetchMock = vi.fn().mockResolvedValueOnce(login()).mockResolvedValueOnce(json(200, event({ availableSeats: 1 })))
+    await openDetails(fetchMock)
+    expect(screen.getByText('1 seat available')).toBeInTheDocument()
+  })
+
+  test('uses singular ticket wording in a one-ticket booking confirmation', async () => {
+    const fetchMock = vi.fn().mockResolvedValueOnce(login()).mockResolvedValueOnce(json(200, event()))
+      .mockResolvedValueOnce(json(201, booking({ tickets: 1, totalPrice: 1499 })))
+      .mockResolvedValue(json(200, event({ availableSeats: 11 })))
+    const user = await openDetails(fetchMock)
+    const dialog = await openReview(user)
+    await user.click(within(dialog).getByRole('button', { name: 'Confirm booking' }))
+    expect(await screen.findByText(/Reference #501 · 1 ticket ·/)).toBeInTheDocument()
+  })
+
   test('keeps keyboard focus inside the review dialog in both directions and starts on quantity', async () => {
     const fetchMock = vi.fn().mockResolvedValueOnce(login()).mockResolvedValueOnce(json(200, event()))
     const user = await openDetails(fetchMock)
