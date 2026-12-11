@@ -1,7 +1,8 @@
 import { useRef, useState } from 'react'
-import type { FormEvent } from 'react'
+import type { FormEvent, KeyboardEvent } from 'react'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { useAuth } from '../auth/auth-state'
+import { ApiError } from '../api/client'
 
 type AdminEvent = {
   id: number; eventCode: string; name: string; venue: string; category: string; startsAt: string
@@ -187,6 +188,62 @@ function AddSeatsForm({ event, onClose, onAdded }: {
   </form>
 }
 
+function DeleteEventDialog({ event, onClose, onDeleted }: {
+  event: AdminEvent; onClose: () => void; onDeleted: () => void
+}) {
+  const { request } = useAuth()
+  const [pending, setPending] = useState(false)
+  const [conflict, setConflict] = useState(false)
+  const [error, setError] = useState('')
+  const inFlight = useRef(false)
+  const keepRef = useRef<HTMLButtonElement>(null)
+  const confirmRef = useRef<HTMLButtonElement>(null)
+
+  const handleKeyDown = (keyEvent: KeyboardEvent<HTMLDivElement>) => {
+    if (keyEvent.key === 'Escape' && !pending) onClose()
+    if (keyEvent.key !== 'Tab') return
+    if (keyEvent.shiftKey && document.activeElement === keepRef.current) {
+      keyEvent.preventDefault()
+      confirmRef.current?.focus()
+    } else if (!keyEvent.shiftKey && document.activeElement === confirmRef.current) {
+      keyEvent.preventDefault()
+      keepRef.current?.focus()
+    }
+  }
+
+  const confirm = async () => {
+    if (inFlight.current || conflict) return
+    inFlight.current = true
+    setPending(true)
+    setError('')
+    try {
+      await request<void>(`/api/events/${event.id}`, { method: 'DELETE' })
+      onDeleted()
+    } catch (cause) {
+      if (cause instanceof ApiError && cause.status === 409) setConflict(true)
+      setError(cause instanceof Error ? cause.message : 'Could not delete event.')
+    } finally {
+      inFlight.current = false
+      setPending(false)
+    }
+  }
+
+  return <div className="booking-backdrop" role="presentation">
+    <div className="booking-dialog" role="dialog" aria-modal="true" aria-labelledby="delete-event-title" onKeyDown={handleKeyDown}>
+      <span className="overline">REVIEW YOUR DECISION</span>
+      <h2 id="delete-event-title">Delete event</h2>
+      <p className="booking-event-name">{event.name} · {event.eventCode}</p>
+      <p>Customers will no longer see this event.</p>
+      {error && <p className="catalog-validation" role="alert">{error}</p>}
+      <div className="booking-actions">
+        <button ref={keepRef} autoFocus type="button" className="catalog-clear" disabled={pending} onClick={onClose}>Keep event</button>
+        <button ref={confirmRef} type="button" className="event-book-button" disabled={pending || conflict}
+          onClick={() => void confirm()}>{pending ? 'Deleting…' : 'Confirm deletion'}</button>
+      </div>
+    </div>
+  </div>
+}
+
 export function AdminEventsPage() {
   const { request } = useAuth()
   const queryClient = useQueryClient()
@@ -195,6 +252,9 @@ export function AdminEventsPage() {
   const [announcement, setAnnouncement] = useState('')
   const newButton = useRef<HTMLButtonElement>(null)
   const formTrigger = useRef<HTMLButtonElement | null>(null)
+  const [deleting, setDeleting] = useState<AdminEvent | null>(null)
+  const deleteTrigger = useRef<HTMLButtonElement | null>(null)
+  const heading = useRef<HTMLHeadingElement>(null)
   const events = useQuery({ queryKey: ['events', 'admin', page],
     queryFn: () => request<AdminEventPage>(`/api/events?page=${page}&size=20&sortBy=startsAt&direction=asc`) })
 
@@ -206,6 +266,13 @@ export function AdminEventsPage() {
     setAnnouncement(`Event ${event.eventCode} ${verb}.`)
     void queryClient.invalidateQueries({ queryKey: ['events'] })
   }
+  const closeDeletion = () => { setDeleting(null); deleteTrigger.current?.focus() }
+  const deleted = (event: AdminEvent) => {
+    setDeleting(null)
+    setAnnouncement(`Event ${event.eventCode} deleted.`)
+    void queryClient.invalidateQueries({ queryKey: ['events'] })
+    heading.current?.focus()
+  }
   const seatsAdded = (event: AdminEvent, seats: number) => {
     closeForm()
     setAnnouncement(`Added ${seats} ${seats === 1 ? 'seat' : 'seats'} to ${event.eventCode}. Now ${event.availableSeats} of ${event.totalCapacity} seats available.`)
@@ -213,9 +280,10 @@ export function AdminEventsPage() {
   }
 
   return <section className="admin-page">
+    {deleting && <DeleteEventDialog event={deleting} onClose={closeDeletion} onDeleted={() => deleted(deleting)} />}
     <div aria-live="polite">{announcement && <p className="booking-confirmation">{announcement}</p>}</div>
     <div className="admin-heading">
-      <div><span className="overline">ADMIN WORKSPACE</span><h1>Event management</h1>
+      <div><span className="overline">ADMIN WORKSPACE</span><h1 ref={heading} tabIndex={-1}>Event management</h1>
         <p>Create and maintain the upcoming events customers can book.</p></div>
       <button ref={newButton} type="button" className="event-book-button" onClick={click => openForm({ kind: 'create' }, click.currentTarget)}>New event</button>
     </div>
@@ -239,7 +307,9 @@ export function AdminEventsPage() {
               <button type="button" className="catalog-control" aria-label={`Edit ${event.eventCode}`}
                 onClick={click => openForm({ kind: 'edit', event }, click.currentTarget)}>Edit</button>
               <button type="button" className="catalog-control" aria-label={`Add seats to ${event.eventCode}`}
-                onClick={click => openForm({ kind: 'seats', event }, click.currentTarget)}>Add seats</button></div>
+                onClick={click => openForm({ kind: 'seats', event }, click.currentTarget)}>Add seats</button>
+              <button type="button" className="catalog-control" aria-label={`Delete ${event.eventCode}`}
+                onClick={click => { deleteTrigger.current = click.currentTarget; setDeleting(event) }}>Delete</button></div>
           </article>)}</div>
         <div className="catalog-pagination">
           <button type="button" className="catalog-control" disabled={!events.data.hasPrevious} onClick={() => setPage(page - 1)}>Previous page</button>
