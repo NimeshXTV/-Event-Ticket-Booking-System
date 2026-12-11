@@ -109,6 +109,9 @@ function CancellationDialog({ item, onClose, onCancelled }: {
   </div>
 }
 
+const bookingTitleId = (id: number) => `booking-title-${id}`
+const focusBookingTitle = (id: number) => document.getElementById(bookingTitleId(id))?.focus()
+
 export function BookingHistoryPage() {
   const { request } = useAuth()
   const [selected, setSelected] = useState<BookingHistoryItem | null>(null)
@@ -119,12 +122,12 @@ export function BookingHistoryPage() {
   const dismiss = () => {
     setSelected(null)
     if (trigger.current?.isConnected) trigger.current.focus()
-    else if (selected) document.getElementById(`booking-title-${selected.id}`)?.focus()
+    else if (selected) focusBookingTitle(selected.id)
   }
   const cancelled = (item: BookingHistoryItem) => {
     setSelected(null)
     setAnnouncement(`Booking #${item.id} has been cancelled.`)
-    document.getElementById(`booking-title-${item.id}`)?.focus()
+    focusBookingTitle(item.id)
   }
 
   return <section className="history-page">
@@ -145,7 +148,7 @@ export function BookingHistoryPage() {
           : <span className="event-cover-fallback">No image available</span>}</div>
         <div className="history-content">
           <div className="history-title-row"><div><span className="event-category">{item.event.category}</span>
-            <h2 id={`booking-title-${item.id}`} tabIndex={-1}>{item.event.name}</h2></div>
+            <h2 id={bookingTitleId(item.id)} tabIndex={-1}>{item.event.name}</h2></div>
             <span className={`history-status ${item.status === 'CANCELLED' ? 'history-status-cancelled' : ''}`}>{item.status === 'CANCELLED' ? 'Cancelled' : 'Confirmed'}</span></div>
           <p className="event-meta">{item.event.venue} · {date(item.event.startsAt)}</p>
           <div className="history-facts"><span>Reference #{item.id}</span>
