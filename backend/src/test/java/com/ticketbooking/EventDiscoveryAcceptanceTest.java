@@ -82,6 +82,94 @@ class EventDiscoveryAcceptanceTest {
                 .andExpect(jsonPath("$.currency").value("INR"));
     }
 
+    @Test
+    void searchCombinesCaseInsensitiveTextAndInclusiveDateAndPriceRanges() throws Exception {
+        long first = insert("Alpha Night", "City Hall", "CONCERT",
+                Instant.parse("2030-01-10T00:00:00Z"), "100.00", 10, false);
+        long second = insert("ALPHA Festival", "CITY HALL", "concert",
+                Instant.parse("2030-01-20T23:59:59Z"), "200.00", 10, false);
+        insert("Alpha Outside", "City Hall", "CONCERT",
+                Instant.parse("2030-01-21T00:00:00Z"), "150.00", 10, false);
+        insert("Alpha Other", "City Hall", "CONCERTS",
+                Instant.parse("2030-01-15T12:00:00Z"), "150.00", 10, false);
+        insert("Different", "City Hall", "CONCERT",
+                Instant.parse("2030-01-15T12:00:00Z"), "150.00", 10, false);
+        insert("Alpha Wrong Venue", "Arena", "CONCERT",
+                Instant.parse("2030-01-15T12:00:00Z"), "150.00", 10, false);
+
+        mvc.perform(get("/api/events/search").header("Authorization", bearer("USER"))
+                        .param("name", "aLpHa").param("venue", "hAlL")
+                        .param("category", "ConCeRt")
+                        .param("dateFrom", "2030-01-10").param("dateTo", "2030-01-20")
+                        .param("priceMin", "100.00").param("priceMax", "200.00"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.totalElements").value(2))
+                .andExpect(jsonPath("$.content[0].id").value(first))
+                .andExpect(jsonPath("$.content[1].id").value(second));
+
+        mvc.perform(get("/api/events/search").header("Authorization", bearer("ADMIN"))
+                        .param("category", "concert"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.totalElements").value(5));
+    }
+
+    @Test
+    void paginationAndSortingUseStableDatabaseOrder() throws Exception {
+        Instant sameTime = Instant.parse("2030-02-01T10:00:00Z");
+        long first = insert("BETA", "Hall", "CONCERT", sameTime, "100.00", 10, false);
+        long second = insert("ALPHA", "Hall", "CONCERT", sameTime, "300.00", 10, false);
+        long third = insert("CHARLIE", "Hall", "CONCERT", sameTime, "300.00", 10, false);
+        long fourth = insert("DELTA", "Hall", "CONCERT", sameTime.plusSeconds(60), "200.00", 10, false);
+
+        mvc.perform(get("/api/events").header("Authorization", bearer("USER"))
+                        .param("page", "0").param("size", "2"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.page").value(0))
+                .andExpect(jsonPath("$.size").value(2))
+                .andExpect(jsonPath("$.totalElements").value(4))
+                .andExpect(jsonPath("$.totalPages").value(2))
+                .andExpect(jsonPath("$.hasNext").value(true))
+                .andExpect(jsonPath("$.content[0].id").value(first))
+                .andExpect(jsonPath("$.content[1].id").value(second));
+        mvc.perform(get("/api/events/search").header("Authorization", bearer("USER"))
+                        .param("page", "1").param("size", "2"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.hasPrevious").value(true))
+                .andExpect(jsonPath("$.content[0].id").value(third))
+                .andExpect(jsonPath("$.content[1].id").value(fourth));
+        mvc.perform(get("/api/events/search").header("Authorization", bearer("USER"))
+                        .param("sortBy", "ticketPrice").param("direction", "desc")
+                        .param("size", "2"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.content[0].id").value(second))
+                .andExpect(jsonPath("$.content[1].id").value(third));
+        mvc.perform(get("/api/events").header("Authorization", bearer("USER"))
+                        .param("sortBy", "name").param("direction", "asc"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.content[0].id").value(second));
+    }
+
+    @Test
+    void invalidSearchAndPaginationParametersReturnProblemDetail() throws Exception {
+        String[][] invalid = {
+                {"dateFrom", "2030-02-01", "dateTo", "2030-01-01"},
+                {"priceMin", "200", "priceMax", "100"},
+                {"page", "-1"}, {"size", "0"}, {"size", "101"},
+                {"sortBy", "category"}, {"direction", "sideways"},
+                {"dateFrom", "not-a-date"}, {"priceMin", "not-money"},
+                {"priceMin", "-1"}
+        };
+        for (String[] values : invalid) {
+            var request = get("/api/events/search").header("Authorization", bearer("USER"));
+            for (int index = 0; index < values.length; index += 2) {
+                request.param(values[index], values[index + 1]);
+            }
+            mvc.perform(request).andExpect(status().isBadRequest())
+                    .andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_PROBLEM_JSON))
+                    .andExpect(jsonPath("$.status").value(400));
+        }
+    }
+
     private long insert(String name, String venue, String category, Instant startsAt,
                         String price, int available, boolean deleted) {
         OffsetDateTime start = startsAt.atOffset(ZoneOffset.UTC);
