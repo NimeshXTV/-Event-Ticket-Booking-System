@@ -11,6 +11,7 @@ import org.springframework.context.annotation.Import;
 import org.springframework.context.annotation.Primary;
 import org.springframework.http.MediaType;
 import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.security.oauth2.jose.jws.MacAlgorithm;
 import org.springframework.security.oauth2.jwt.JwsHeader;
 import org.springframework.security.oauth2.jwt.JwtClaimsSet;
@@ -36,10 +37,14 @@ class EventDiscoveryAcceptanceTest {
 
     @Autowired MockMvc mvc;
     @Autowired JdbcTemplate jdbc;
+    @Autowired StringRedisTemplate redis;
     @Autowired JwtEncoder encoder;
 
     @BeforeEach
-    void clearEvents() { jdbc.update("delete from events"); }
+    void clearEvents() {
+        jdbc.update("delete from events");
+        redis.opsForValue().increment("event-ticket-booking:catalog:v1:generation");
+    }
 
     @Test
     void readsRequireAuthenticationAndAllowUserAndAdmin() throws Exception {

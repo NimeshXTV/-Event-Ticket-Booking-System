@@ -25,24 +25,37 @@ class EventService {
     private final EventRepository events;
     private final Clock clock;
     private final ConfirmedBookingLookup confirmedBookings;
+    private final EventCatalogCache catalogCache;
 
-    EventService(EventRepository events, Clock clock, ConfirmedBookingLookup confirmedBookings) {
+    EventService(EventRepository events, Clock clock, ConfirmedBookingLookup confirmedBookings,
+                 EventCatalogCache catalogCache) {
         this.events = events;
         this.clock = clock;
         this.confirmedBookings = confirmedBookings;
+        this.catalogCache = catalogCache;
     }
 
     @Transactional(readOnly = true)
     EventPageResponse listUpcoming(EventPageOptions options) {
-        return search(EventSearchCriteria.empty(), options);
+        validate(EventSearchCriteria.empty(), options);
+        return catalogCache.getOrLoad(options, () -> {
+            Instant now = clock.instant();
+            return new EventCatalogCache.CatalogLoad(
+                    query(EventSearchCriteria.empty(), options, now),
+                    events.findNextUpcomingStart(now).orElse(null));
+        });
     }
 
     @Transactional(readOnly = true)
     EventPageResponse search(EventSearchCriteria criteria, EventPageOptions options) {
         validate(criteria, options);
+        return query(criteria, options, clock.instant());
+    }
+
+    private EventPageResponse query(EventSearchCriteria criteria, EventPageOptions options, Instant now) {
         Sort.Direction direction = Sort.Direction.fromString(options.direction());
         Sort sort = Sort.by(direction, options.sortBy()).and(Sort.by("id").ascending());
-        return EventPageResponse.from(events.findAll(specification(criteria, clock.instant()),
+        return EventPageResponse.from(events.findAll(specification(criteria, now),
                 PageRequest.of(options.page(), options.size(), sort)));
     }
 
@@ -131,7 +144,9 @@ class EventService {
                 request.category().trim(), request.startsAt(), request.ticketPrice(),
                 request.totalCapacity(), request.coverImageUrl(), now);
         try {
-            return EventResponse.from(events.saveAndFlush(event));
+            EventResponse response = EventResponse.from(events.saveAndFlush(event));
+            catalogCache.invalidateAfterCommit();
+            return response;
         } catch (DataIntegrityViolationException conflict) {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "Event code already exists");
         }
@@ -151,7 +166,9 @@ class EventService {
                 request.category().trim(), request.startsAt(), request.ticketPrice(),
                 request.coverImageUrl(), now);
         try {
-            return EventResponse.from(events.saveAndFlush(event));
+            EventResponse response = EventResponse.from(events.saveAndFlush(event));
+            catalogCache.invalidateAfterCommit();
+            return response;
         } catch (DataIntegrityViolationException conflict) {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "Event code already exists");
         }
@@ -165,7 +182,9 @@ class EventService {
         } catch (ArithmeticException overflow) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Seat capacity exceeds supported limit");
         }
-        return EventResponse.from(events.saveAndFlush(event));
+        EventResponse response = EventResponse.from(events.saveAndFlush(event));
+        catalogCache.invalidateAfterCommit();
+        return response;
     }
 
     @Transactional
@@ -177,6 +196,7 @@ class EventService {
         }
         event.softDelete(clock.instant());
         events.saveAndFlush(event);
+        catalogCache.invalidateAfterCommit();
     }
 
     private Event active(long id) {
