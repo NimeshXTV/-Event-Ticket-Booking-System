@@ -1,0 +1,173 @@
+import { useRef, useState } from 'react'
+import type { FormEvent } from 'react'
+import { useQuery, useQueryClient } from '@tanstack/react-query'
+import { useAuth } from '../auth/auth-state'
+
+type AdminEvent = {
+  id: number; eventCode: string; name: string; venue: string; category: string; startsAt: string
+  ticketPrice: number; currency: 'INR'; totalCapacity: number; availableSeats: number
+  coverImageUrl: string | null; createdAt: string; updatedAt: string
+}
+
+type AdminEventPage = {
+  content: AdminEvent[]; page: number; size: number; totalElements: number; totalPages: number
+  hasNext: boolean; hasPrevious: boolean
+}
+
+type EventFormValues = {
+  eventCode: string; name: string; venue: string; category: string; startsAt: string
+  ticketPrice: string; totalCapacity: string; coverImageUrl: string
+}
+type EventFormErrors = Partial<Record<keyof EventFormValues, string>>
+
+const emptyForm: EventFormValues = {
+  eventCode: '', name: '', venue: '', category: '', startsAt: '', ticketPrice: '', totalCapacity: '', coverImageUrl: '',
+}
+const MAX_CAPACITY = 2147483647
+
+const price = (amount: number) => new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR' }).format(amount)
+const date = (value: string) => `${new Intl.DateTimeFormat('en-GB', {
+  timeZone: 'UTC', day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
+}).format(new Date(value))} UTC`
+const toInstant = (local: string) => `${local}:00Z`
+
+function validate(values: EventFormValues): EventFormErrors {
+  const errors: EventFormErrors = {}
+  const text = (key: keyof EventFormValues, label: string, max?: number) => {
+    const value = values[key].trim()
+    if (!value) errors[key] = `${label} is required.`
+    else if (max && value.length > max) errors[key] = `${label} must be at most ${max} characters.`
+  }
+  text('eventCode', 'Event code', 64)
+  text('name', 'Event name')
+  text('venue', 'Venue')
+  text('category', 'Category')
+  if (!values.startsAt) errors.startsAt = 'Start time is required.'
+  else if (!(Date.parse(toInstant(values.startsAt)) > Date.now())) errors.startsAt = 'Start time must be in the future.'
+  const ticketPrice = values.ticketPrice.trim()
+  if (!ticketPrice) errors.ticketPrice = 'Ticket price is required.'
+  else if (!/^\d+(\.\d{1,2})?$/.test(ticketPrice)) errors.ticketPrice = 'Enter a non-negative price with at most two decimal places.'
+  const capacity = values.totalCapacity.trim()
+  if (!capacity) errors.totalCapacity = 'Capacity is required.'
+  else if (!/^\d+$/.test(capacity) || Number(capacity) < 1) {
+    errors.totalCapacity = `Capacity must be a whole number from 1 to ${MAX_CAPACITY}.`
+  }
+  if (values.coverImageUrl.trim().length > 2048) errors.coverImageUrl = 'Cover image URL must be at most 2048 characters.'
+  return errors
+}
+
+function Field({ id, label, value, error, onChange, ...input }: {
+  id: keyof EventFormValues; label: string; value: string; error?: string; onChange: (value: string) => void
+  type?: string; inputMode?: 'decimal' | 'numeric' | 'url'; autoFocus?: boolean
+}) {
+  const inputId = `admin-event-${id}`
+  return <div className="field">
+    <label htmlFor={inputId}>{label}</label>
+    <input id={inputId} value={value} onChange={change => onChange(change.target.value)}
+      aria-invalid={error ? true : undefined} aria-describedby={error ? `${inputId}-error` : undefined} {...input} />
+    {error && <span id={`${inputId}-error`} className="field-error">{error}</span>}
+  </div>
+}
+
+function CreateEventForm({ onClose, onCreated }: { onClose: () => void; onCreated: (event: AdminEvent) => void }) {
+  const { request } = useAuth()
+  const [values, setValues] = useState(emptyForm)
+  const [errors, setErrors] = useState<EventFormErrors>({})
+  const [serverError, setServerError] = useState('')
+  const [pending, setPending] = useState(false)
+  const inFlight = useRef(false)
+  const set = (key: keyof EventFormValues) => (value: string) => setValues(current => ({ ...current, [key]: value }))
+
+  const submit = async (submitEvent: FormEvent) => {
+    submitEvent.preventDefault()
+    if (inFlight.current) return
+    const found = validate(values)
+    setErrors(found)
+    if (Object.keys(found).length) return
+    inFlight.current = true
+    setPending(true)
+    setServerError('')
+    try {
+      const created = await request<AdminEvent>('/api/events', { method: 'POST', body: JSON.stringify({
+        eventCode: values.eventCode.trim(), name: values.name.trim(), venue: values.venue.trim(),
+        category: values.category.trim(), startsAt: toInstant(values.startsAt), ticketPrice: Number(values.ticketPrice.trim()),
+        totalCapacity: Number(values.totalCapacity.trim()), coverImageUrl: values.coverImageUrl.trim() || null,
+      }) })
+      onCreated(created)
+    } catch (cause) {
+      setServerError(cause instanceof Error ? cause.message : 'Could not create event.')
+    } finally {
+      inFlight.current = false
+      setPending(false)
+    }
+  }
+
+  return <form className="admin-form" onSubmit={submit} noValidate aria-labelledby="admin-create-title">
+    <h2 id="admin-create-title">New event</h2>
+    {serverError && <p className="form-alert" role="alert">{serverError}</p>}
+    <div className="admin-form-grid">
+      <Field id="eventCode" label="Event code" value={values.eventCode} error={errors.eventCode} onChange={set('eventCode')} autoFocus />
+      <Field id="name" label="Event name" value={values.name} error={errors.name} onChange={set('name')} />
+      <Field id="venue" label="Venue" value={values.venue} error={errors.venue} onChange={set('venue')} />
+      <Field id="category" label="Category" value={values.category} error={errors.category} onChange={set('category')} />
+      <Field id="startsAt" label="Starts at (UTC)" type="datetime-local" value={values.startsAt} error={errors.startsAt} onChange={set('startsAt')} />
+      <Field id="ticketPrice" label="Ticket price (INR)" inputMode="decimal" value={values.ticketPrice} error={errors.ticketPrice} onChange={set('ticketPrice')} />
+      <Field id="totalCapacity" label="Initial capacity" inputMode="numeric" value={values.totalCapacity} error={errors.totalCapacity} onChange={set('totalCapacity')} />
+      <Field id="coverImageUrl" label="Cover image URL (optional)" inputMode="url" value={values.coverImageUrl} error={errors.coverImageUrl} onChange={set('coverImageUrl')} />
+    </div>
+    <div className="booking-actions">
+      <button type="button" className="catalog-clear" onClick={onClose}>Cancel</button>
+      <button type="submit" className="event-book-button" disabled={pending}>{pending ? 'Creating…' : 'Create event'}</button>
+    </div>
+  </form>
+}
+
+export function AdminEventsPage() {
+  const { request } = useAuth()
+  const queryClient = useQueryClient()
+  const [page, setPage] = useState(0)
+  const [creating, setCreating] = useState(false)
+  const [announcement, setAnnouncement] = useState('')
+  const newButton = useRef<HTMLButtonElement>(null)
+  const events = useQuery({ queryKey: ['events', 'admin', page],
+    queryFn: () => request<AdminEventPage>(`/api/events?page=${page}&size=20&sortBy=startsAt&direction=asc`) })
+
+  const closeForm = () => { setCreating(false); newButton.current?.focus() }
+  const created = (event: AdminEvent) => {
+    closeForm()
+    setAnnouncement(`Event ${event.eventCode} created.`)
+    void queryClient.invalidateQueries({ queryKey: ['events'] })
+  }
+
+  return <section className="admin-page">
+    <div aria-live="polite">{announcement && <p className="booking-confirmation">{announcement}</p>}</div>
+    <div className="admin-heading">
+      <div><span className="overline">ADMIN WORKSPACE</span><h1>Event management</h1>
+        <p>Create and maintain the upcoming events customers can book.</p></div>
+      <button ref={newButton} type="button" className="event-book-button" onClick={() => setCreating(true)}>New event</button>
+    </div>
+    {creating && <CreateEventForm onClose={closeForm} onCreated={created} />}
+    {events.isPending && <p className="catalog-state" role="status">Loading events…</p>}
+    {events.isError && <div className="catalog-state" role="alert">
+      <p>{events.error instanceof Error ? events.error.message : 'Could not load events.'}</p>
+      <button type="button" className="catalog-control" onClick={() => void events.refetch()}>Retry</button>
+    </div>}
+    {events.isSuccess && (events.data.content.length === 0
+      ? <p className="catalog-state">No upcoming events. Create one to open bookings.</p>
+      : <>
+        <div className="admin-list">{events.data.content.map(event =>
+          <article key={event.id} className="admin-event" aria-label={`${event.eventCode} ${event.name}`}>
+            <div className="admin-event-main"><span className="event-category">{event.eventCode}</span>
+              <h2>{event.name}</h2>
+              <p className="event-meta">{event.venue} · {date(event.startsAt)}</p></div>
+            <div className="admin-event-facts"><strong>{price(event.ticketPrice)}</strong>
+              <span>{event.availableSeats} of {event.totalCapacity} seats available</span></div>
+          </article>)}</div>
+        <div className="catalog-pagination">
+          <button type="button" className="catalog-control" disabled={!events.data.hasPrevious}>Previous page</button>
+          <span>Page {events.data.page + 1} of {Math.max(events.data.totalPages, 1)}</span>
+          <button type="button" className="catalog-control" disabled={!events.data.hasNext} onClick={() => setPage(page + 1)}>Next page</button>
+        </div>
+      </>)}
+  </section>
+}

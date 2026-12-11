@@ -6,6 +6,7 @@ import { useAuth } from './auth/auth-state'
 import { LoginPage, RegisterPage } from './auth/AuthPages'
 import { EventCatalogPage, EventDetailPage } from './catalog/EventCatalogPage'
 import { BookingHistoryPage } from './bookings/BookingHistoryPage'
+import { AdminEventsPage } from './admin/AdminEventsPage'
 
 function Protected({ admin = false }: { admin?: boolean }) {
   const { identity } = useAuth()
@@ -63,7 +64,7 @@ function AppRoutes() {
       <Route path="/events" element={<EventCatalogPage />} />
       <Route path="/events/:id" element={<EventDetailPage />} />
       <Route path="/bookings" element={<BookingHistoryPage />} />
-      <Route element={<Protected admin />}><Route path="/admin" element={<Landing admin />} /></Route>
+      <Route element={<Protected admin />}><Route path="/admin" element={<AdminEventsPage />} /></Route>
     </Route></Route>
     <Route path="*" element={<Navigate to="/app" replace />} />
   </Routes>
