@@ -40,6 +40,12 @@ All event mutations require an `ADMIN` bearer token. `POST /api/events` creates 
 
 Creation requires `eventCode`, `name`, `venue`, `category`, future `startsAt` (ISO-8601 timestamp with offset), nonnegative `ticketPrice` with at most two decimal places, and positive `totalCapacity`. `coverImageUrl` is optional. Currency is fixed to INR and available seats initially equal total capacity. PUT accepts event details but rejects inventory fields; capacity changes use `add-seats`. Event codes are normalized to uppercase and remain unique after soft deletion. Booking-related restrictions on event updates and deletion will be added with the booking module.
 
+## Event discovery API
+
+`GET /api/events` lists upcoming events. `GET /api/events/search` lists upcoming events with optional, combinable `name` and `venue` case-insensitive partial matches, `category` case-insensitive exact match, `dateFrom` and `dateTo` (`YYYY-MM-DD` UTC dates), and `priceMin` and `priceMax` (INR). Date and price boundaries are inclusive. Started, past, and soft-deleted events are excluded; sold-out upcoming events remain visible. `GET /api/events/{id}` returns details for an event, including a started event, or `404` if the event is missing or soft-deleted. All three routes require a USER or ADMIN bearer token.
+
+List and search accept zero-based `page` (default `0`), `size` (default `20`, maximum `100`), `sortBy` (`startsAt`, `ticketPrice`, or `name`; default `startsAt`), and `direction` (`asc` or `desc`; default `asc`). Event ID breaks sorting ties in ascending order. Responses contain `content`, `page`, `size`, `totalElements`, `totalPages`, `hasNext`, and `hasPrevious`. Invalid ranges, dates, prices, paging, or sorting return `400` ProblemDetail. Filtering and pagination run in PostgreSQL. Redis caching is planned for Phase 08.
+
 ## Verification
 
 ```sh

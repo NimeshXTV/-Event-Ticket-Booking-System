@@ -100,6 +100,7 @@ class SecurityConfiguration {
                         .requestMatchers(HttpMethod.POST, "/api/events", "/api/events/*/add-seats").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.PUT, "/api/events/*").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.DELETE, "/api/events/*").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.GET, "/api/events", "/api/events/search", "/api/events/*").authenticated()
                         .requestMatchers("/api/admin/**").hasRole("ADMIN")
                         .anyRequest().authenticated())
                 .oauth2ResourceServer(oauth2 -> oauth2.jwt(jwt -> jwt.jwtAuthenticationConverter(converter)))

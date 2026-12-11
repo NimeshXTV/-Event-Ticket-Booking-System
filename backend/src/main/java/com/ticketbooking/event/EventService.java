@@ -5,10 +5,20 @@ import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.jpa.domain.Specification;
+
+import jakarta.persistence.criteria.Predicate;
 
 import java.time.Clock;
 import java.time.Instant;
+import java.time.LocalDate;
+import java.time.ZoneOffset;
+import java.math.BigDecimal;
+import java.util.ArrayList;
 import java.util.Locale;
+import java.util.Set;
 
 @Service
 class EventService {
@@ -18,6 +28,97 @@ class EventService {
     EventService(EventRepository events, Clock clock) {
         this.events = events;
         this.clock = clock;
+    }
+
+    @Transactional(readOnly = true)
+    EventPageResponse listUpcoming(EventPageOptions options) {
+        return search(EventSearchCriteria.empty(), options);
+    }
+
+    @Transactional(readOnly = true)
+    EventPageResponse search(EventSearchCriteria criteria, EventPageOptions options) {
+        validate(criteria, options);
+        Sort.Direction direction = Sort.Direction.fromString(options.direction());
+        Sort sort = Sort.by(direction, options.sortBy()).and(Sort.by("id").ascending());
+        return EventPageResponse.from(events.findAll(specification(criteria, clock.instant()),
+                PageRequest.of(options.page(), options.size(), sort)));
+    }
+
+    private static Specification<Event> specification(EventSearchCriteria criteria, Instant now) {
+        return (root, query, builder) -> {
+            ArrayList<Predicate> predicates = new ArrayList<>();
+            predicates.add(builder.isNull(root.get("deletedAt")));
+            predicates.add(builder.greaterThan(root.get("startsAt"), now));
+            if (criteria.name() != null) {
+                predicates.add(builder.like(builder.lower(root.get("name")),
+                        contains(criteria.name()), '\\'));
+            }
+            if (criteria.venue() != null) {
+                predicates.add(builder.like(builder.lower(root.get("venue")),
+                        contains(criteria.venue()), '\\'));
+            }
+            if (criteria.category() != null) {
+                predicates.add(builder.equal(builder.lower(root.get("category")),
+                        criteria.category().trim().toLowerCase(Locale.ROOT)));
+            }
+            if (criteria.dateFrom() != null) {
+                predicates.add(builder.greaterThanOrEqualTo(root.get("startsAt"),
+                        criteria.dateFrom().atStartOfDay(ZoneOffset.UTC).toInstant()));
+            }
+            if (criteria.dateTo() != null) {
+                predicates.add(builder.lessThan(root.get("startsAt"),
+                        criteria.dateTo().plusDays(1).atStartOfDay(ZoneOffset.UTC).toInstant()));
+            }
+            if (criteria.priceMin() != null) {
+                predicates.add(builder.greaterThanOrEqualTo(root.get("ticketPrice"), criteria.priceMin()));
+            }
+            if (criteria.priceMax() != null) {
+                predicates.add(builder.lessThanOrEqualTo(root.get("ticketPrice"), criteria.priceMax()));
+            }
+            return builder.and(predicates.toArray(Predicate[]::new));
+        };
+    }
+
+    private static String contains(String input) {
+        String escaped = input.trim().toLowerCase(Locale.ROOT)
+                .replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_");
+        return "%" + escaped + "%";
+    }
+
+    private static void validate(EventSearchCriteria criteria, EventPageOptions options) {
+        if (options.page() < 0 || options.size() < 1 || options.size() > 100) {
+            throw badSearch("Page must be nonnegative and size must be between 1 and 100");
+        }
+        if (!Set.of("startsAt", "ticketPrice", "name").contains(options.sortBy())) {
+            throw badSearch("Unsupported sort field");
+        }
+        if (!options.direction().equalsIgnoreCase("asc") && !options.direction().equalsIgnoreCase("desc")) {
+            throw badSearch("Sort direction must be asc or desc");
+        }
+        LocalDate from = criteria.dateFrom();
+        LocalDate to = criteria.dateTo();
+        if (from != null && to != null && from.isAfter(to)) {
+            throw badSearch("dateFrom must not be after dateTo");
+        }
+        if (to != null && to.equals(LocalDate.MAX)) {
+            throw badSearch("dateTo is outside the supported range");
+        }
+        BigDecimal min = criteria.priceMin();
+        BigDecimal max = criteria.priceMax();
+        if ((min != null && min.signum() < 0) || (max != null && max.signum() < 0)
+                || (min != null && max != null && min.compareTo(max) > 0)) {
+            throw badSearch("Invalid ticket price range");
+        }
+    }
+
+    private static ResponseStatusException badSearch(String message) {
+        return new ResponseStatusException(HttpStatus.BAD_REQUEST, message);
+    }
+
+    @Transactional(readOnly = true)
+    EventResponse details(long id) {
+        return events.findByIdAndDeletedAtIsNull(id).map(EventResponse::from).orElseThrow(
+                () -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Event not found"));
     }
 
     @Transactional
