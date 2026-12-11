@@ -92,6 +92,8 @@ describe('booking cancellation', () => {
     await user.click(within(dialog).getByRole('button', { name: 'Confirm cancellation' }))
     expect(within(dialog).getByRole('button', { name: /cancelling/i })).toBeDisabled()
     await user.click(within(dialog).getByRole('button', { name: /cancelling/i }))
+    await user.tab()
+    expect(dialog.contains(document.activeElement)).toBe(true)
     const calls = fetchMock.mock.calls.filter(args => String(args[0]).endsWith('/api/bookings/501/cancel'))
     expect(calls).toHaveLength(1)
     expect(calls[0][1].method).toBe('POST')
