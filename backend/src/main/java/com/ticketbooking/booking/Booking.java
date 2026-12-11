@@ -51,6 +51,14 @@ class Booking {
         this.bookedAt = bookedAt;
     }
 
+    void cancel(Instant now) {
+        if (status != BookingStatus.CONFIRMED) {
+            throw new IllegalStateException("Booking is already cancelled");
+        }
+        status = BookingStatus.CANCELLED;
+        cancelledAt = now;
+    }
+
     Long id() { return id; }
     long userId() { return userId; }
     long eventId() { return eventId; }

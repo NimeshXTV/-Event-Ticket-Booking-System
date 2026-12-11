@@ -84,6 +84,16 @@ class Event {
         updatedAt = now;
     }
 
+    void restoreSeats(int tickets, Instant now) {
+        if (tickets <= 0) throw new IllegalArgumentException("Tickets must be positive");
+        int restored = Math.addExact(availableSeats, tickets);
+        if (restored > totalCapacity) {
+            throw new IllegalStateException("Restoring tickets would exceed event capacity");
+        }
+        availableSeats = restored;
+        updatedAt = now;
+    }
+
     void softDelete(Instant now) {
         deletedAt = now;
         updatedAt = now;
