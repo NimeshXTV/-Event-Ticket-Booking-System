@@ -8,6 +8,7 @@ import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.context.annotation.Import;
 import org.springframework.http.MediaType;
 import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.security.oauth2.jose.jws.MacAlgorithm;
 import org.springframework.security.oauth2.jwt.JwsHeader;
 import org.springframework.security.oauth2.jwt.JwtClaimsSet;
@@ -23,6 +24,7 @@ import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.Executors;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
@@ -72,6 +74,8 @@ class EventManagementAcceptanceTest {
                 .andExpect(jsonPath("$.venue").value("Town Hall"))
                 .andExpect(jsonPath("$.availableSeats").value(10))
                 .andExpect(jsonPath("$.updatedAt").exists());
+        assertThat(jdbc.queryForObject("select updated_at is not null from events where id = ?", Boolean.class, id))
+                .isTrue();
     }
 
     @Test
@@ -103,6 +107,8 @@ class EventManagementAcceptanceTest {
                 .andExpect(jsonPath("$.availableSeats").value(15));
         mvc.perform(delete("/api/events/{id}", id).header("Authorization", bearer("ADMIN")))
                 .andExpect(status().isNoContent());
+        assertThat(jdbc.queryForObject("select deleted_at is not null from events where id = ?", Boolean.class, id))
+                .isTrue();
         mvc.perform(post("/api/events/{id}/add-seats", id).header("Authorization", bearer("ADMIN"))
                         .contentType(MediaType.APPLICATION_JSON).content("{\"seats\":1}"))
                 .andExpect(status().isNotFound());
@@ -182,6 +188,31 @@ class EventManagementAcceptanceTest {
                 .andExpect(status().isBadRequest());
         assertThat(jdbc.queryForObject("select total_capacity from events where id = ?", Integer.class, id))
                 .isEqualTo(10);
+    }
+
+    @Test
+    void fieldLengthsAndPricePrecisionAreValidated() throws Exception {
+        String body = event("FIELDS-" + UUID.randomUUID());
+        for (String invalid : new String[]{
+                body.replace("Concert", "N".repeat(201)),
+                body.replace("City Hall", "V".repeat(201)),
+                body.replace("CONCERT", "C".repeat(81)),
+                body.replace("100.00", "100.001")}) {
+            mvc.perform(post("/api/events").header("Authorization", bearer("ADMIN"))
+                            .contentType(MediaType.APPLICATION_JSON).content(invalid))
+                    .andExpect(status().isBadRequest())
+                    .andExpect(jsonPath("$.status").value(400));
+        }
+    }
+
+    @Test
+    void databaseEnforcesCaseInsensitiveEventCodeUniqueness() throws Exception {
+        long id = create("DB-" + UUID.randomUUID());
+        long otherId = create("OTHER-" + UUID.randomUUID());
+        String code = jdbc.queryForObject("select event_code from events where id = ?", String.class, id);
+        assertThatThrownBy(() -> jdbc.update("update events set event_code = ? where id = ?",
+                code.toLowerCase(java.util.Locale.ROOT), otherId))
+                .isInstanceOf(DataIntegrityViolationException.class);
     }
 
     private int addWhenReleased(CountDownLatch start, long id, int seats) throws Exception {
