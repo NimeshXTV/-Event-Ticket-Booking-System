@@ -204,7 +204,7 @@ describe('event details', () => {
       .mockResolvedValueOnce(json(200, event()))
     const user = userEvent.setup()
     await openDetails(fetchMock)
-    expect(screen.getByText(/loading event details/i)).toBeInTheDocument()
+    expect(await screen.findByText(/loading event details/i)).toBeInTheDocument()
     resolveDetails(json(503, { status: 503, title: 'Service Unavailable', detail: 'Event details unavailable' }))
     expect(await screen.findByText('Event details unavailable')).toBeInTheDocument()
     await user.click(screen.getByRole('button', { name: /retry/i }))

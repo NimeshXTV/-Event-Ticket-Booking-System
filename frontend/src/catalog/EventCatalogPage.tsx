@@ -1,6 +1,9 @@
 import { useState } from 'react'
+import type { FormEvent } from 'react'
 import { useQuery } from '@tanstack/react-query'
+import { Link, useParams } from 'react-router-dom'
 import { useAuth } from '../auth/auth-state'
+import { ApiError } from '../api/client'
 
 type EventSummary = {
   id: number
@@ -28,6 +31,20 @@ type EventPage = {
   hasPrevious: boolean
 }
 
+type SearchFilters = {
+  name: string
+  venue: string
+  category: string
+  dateFrom: string
+  dateTo: string
+  priceMin: string
+  priceMax: string
+}
+
+const emptyFilters: SearchFilters = {
+  name: '', venue: '', category: '', dateFrom: '', dateTo: '', priceMin: '', priceMax: '',
+}
+
 const sortOptions = [
   { value: 'startsAt:asc', label: 'Date: soonest first' },
   { value: 'startsAt:desc', label: 'Date: latest first' },
@@ -46,8 +63,9 @@ const formatPrice = (price: number) => new Intl.NumberFormat('en-IN', {
   style: 'currency', currency: 'INR',
 }).format(price)
 
-function EventCard({ event }: { event: EventSummary }) {
+function EventCard({ event, observedAt }: { event: EventSummary; observedAt: number }) {
   const soldOut = event.availableSeats === 0
+  const started = Date.parse(event.startsAt) <= observedAt
   return <article className="event-card">
     <div className="event-cover">
       {event.coverImageUrl
@@ -56,14 +74,14 @@ function EventCard({ event }: { event: EventSummary }) {
     </div>
     <div className="event-card-body">
       <span className="event-category">{event.category}</span>
-      <h2>{event.name}</h2>
+      <h2><Link to={`/events/${event.id}`} aria-label={`View details for ${event.name}`}>{event.name}</Link></h2>
       <p className="event-meta"><time dateTime={event.startsAt}>{formatDate(event.startsAt)} UTC</time></p>
       <p className="event-meta">{event.venue}</p>
       <div className="event-card-footer">
         <div><strong>{formatPrice(event.ticketPrice)}</strong>
           <span className="event-seats">{soldOut ? 'Sold out' : `${event.availableSeats} seats available`}</span></div>
         <button type="button" className="event-book-button" disabled aria-label={`Book tickets for ${event.name}`}
-          title={soldOut ? 'Sold out' : 'Booking opens in a later phase'}>
+          title={soldOut ? 'Sold out' : started ? 'Event has started' : 'Booking opens in a later phase'}>
           Book tickets
         </button>
       </div>
@@ -75,10 +93,48 @@ export function EventCatalogPage() {
   const { request } = useAuth()
   const [page, setPage] = useState(0)
   const [sort, setSort] = useState('startsAt:asc')
+  const [draft, setDraft] = useState<SearchFilters>(emptyFilters)
+  const [applied, setApplied] = useState<SearchFilters>(emptyFilters)
+  const [validation, setValidation] = useState('')
   const [sortBy, direction] = sort.split(':')
+  const searching = Object.values(applied).some(Boolean)
+  const change = (field: keyof SearchFilters, value: string) => {
+    setDraft(current => ({ ...current, [field]: value }))
+    setValidation('')
+  }
+  const submit = (submitEvent: FormEvent<HTMLFormElement>) => {
+    submitEvent.preventDefault()
+    if (draft.dateFrom && draft.dateTo && draft.dateFrom > draft.dateTo) {
+      setValidation('Start date must be on or before end date.')
+      return
+    }
+    const minimum = draft.priceMin === '' ? null : Number(draft.priceMin)
+    const maximum = draft.priceMax === '' ? null : Number(draft.priceMax)
+    if ((minimum !== null && minimum < 0) || (maximum !== null && maximum < 0)) {
+      setValidation('Prices must not be negative.')
+      return
+    }
+    if (minimum !== null && maximum !== null && minimum > maximum) {
+      setValidation('Minimum price must not exceed maximum price.')
+      return
+    }
+    setValidation('')
+    setPage(0)
+    setApplied(Object.fromEntries(Object.entries(draft).map(([key, value]) => [key, value.trim()])) as SearchFilters)
+  }
+  const clear = () => {
+    setDraft(emptyFilters)
+    setApplied(emptyFilters)
+    setValidation('')
+    setPage(0)
+  }
   const catalog = useQuery({
-    queryKey: ['event-catalog', page, sort],
-    queryFn: () => request<EventPage>(`/api/events?page=${page}&size=20&sortBy=${sortBy}&direction=${direction}`),
+    queryKey: ['events', searching ? 'search' : 'list', searching ? applied : null, page, sort],
+    queryFn: () => {
+      const params = new URLSearchParams({ page: String(page), size: '20', sortBy, direction })
+      if (searching) Object.entries(applied).forEach(([key, value]) => { if (value) params.set(key, value) })
+      return request<EventPage>(`/api/events${searching ? '/search' : ''}?${params}`)
+    },
   })
 
   return <section className="catalog-page">
@@ -90,6 +146,22 @@ export function EventCatalogPage() {
           {sortOptions.map(option => <option key={option.value} value={option.value}>{option.label}</option>)}
         </select></div>
     </div>
+    <form className="catalog-filters" onSubmit={submit} noValidate>
+      <div className="catalog-filter-grid">
+        <label>Search by name<input type="text" value={draft.name} onChange={event => change('name', event.target.value)} /></label>
+        <label>Venue<input value={draft.venue} onChange={event => change('venue', event.target.value)} /></label>
+        <label>Category<input value={draft.category} onChange={event => change('category', event.target.value)} /></label>
+        <label>From date<input type="date" value={draft.dateFrom} onChange={event => change('dateFrom', event.target.value)} /></label>
+        <label>To date<input type="date" value={draft.dateTo} onChange={event => change('dateTo', event.target.value)} /></label>
+        <label>Minimum price<input type="number" min="0" step="0.01" value={draft.priceMin} onChange={event => change('priceMin', event.target.value)} /></label>
+        <label>Maximum price<input type="number" min="0" step="0.01" value={draft.priceMax} onChange={event => change('priceMax', event.target.value)} /></label>
+      </div>
+      {validation && <p className="catalog-validation" role="alert">{validation}</p>}
+      <div className="catalog-filter-actions">
+        <button type="submit" className="catalog-control">Search events</button>
+        <button type="button" className="catalog-clear" onClick={clear}>Clear filters</button>
+      </div>
+    </form>
     {catalog.isPending && <p className="catalog-state" role="status">Loading events…</p>}
     {catalog.isError && <div className="catalog-state" role="alert">
       <p>{catalog.error instanceof Error ? catalog.error.message : 'Could not load events.'}</p>
@@ -97,8 +169,8 @@ export function EventCatalogPage() {
     </div>}
     {catalog.isSuccess && <>
       {catalog.data.content.length === 0
-        ? <p className="catalog-state">No upcoming events right now.</p>
-        : <div className="event-grid">{catalog.data.content.map(event => <EventCard key={event.id} event={event} />)}</div>}
+        ? <p className="catalog-state">{searching ? 'No events match your filters.' : 'No upcoming events right now.'}</p>
+        : <div className="event-grid">{catalog.data.content.map(event => <EventCard key={event.id} event={event} observedAt={catalog.dataUpdatedAt} />)}</div>}
       {catalog.data.totalPages > 1 && <nav className="catalog-pagination" aria-label="Event pages">
         <button type="button" className="catalog-control" disabled={!catalog.data.hasPrevious}
           onClick={() => setPage(current => current - 1)}>Previous</button>
@@ -107,5 +179,42 @@ export function EventCatalogPage() {
           onClick={() => setPage(current => current + 1)}>Next</button>
       </nav>}
     </>}
+  </section>
+}
+
+export function EventDetailPage() {
+  const { id } = useParams()
+  const { request } = useAuth()
+  const details = useQuery({
+    queryKey: ['events', 'detail', id],
+    queryFn: () => request<EventSummary>(`/api/events/${id}`),
+  })
+  return <section className="event-detail-page">
+    <Link className="event-back" to="/events">← Back to events</Link>
+    {details.isPending && <p className="catalog-state" role="status">Loading event details…</p>}
+    {details.isError && <div className="catalog-state" role="alert">
+      <p>{details.error instanceof ApiError && details.error.status === 404
+        ? 'Event not found.' : details.error instanceof Error ? details.error.message : 'Could not load event details.'}</p>
+      {!(details.error instanceof ApiError && details.error.status === 404) &&
+        <button type="button" className="catalog-control" onClick={() => void details.refetch()}>Retry</button>}
+    </div>}
+    {details.isSuccess && <article className="event-detail-card">
+      <div className="event-detail-cover">{details.data.coverImageUrl
+        ? <img src={details.data.coverImageUrl} alt={details.data.name} />
+        : <span className="event-cover-fallback">No image available</span>}</div>
+      <div className="event-detail-content">
+        <span className="event-category">{details.data.category}</span>
+        <h1>{details.data.name}</h1>
+        <p className="event-meta"><time dateTime={details.data.startsAt}>{formatDate(details.data.startsAt)} UTC</time></p>
+        <p className="event-meta">{details.data.venue}</p>
+        <strong className="event-detail-price">{formatPrice(details.data.ticketPrice)}</strong>
+        <p className="event-seats">{details.data.availableSeats === 0 ? 'Sold out' : `${details.data.availableSeats} seats available`}</p>
+        <button type="button" className="event-book-button" disabled
+          title={details.data.availableSeats === 0 ? 'Sold out'
+            : Date.parse(details.data.startsAt) <= details.dataUpdatedAt ? 'Event has started' : 'Booking opens in a later phase'}>
+          Book tickets
+        </button>
+      </div>
+    </article>}
   </section>
 }
