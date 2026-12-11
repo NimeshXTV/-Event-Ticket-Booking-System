@@ -25,6 +25,11 @@ class BookingController {
         return bookings.history(principal.getSubject());
     }
 
+    @PostMapping("/api/bookings/{id}/cancel")
+    BookingResponse cancel(@PathVariable long id, @AuthenticationPrincipal Jwt principal) {
+        return bookings.cancel(id, principal.getSubject());
+    }
+
     @PostMapping("/api/events/{id}/book")
     ResponseEntity<?> book(@PathVariable long id, @Valid @RequestBody BookingRequest request,
                            @RequestHeader(value = "Idempotency-Key", required = false) String key,

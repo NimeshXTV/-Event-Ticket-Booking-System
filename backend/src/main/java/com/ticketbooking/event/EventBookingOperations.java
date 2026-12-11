@@ -41,4 +41,23 @@ public class EventBookingOperations {
         return events.findAllById(eventIds).stream().map(EventBookingDetails::from)
                 .collect(Collectors.toMap(EventBookingDetails::id, details -> details));
     }
+
+    @Transactional(propagation = Propagation.MANDATORY)
+    public void lockForCancellation(long eventId) {
+        events.findByIdForUpdate(eventId).orElseThrow(
+                () -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Event not found"));
+    }
+
+    @Transactional(propagation = Propagation.MANDATORY)
+    public void restoreCancelledSeats(long eventId, int tickets) {
+        Event event = events.findByIdForUpdate(eventId).orElseThrow(
+                () -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Event not found"));
+        if (event.deletedAt() != null) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "Event is deleted");
+        }
+        if (!event.startsAt().isAfter(clock.instant())) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "Event has started");
+        }
+        event.restoreSeats(tickets, clock.instant());
+    }
 }

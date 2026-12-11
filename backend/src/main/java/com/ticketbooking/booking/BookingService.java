@@ -63,6 +63,30 @@ class BookingService {
                 booking, details.get(booking.eventId()))).toList();
     }
 
+    @Transactional
+    BookingResponse cancel(long bookingId, String principalSubject) {
+        long userId = userId(principalSubject);
+        long eventId = bookings.findEventIdById(bookingId).orElseThrow(
+                () -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Booking not found"));
+        // All inventory and management paths lock the event before touching booking rows.
+        events.lockForCancellation(eventId);
+        Booking booking = bookings.findByIdForUpdate(bookingId).orElseThrow(
+                () -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Booking not found"));
+        if (booking.userId() != userId) {
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Booking belongs to another user");
+        }
+        if (booking.status() != BookingStatus.CONFIRMED) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "Booking is already cancelled");
+        }
+        events.restoreCancelledSeats(eventId, booking.ticketQuantity());
+        Instant now = clock.instant();
+        booking.cancel(now);
+        bookings.saveAndFlush(booking);
+        outbox.bookingCancelled(booking.id(), userId, eventId, booking.ticketQuantity(),
+                booking.unitPrice(), booking.totalPrice(), booking.currency(), now);
+        return BookingResponse.from(booking);
+    }
+
     private BookingResponse createBooking(long eventId, int tickets, long userId) {
         EventBookingSnapshot snapshot = events.reserve(eventId, tickets);
         Booking booking = bookings.saveAndFlush(new Booking(userId, snapshot.eventId(), tickets,
