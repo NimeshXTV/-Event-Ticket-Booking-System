@@ -7,6 +7,7 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.context.annotation.Import;
 import org.springframework.http.MediaType;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.security.oauth2.jose.jws.MacAlgorithm;
 import org.springframework.security.oauth2.jwt.JwsHeader;
 import org.springframework.security.oauth2.jwt.JwtClaimsSet;
@@ -18,6 +19,8 @@ import java.time.Instant;
 import java.math.BigDecimal;
 import java.util.Map;
 import java.util.UUID;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.Executors;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
@@ -30,6 +33,7 @@ class EventManagementAcceptanceTest {
     @Autowired MockMvc mvc;
     @Autowired JwtEncoder encoder;
     @Autowired ObjectMapper json;
+    @Autowired JdbcTemplate jdbc;
 
     @Test
     void eventMutationsRequireAdmin() throws Exception {
@@ -102,6 +106,73 @@ class EventManagementAcceptanceTest {
         mvc.perform(post("/api/events/{id}/add-seats", id).header("Authorization", bearer("ADMIN"))
                         .contentType(MediaType.APPLICATION_JSON).content("{\"seats\":1}"))
                 .andExpect(status().isNotFound());
+    }
+
+    @Test
+    void capacityMustBePositiveAndStartMustBeFuture() throws Exception {
+        mvc.perform(post("/api/events").header("Authorization", bearer("ADMIN"))
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(event("ZERO-" + UUID.randomUUID()).replace("\"totalCapacity\":10", "\"totalCapacity\":0")))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.status").value(400));
+        mvc.perform(post("/api/events").header("Authorization", bearer("ADMIN"))
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(event("PAST-" + UUID.randomUUID()).replace("2099-01-01", "2000-01-01")))
+                .andExpect(status().isBadRequest());
+    }
+
+    @Test
+    void duplicateCodeOnUpdateLeavesOriginalEventUntouched() throws Exception {
+        String original = "ORIGINAL-" + UUID.randomUUID();
+        long id = create(original);
+        String occupied = "OCCUPIED-" + UUID.randomUUID();
+        create(occupied);
+        mvc.perform(put("/api/events/{id}", id).header("Authorization", bearer("ADMIN"))
+                        .contentType(MediaType.APPLICATION_JSON).content(event(occupied)))
+                .andExpect(status().isConflict())
+                .andExpect(jsonPath("$.status").value(409));
+        assertThat(jdbc.queryForObject("select event_code from events where id = ?", String.class, id))
+                .isEqualTo(original.toUpperCase(java.util.Locale.ROOT));
+    }
+
+    @Test
+    void seatInputAndIntegerOverflowLeaveInventoryUntouched() throws Exception {
+        long id = create("LIMIT-" + UUID.randomUUID());
+        mvc.perform(post("/api/events/{id}/add-seats", id).header("Authorization", bearer("ADMIN"))
+                        .contentType(MediaType.APPLICATION_JSON).content("{\"seats\":0}"))
+                .andExpect(status().isBadRequest());
+        jdbc.update("update events set total_capacity = ?, available_seats = ? where id = ?",
+                Integer.MAX_VALUE, Integer.MAX_VALUE, id);
+        mvc.perform(post("/api/events/{id}/add-seats", id).header("Authorization", bearer("ADMIN"))
+                        .contentType(MediaType.APPLICATION_JSON).content("{\"seats\":1}"))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.status").value(400));
+        assertThat(jdbc.queryForObject("select available_seats from events where id = ?", Integer.class, id))
+                .isEqualTo(Integer.MAX_VALUE);
+    }
+
+    @Test
+    void concurrentSeatAdditionsDoNotLoseUpdates() throws Exception {
+        long id = create("CONCURRENT-" + UUID.randomUUID());
+        CountDownLatch start = new CountDownLatch(1);
+        try (var executor = Executors.newFixedThreadPool(2)) {
+            var first = executor.submit(() -> addWhenReleased(start, id, 5));
+            var second = executor.submit(() -> addWhenReleased(start, id, 7));
+            start.countDown();
+            assertThat(first.get()).isEqualTo(200);
+            assertThat(second.get()).isEqualTo(200);
+        }
+        assertThat(jdbc.queryForObject("select total_capacity from events where id = ?", Integer.class, id))
+                .isEqualTo(22);
+        assertThat(jdbc.queryForObject("select available_seats from events where id = ?", Integer.class, id))
+                .isEqualTo(22);
+    }
+
+    private int addWhenReleased(CountDownLatch start, long id, int seats) throws Exception {
+        start.await();
+        return mvc.perform(post("/api/events/{id}/add-seats", id).header("Authorization", bearer("ADMIN"))
+                .contentType(MediaType.APPLICATION_JSON)
+                .content("{\"seats\":" + seats + "}")).andReturn().getResponse().getStatus();
     }
 
     private long create(String code) throws Exception {
