@@ -24,10 +24,12 @@ import java.util.Set;
 class EventService {
     private final EventRepository events;
     private final Clock clock;
+    private final ConfirmedBookingLookup confirmedBookings;
 
-    EventService(EventRepository events, Clock clock) {
+    EventService(EventRepository events, Clock clock, ConfirmedBookingLookup confirmedBookings) {
         this.events = events;
         this.clock = clock;
+        this.confirmedBookings = confirmedBookings;
     }
 
     @Transactional(readOnly = true)
@@ -140,6 +142,11 @@ class EventService {
         Event event = active(id);
         Instant now = clock.instant();
         requireFuture(request.startsAt(), now);
+        if ((!event.startsAt().equals(request.startsAt()) || !event.venue().equals(request.venue().trim()))
+                && confirmedBookings.existsForEvent(id)) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT,
+                    "Event date or venue cannot change while confirmed bookings exist");
+        }
         event.update(code(request.eventCode()), request.name().trim(), request.venue().trim(),
                 request.category().trim(), request.startsAt(), request.ticketPrice(),
                 request.coverImageUrl(), now);
@@ -164,6 +171,10 @@ class EventService {
     @Transactional
     void delete(long id) {
         Event event = active(id);
+        if (confirmedBookings.existsForEvent(id)) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT,
+                    "Event cannot be deleted while confirmed bookings exist");
+        }
         event.softDelete(clock.instant());
         events.saveAndFlush(event);
     }

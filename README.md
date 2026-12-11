@@ -38,13 +38,19 @@ The Vite development URL is printed by the command (normally <http://localhost:5
 
 All event mutations require an `ADMIN` bearer token. `POST /api/events` creates an event and returns `201`. `PUT /api/events/{id}` updates event details and returns `200`. `POST /api/events/{id}/add-seats` accepts `{ "seats": 50 }` and returns `200`. `DELETE /api/events/{id}` soft-deletes the event and returns `204`. Invalid requests return `400`, duplicate event codes return `409`, and missing or deleted events return `404`; errors use ProblemDetail. Unauthenticated requests return `401` and a `USER` token receives `403`.
 
-Creation requires `eventCode`, `name`, `venue`, `category`, future `startsAt` (ISO-8601 timestamp with offset), nonnegative `ticketPrice` with at most two decimal places, and positive `totalCapacity`. `coverImageUrl` is optional. Currency is fixed to INR and available seats initially equal total capacity. PUT accepts event details but rejects inventory fields; capacity changes use `add-seats`. Event codes are normalized to uppercase and remain unique after soft deletion. Booking-related restrictions on event updates and deletion will be added with the booking module.
+Creation requires `eventCode`, `name`, `venue`, `category`, future `startsAt` (ISO-8601 timestamp with offset), nonnegative `ticketPrice` with at most two decimal places, and positive `totalCapacity`. `coverImageUrl` is optional. Currency is fixed to INR and available seats initially equal total capacity. PUT accepts event details but rejects inventory fields; capacity changes use `add-seats`. Event codes are normalized to uppercase and remain unique after soft deletion. Events with confirmed bookings cannot be deleted or have their start time or venue changed; other valid metadata and price changes remain available.
 
 ## Event discovery API
 
 `GET /api/events` lists upcoming events. `GET /api/events/search` lists upcoming events with optional, combinable `name` and `venue` case-insensitive partial matches, `category` case-insensitive exact match, `dateFrom` and `dateTo` (`YYYY-MM-DD` UTC dates), and `priceMin` and `priceMax` (INR). Date and price boundaries are inclusive. Started, past, and soft-deleted events are excluded; sold-out upcoming events remain visible. `GET /api/events/{id}` returns details for an event, including a started event, or `404` if the event is missing or soft-deleted. All three routes require a USER or ADMIN bearer token.
 
 List and search accept zero-based `page` (default `0`), `size` (default `20`, maximum `100`), `sortBy` (`startsAt`, `ticketPrice`, or `name`; default `startsAt`), and `direction` (`asc` or `desc`; default `asc`). Event ID breaks sorting ties in ascending order. Responses contain `content`, `page`, `size`, `totalElements`, `totalPages`, `hasNext`, and `hasPrevious`. Invalid ranges, dates, prices, paging, or sorting return `400` ProblemDetail. Filtering and pagination run in PostgreSQL. Redis caching is planned for Phase 08.
+
+## Booking API
+
+`POST /api/events/{id}/book` requires a USER or ADMIN bearer token and a JSON body such as `{ "tickets": 2 }`. Tickets must be a positive JSON integer. The server takes the booking owner from the token, the unit price from the persisted event, and calculates the total in INR. Success returns `201` with the confirmed booking ID, owner ID, event ID, quantity, unit and total prices, status, and timestamp. Repeated bookings by one user are allowed. Invalid quantities return `400`; missing or deleted events return `404`; started events and insufficient seats return `409`; missing authentication returns `401`. Errors use ProblemDetail.
+
+Booking, seat deduction, and a `BOOKING_CONFIRMED` notification outbox row commit in one transaction. The outbox stores a JSON payload for future delivery and no email is sent yet. Booking idempotency, cancellation, booking history, and email delivery belong to later phases.
 
 ## Verification
 
