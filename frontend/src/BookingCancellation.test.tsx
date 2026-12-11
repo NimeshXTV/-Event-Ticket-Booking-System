@@ -114,13 +114,46 @@ describe('booking cancellation', () => {
     [409, 'Event has started.'],
   ])('shows %i ProblemDetail without falsely cancelling the booking', async (status, detail) => {
     const fetchMock = vi.fn().mockResolvedValueOnce(login()).mockResolvedValueOnce(json(200, [booking()]))
-      .mockResolvedValueOnce(problem(status, detail))
+      .mockResolvedValueOnce(problem(status, detail)).mockResolvedValue(json(200, [booking()]))
     const user = await openHistory(fetchMock)
     const dialog = await reviewCancellation(user)
     await user.click(within(dialog).getByRole('button', { name: 'Confirm cancellation' }))
     expect(await within(dialog).findByRole('alert')).toHaveTextContent(detail)
     expect(screen.getByText('Confirmed')).toBeInTheDocument()
     expect(screen.queryByText('Cancelled')).not.toBeInTheDocument()
+  })
+
+  async function conflictOnCancellation() {
+    const fetchMock = vi.fn().mockResolvedValueOnce(login()).mockResolvedValueOnce(json(200, [booking()]))
+      .mockResolvedValueOnce(problem(409, 'Booking is already cancelled'))
+      .mockResolvedValue(json(200, [booking({ status: 'CANCELLED', cancelledAt: cancelledResponse().cancelledAt })]))
+    const user = await openHistory(fetchMock)
+    const dialog = await reviewCancellation(user)
+    await user.click(within(dialog).getByRole('button', { name: 'Confirm cancellation' }))
+    expect(await within(dialog).findByRole('alert')).toHaveTextContent('Booking is already cancelled')
+    return { user, dialog, fetchMock }
+  }
+
+  test('after a 409 conflict disables confirmation so the rejected request is not resent', async () => {
+    const { user, dialog, fetchMock } = await conflictOnCancellation()
+    const confirm = within(dialog).getByRole('button', { name: 'Confirm cancellation' })
+    expect(confirm).toBeDisabled()
+    await user.click(confirm)
+    expect(fetchMock.mock.calls.filter(args => String(args[0]).endsWith('/api/bookings/501/cancel'))).toHaveLength(1)
+  })
+
+  test('after a 409 conflict refreshes booking history to show the server status', async () => {
+    const { fetchMock } = await conflictOnCancellation()
+    await waitFor(() => expect(screen.getByText('Cancelled')).toBeInTheDocument())
+    expect(fetchMock.mock.calls.filter(args => String(args[0]).endsWith('/api/bookings/me'))).toHaveLength(2)
+  })
+
+  test('dismissing after a conflict removed the cancel button moves focus to the booking heading', async () => {
+    const { user } = await conflictOnCancellation()
+    await waitFor(() => expect(screen.getByText('Cancelled')).toBeInTheDocument())
+    await user.keyboard('{Escape}')
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Jazz Nights' })).toHaveFocus()
   })
 
   test('treats a network failure as uncertain and leaves history unchanged', async () => {
