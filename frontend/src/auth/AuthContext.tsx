@@ -10,6 +10,7 @@ export type RegistrationRequest = { name: string; email: string; password: strin
 type RegistrationResponse = { id: number; name: string; email: string; role: Role; createdAt: string }
 type AuthState = {
   identity: Identity | null
+  notice: string
   login: (email: string, password: string) => Promise<Role>
   register: (request: RegistrationRequest) => Promise<RegistrationResponse>
   logout: () => void
@@ -34,14 +35,20 @@ function decodeIdentity(token: string): Identity {
 export function AuthProvider({ children }: { children: ReactNode }) {
   const queryClient = useQueryClient()
   const [session, setSession] = useState<{ token: string; identity: Identity } | null>(null)
-  const logout = useCallback(() => { setSession(null); queryClient.clear() }, [queryClient])
+  const [notice, setNotice] = useState('')
+  const logout = useCallback(() => { setSession(null); setNotice(''); queryClient.clear() }, [queryClient])
+  const expire = useCallback(() => {
+    setSession(null)
+    setNotice('Your session expired. Please sign in again.')
+    queryClient.clear()
+  }, [queryClient])
   useEffect(() => {
     if (!session) return
-    const timer = window.setTimeout(logout, Math.max(0, session.identity.expiresAt - Date.now()))
+    const timer = window.setTimeout(expire, Math.max(0, session.identity.expiresAt - Date.now()))
     return () => window.clearTimeout(timer)
-  }, [session, logout])
+  }, [session, expire])
   const value = useMemo<AuthState>(() => ({
-    identity: session?.identity ?? null, logout,
+    identity: session?.identity ?? null, notice, logout,
     async login(email, password) {
       const result = await apiRequest<LoginResponse>('/api/auth/login', {
         method: 'POST', body: JSON.stringify({ email, password }),
@@ -49,14 +56,15 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       if (result.tokenType !== 'Bearer' || !result.accessToken) throw new Error('The server returned an invalid session. Please try again.')
       const identity = decodeIdentity(result.accessToken)
       queryClient.clear()
+      setNotice('')
       setSession({ token: result.accessToken, identity })
       return identity.role
     },
     register: request => apiRequest<RegistrationResponse>('/api/auth/register', {
       method: 'POST', body: JSON.stringify(request),
     }),
-    request: (path, init) => apiRequest(path, init, { token: () => session?.token ?? null, expired: logout }),
-  }), [session, logout, queryClient])
+    request: (path, init) => apiRequest(path, init, { token: () => session?.token ?? null, expired: expire }),
+  }), [session, notice, logout, expire, queryClient])
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>
 }
 

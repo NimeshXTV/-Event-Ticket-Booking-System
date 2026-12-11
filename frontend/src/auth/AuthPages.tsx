@@ -62,7 +62,7 @@ type LoginFields = { email: string; password: string }
 export function LoginPage() {
   const navigate = useNavigate()
   const location = useLocation()
-  const { identity, login } = useAuth()
+  const { identity, login, notice } = useAuth()
   const { register: field, handleSubmit, formState: { errors, isSubmitting } } = useForm<LoginFields>()
   const [serverError, setServerError] = useState('')
   const submit = handleSubmit(async values => {
@@ -77,6 +77,7 @@ export function LoginPage() {
   if (identity) return <Navigate to={identity.role === 'ADMIN' ? '/admin' : '/app'} replace />
   return <AuthFrame title="Welcome back" subtitle="Sign in to continue your story.">
     {location.state?.registered && <p role="status" className="success-note">Account created. Please sign in.</p>}
+    {notice && <p role="status" className="form-alert">{notice}</p>}
     <form onSubmit={submit} noValidate>
       <FormField label="Email" type="email" autoComplete="email" placeholder="you@example.com" error={errors.email?.message}
         {...field('email', { required: 'Email is required', maxLength: { value: 320, message: 'Email must be at most 320 characters' }, pattern: { value: emailPattern, message: 'Enter a valid email address' } })} />
