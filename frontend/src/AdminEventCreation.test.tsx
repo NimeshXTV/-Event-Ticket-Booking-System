@@ -79,6 +79,7 @@ describe('administrative event dashboard', () => {
     const fetchMock = vi.fn().mockResolvedValueOnce(login())
       .mockImplementationOnce(() => new Promise<Response>(resolve => { resolveList = resolve }))
     await openAdmin(fetchMock)
+    await waitFor(() => expect(callsTo(fetchMock, url => url.includes('/api/events?'))).toHaveLength(1))
     expect(screen.getByRole('status')).toHaveTextContent(/loading events/i)
     resolveList(json(200, page([])))
     expect(await screen.findByText(/no upcoming events/i)).toBeInTheDocument()
