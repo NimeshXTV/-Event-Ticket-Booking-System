@@ -59,7 +59,7 @@ class EventDiscoveryAcceptanceTest {
     void listingsExcludeStartedPastAndDeletedButRetainSoldOut() throws Exception {
         long soldOut = insert("Sold out", "Hall", "CONCERT", NOW.plusSeconds(1), "100.00", 0, false);
         long upcoming = insert("Upcoming", "Hall", "CONCERT", NOW.plusSeconds(7200), "200.00", 8, false);
-        insert("Started", "Hall", "CONCERT", NOW, "100.00", 8, false);
+        long started = insert("Started", "Hall", "CONCERT", NOW, "100.00", 8, false);
         insert("Past", "Hall", "CONCERT", NOW.minusSeconds(1), "100.00", 8, false);
         long deleted = insert("Deleted", "Hall", "CONCERT", NOW.plusSeconds(3600), "100.00", 8, true);
 
@@ -80,6 +80,9 @@ class EventDiscoveryAcceptanceTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.id").value(soldOut))
                 .andExpect(jsonPath("$.currency").value("INR"));
+        mvc.perform(get("/api/events/{id}", started).header("Authorization", bearer("USER")))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.id").value(started));
     }
 
     @Test
@@ -146,7 +149,17 @@ class EventDiscoveryAcceptanceTest {
         mvc.perform(get("/api/events").header("Authorization", bearer("USER"))
                         .param("sortBy", "name").param("direction", "asc"))
                 .andExpect(status().isOk())
+                .andExpect(jsonPath("$.size").value(20))
                 .andExpect(jsonPath("$.content[0].id").value(second));
+        mvc.perform(get("/api/events").header("Authorization", bearer("USER"))
+                        .param("page", "2").param("size", "2"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.content").isEmpty())
+                .andExpect(jsonPath("$.totalElements").value(4));
+        mvc.perform(get("/api/events").header("Authorization", bearer("USER"))
+                        .param("size", "100"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.size").value(100));
     }
 
     @Test
@@ -168,6 +181,22 @@ class EventDiscoveryAcceptanceTest {
                     .andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_PROBLEM_JSON))
                     .andExpect(jsonPath("$.status").value(400));
         }
+        mvc.perform(get("/api/events").header("Authorization", bearer("USER"))
+                        .param("sortBy", "category"))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.status").value(400));
+    }
+
+    @Test
+    void percentAndUnderscoreInTextFiltersAreLiteral() throws Exception {
+        long match = insert("100% Night", "Hall_1", "CONCERT",
+                NOW.plusSeconds(3600), "100.00", 10, false);
+        insert("100X Night", "HallA1", "CONCERT", NOW.plusSeconds(7200), "100.00", 10, false);
+        mvc.perform(get("/api/events/search").header("Authorization", bearer("USER"))
+                        .param("name", "100%").param("venue", "Hall_1"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.totalElements").value(1))
+                .andExpect(jsonPath("$.content[0].id").value(match));
     }
 
     private long insert(String name, String venue, String category, Instant startsAt,
