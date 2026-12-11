@@ -67,7 +67,7 @@ class EventManagementAcceptanceTest {
         assertThat(id).isPositive();
         mvc.perform(put("/api/events/{id}", id).header("Authorization", bearer("ADMIN"))
                         .contentType(MediaType.APPLICATION_JSON)
-                        .content(event("UPDATED-" + UUID.randomUUID()).replace("City Hall", "Town Hall")))
+                        .content(updateEvent("UPDATED-" + UUID.randomUUID()).replace("City Hall", "Town Hall")))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.venue").value("Town Hall"))
                 .andExpect(jsonPath("$.availableSeats").value(10))
@@ -128,7 +128,7 @@ class EventManagementAcceptanceTest {
         String occupied = "OCCUPIED-" + UUID.randomUUID();
         create(occupied);
         mvc.perform(put("/api/events/{id}", id).header("Authorization", bearer("ADMIN"))
-                        .contentType(MediaType.APPLICATION_JSON).content(event(occupied)))
+                        .contentType(MediaType.APPLICATION_JSON).content(updateEvent(occupied)))
                 .andExpect(status().isConflict())
                 .andExpect(jsonPath("$.status").value(409));
         assertThat(jdbc.queryForObject("select event_code from events where id = ?", String.class, id))
@@ -168,6 +168,22 @@ class EventManagementAcceptanceTest {
                 .isEqualTo(22);
     }
 
+    @Test
+    void updateRejectsInventoryFields() throws Exception {
+        long id = create("IMMUTABLE-" + UUID.randomUUID());
+        mvc.perform(put("/api/events/{id}", id).header("Authorization", bearer("ADMIN"))
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(event("CAPACITY-" + UUID.randomUUID()).replace("\"totalCapacity\":10", "\"totalCapacity\":99")))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.status").value(400));
+        mvc.perform(put("/api/events/{id}", id).header("Authorization", bearer("ADMIN"))
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(updateEvent("SEATS-" + UUID.randomUUID()).replace("{", "{\"availableSeats\":99,")))
+                .andExpect(status().isBadRequest());
+        assertThat(jdbc.queryForObject("select total_capacity from events where id = ?", Integer.class, id))
+                .isEqualTo(10);
+    }
+
     private int addWhenReleased(CountDownLatch start, long id, int seats) throws Exception {
         start.await();
         return mvc.perform(post("/api/events/{id}/add-seats", id).header("Authorization", bearer("ADMIN"))
@@ -186,6 +202,12 @@ class EventManagementAcceptanceTest {
         return json.writeValueAsString(Map.of("eventCode", code, "name", "Concert",
                 "venue", "City Hall", "category", "CONCERT", "startsAt", "2099-01-01T12:00:00Z",
                 "ticketPrice", new BigDecimal("100.00"), "totalCapacity", 10));
+    }
+
+    private String updateEvent(String code) throws Exception {
+        return json.writeValueAsString(Map.of("eventCode", code, "name", "Concert",
+                "venue", "City Hall", "category", "CONCERT", "startsAt", "2099-01-01T12:00:00Z",
+                "ticketPrice", new BigDecimal("100.00")));
     }
 
     private String bearer(String role) {
