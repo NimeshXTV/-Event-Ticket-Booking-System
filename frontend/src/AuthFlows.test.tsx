@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
-import { render, screen, waitFor } from '@testing-library/react'
+import { cleanup, render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import App from './App'
 
@@ -10,6 +10,7 @@ const response = (status: number, body: unknown) =>
   })
 
 beforeEach(() => {
+  cleanup()
   window.history.replaceState({}, '', '/register')
 })
 
@@ -50,6 +51,8 @@ describe('registration', () => {
     await user.type(screen.getByLabelText(/^name$/i), 'Nimesh')
     await user.type(screen.getByLabelText(/^email$/i), 'nimesh@example.com')
     await user.type(screen.getByLabelText(/^password$/i), 'securePass123')
+    expect(screen.getByLabelText(/^email$/i)).toHaveValue('nimesh@example.com')
+    expect(screen.getByLabelText(/^password$/i)).toHaveValue('securePass123')
     await user.click(screen.getByRole('button', { name: /create account/i }))
     expect(await screen.findByRole('alert')).toHaveTextContent('Email is already registered')
     expect(screen.getByLabelText(/^email$/i)).toHaveValue('nimesh@example.com')
