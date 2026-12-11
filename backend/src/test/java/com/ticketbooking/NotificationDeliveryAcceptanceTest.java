@@ -3,11 +3,13 @@ package com.ticketbooking;
 import com.icegreen.greenmail.util.GreenMail;
 import com.icegreen.greenmail.util.ServerSetup;
 import com.ticketbooking.notification.NotificationDeliveryWorker;
+import com.ticketbooking.notification.NotificationOutboxStore;
 import jakarta.mail.internet.MimeMessage;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.ApplicationContext;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.http.MediaType;
@@ -32,6 +34,9 @@ import java.time.ZoneId;
 import java.time.ZoneOffset;
 import java.time.temporal.ChronoUnit;
 import java.util.UUID;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.Executors;
+import java.util.concurrent.TimeUnit;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
@@ -54,12 +59,19 @@ class NotificationDeliveryAcceptanceTest {
     @Autowired JdbcTemplate jdbc;
     @Autowired JwtEncoder tokens;
     @Autowired NotificationDeliveryWorker worker;
+    @Autowired NotificationOutboxStore outbox;
+    @Autowired ApplicationContext context;
     @Autowired MutableClock clock;
 
     @BeforeEach
     void clearMail() throws Exception {
         clock.reset();
         smtp.purgeEmailFromAllMailboxes();
+        jdbc.update("delete from notification_outbox");
+        jdbc.update("delete from booking_idempotency");
+        jdbc.update("delete from bookings");
+        jdbc.update("delete from events");
+        jdbc.update("delete from users");
     }
 
     @AfterAll
@@ -128,12 +140,151 @@ class NotificationDeliveryAcceptanceTest {
             smtp.start();
         }
         clock.advance(Duration.ofMinutes(1));
-        assertThat(worker.processBatch()).isEqualTo(1);
+        NotificationDeliveryWorker restartedWorker = context.getAutowireCapableBeanFactory()
+                .createBean(NotificationDeliveryWorker.class);
+        assertThat(restartedWorker.processBatch()).isEqualTo(1);
         assertThat(jdbc.queryForObject("select status from notification_outbox where booking_id = ?",
                 String.class, booking)).isEqualTo("SENT");
         assertThat(jdbc.queryForObject("select attempt_count from notification_outbox where booking_id = ?",
                 Integer.class, booking)).isEqualTo(2);
         assertThat(smtp.getReceivedMessages()).hasSize(1);
+    }
+
+    @Test
+    void fiveFailedAttemptsExhaustRetriesAndDoNotAffectCommittedCancellation() throws Exception {
+        long owner = user("exhaust-" + UUID.randomUUID() + "@example.com");
+        long event = event();
+        mvc.perform(post("/api/events/{id}/book", event).header("Authorization", bearer(owner))
+                .contentType(MediaType.APPLICATION_JSON).content("{\"tickets\":2}"))
+                .andExpect(status().isCreated());
+        long booking = jdbc.queryForObject("select id from bookings where event_id = ?", Long.class, event);
+        mvc.perform(post("/api/bookings/{id}/cancel", booking).header("Authorization", bearer(owner)))
+                .andExpect(status().isOk());
+        int port = smtp.getSmtp().getPort();
+        smtp.stop();
+        try {
+            for (Duration delay : new Duration[]{Duration.ofMinutes(1), Duration.ofMinutes(5),
+                    Duration.ofMinutes(15), Duration.ofHours(1)}) {
+                worker.processBatch();
+                assertThat(jdbc.queryForObject("select status from notification_outbox where booking_id = ? "
+                        + "and notification_type = 'BOOKING_CONFIRMED'", String.class, booking))
+                        .isEqualTo("PENDING");
+                clock.advance(delay);
+            }
+            worker.processBatch();
+            assertThat(jdbc.queryForObject("select status from notification_outbox where booking_id = ? "
+                    + "and notification_type = 'BOOKING_CONFIRMED'", String.class, booking))
+                    .isEqualTo("FAILED");
+            assertThat(jdbc.queryForObject("select attempt_count from notification_outbox where booking_id = ? "
+                    + "and notification_type = 'BOOKING_CONFIRMED'", Integer.class, booking))
+                    .isEqualTo(5);
+            assertThat(jdbc.queryForObject("select length(last_error) from notification_outbox "
+                    + "where booking_id = ? and notification_type = 'BOOKING_CONFIRMED'", Integer.class, booking))
+                    .isBetween(1, 128);
+            assertThat(jdbc.queryForObject("select status from bookings where id = ?", String.class, booking))
+                    .isEqualTo("CANCELLED");
+            assertThat(jdbc.queryForObject("select available_seats from events where id = ?", Integer.class,
+                    event)).isEqualTo(10);
+            clock.advance(Duration.ofDays(1));
+            assertThat(worker.processBatch()).isZero();
+        } finally {
+            smtp = new GreenMail(new ServerSetup(port, "127.0.0.1", "smtp"));
+            smtp.start();
+        }
+    }
+
+    @Test
+    void concurrentWorkersClaimOneRecordAndStaleTokenCannotCompleteRecoveredClaim() throws Exception {
+        long owner = user("claim-" + UUID.randomUUID() + "@example.com");
+        long event = event();
+        mvc.perform(post("/api/events/{id}/book", event).header("Authorization", bearer(owner))
+                .contentType(MediaType.APPLICATION_JSON).content("{\"tickets\":1}"))
+                .andExpect(status().isCreated());
+        long booking = jdbc.queryForObject("select id from bookings where event_id = ?", Long.class, event);
+        NotificationDeliveryWorker other = context.getAutowireCapableBeanFactory()
+                .createBean(NotificationDeliveryWorker.class);
+        try (var pool = Executors.newFixedThreadPool(2)) {
+            CountDownLatch ready = new CountDownLatch(2);
+            CountDownLatch start = new CountDownLatch(1);
+            var first = pool.submit(() -> {
+                ready.countDown(); start.await(); return worker.processBatch();
+            });
+            var second = pool.submit(() -> {
+                ready.countDown(); start.await(); return other.processBatch();
+            });
+            assertThat(ready.await(5, TimeUnit.SECONDS)).isTrue();
+            start.countDown();
+            assertThat(first.get(10, TimeUnit.SECONDS) + second.get(10, TimeUnit.SECONDS)).isEqualTo(1);
+        }
+        assertThat(smtp.getReceivedMessages()).hasSize(1);
+        assertThat(jdbc.queryForObject("select attempt_count from notification_outbox where booking_id = ?",
+                Integer.class, booking)).isEqualTo(1);
+
+        mvc.perform(post("/api/bookings/{id}/cancel", booking).header("Authorization", bearer(owner)))
+                .andExpect(status().isOk());
+        var oldClaim = outbox.claimOne(clock.instant(), Duration.ofMinutes(2), "old-worker", 5).orElseThrow();
+        assertThat(outbox.claimOne(clock.instant(), Duration.ofMinutes(2), "other-worker", 5)).isEmpty();
+        clock.advance(Duration.ofMinutes(2));
+        var recovered = outbox.claimOne(clock.instant(), Duration.ofMinutes(2), "new-worker", 5).orElseThrow();
+        assertThat(recovered.id()).isEqualTo(oldClaim.id());
+        assertThat(recovered.token()).isNotEqualTo(oldClaim.token());
+        assertThat(recovered.attempt()).isEqualTo(2);
+        assertThat(outbox.markSent(oldClaim.id(), oldClaim.token(), clock.instant())).isFalse();
+        assertThat(outbox.markFailure(oldClaim.id(), oldClaim.token(), false,
+                clock.instant().plusSeconds(60), "Stale worker")).isFalse();
+        assertThat(outbox.markSent(recovered.id(), recovered.token(), clock.instant())).isTrue();
+    }
+
+    @Test
+    void expiredFinalLeaseBecomesTerminalAndLegacyPayloadUsesDatabaseFallback() throws Exception {
+        String recipient = "legacy-" + UUID.randomUUID() + "@example.com";
+        long owner = user(recipient);
+        long event = event();
+        mvc.perform(post("/api/events/{id}/book", event).header("Authorization", bearer(owner))
+                .contentType(MediaType.APPLICATION_JSON).content("{\"tickets\":1}"))
+                .andExpect(status().isCreated());
+        long booking = jdbc.queryForObject("select id from bookings where event_id = ?", Long.class, event);
+        jdbc.update("""
+                update notification_outbox set payload = payload - array[
+                    'recipientName','recipientEmail','eventCode','eventName','eventVenue','eventStartsAt']
+                where booking_id = ?
+                """, booking);
+        assertThat(worker.processBatch()).isEqualTo(1);
+        assertThat(smtp.getReceivedMessages()[0].getAllRecipients()[0].toString()).isEqualTo(recipient);
+        assertThat(smtp.getReceivedMessages()[0].getContent().toString())
+                .contains("Test Concert", "City Hall");
+
+        mvc.perform(post("/api/bookings/{id}/cancel", booking).header("Authorization", bearer(owner)))
+                .andExpect(status().isOk());
+        jdbc.update("""
+                update notification_outbox set status = 'PROCESSING', attempt_count = 5,
+                    lease_owner = 'crashed', lease_expires_at = ?, claim_token = gen_random_uuid()
+                where booking_id = ? and notification_type = 'BOOKING_CANCELLED'
+                """, clock.instant().minusSeconds(1).atOffset(ZoneOffset.UTC), booking);
+        assertThat(worker.processBatch()).isZero();
+        assertThat(jdbc.queryForObject("select status from notification_outbox where booking_id = ? "
+                + "and notification_type = 'BOOKING_CANCELLED'", String.class, booking))
+                .isEqualTo("FAILED");
+        assertThat(smtp.getReceivedMessages()).hasSize(1);
+    }
+
+    @Test
+    void persistedPayloadRetainsRecipientAndEventDetailsAfterSourceChanges() throws Exception {
+        String original = "snapshot-" + UUID.randomUUID() + "@example.com";
+        long owner = user(original);
+        long event = event();
+        mvc.perform(post("/api/events/{id}/book", event).header("Authorization", bearer(owner))
+                .contentType(MediaType.APPLICATION_JSON).content("{\"tickets\":1}"))
+                .andExpect(status().isCreated());
+        jdbc.update("update users set email = ? where id = ?", "changed-" + UUID.randomUUID()
+                + "@example.com", owner);
+        jdbc.update("update events set name = 'Changed Event', venue = 'Changed Venue' where id = ?", event);
+
+        assertThat(worker.processBatch()).isEqualTo(1);
+        MimeMessage message = smtp.getReceivedMessages()[0];
+        assertThat(message.getAllRecipients()[0].toString()).isEqualTo(original);
+        assertThat(message.getContent().toString()).contains("Test Concert", "City Hall")
+                .doesNotContain("Changed Event", "Changed Venue");
     }
 
     @TestConfiguration

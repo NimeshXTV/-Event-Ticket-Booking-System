@@ -15,7 +15,7 @@ class NotificationDeliverySettings {
     private final List<Duration> retryDelays;
 
     NotificationDeliverySettings(@Value("${notification.worker.batch-size:25}") int batchSize,
-                                 @Value("${notification.worker.lease:PT2M}") Duration lease,
+                                 @Value("${notification.worker.lease:PT5M}") Duration lease,
                                  @Value("${notification.worker.max-attempts:5}") int maxAttempts,
                                  @Value("${notification.worker.retry-delays:PT1M,PT5M,PT15M,PT1H}") String delays,
                                  @Value("${spring.mail.properties.mail.smtp.connectiontimeout:10000}") long connectMs,
@@ -27,7 +27,8 @@ class NotificationDeliverySettings {
                 || retryDelays.size() != maxAttempts - 1
                 || retryDelays.stream().anyMatch(delay -> delay.isZero() || delay.isNegative())
                 || connectMs <= 0 || readMs <= 0 || writeMs <= 0
-                || lease.compareTo(Duration.ofMillis(connectMs + readMs + writeMs).plusSeconds(10)) <= 0) {
+                || lease.compareTo(Duration.ofMillis(connectMs + 8 * readMs + 8 * writeMs)
+                .plusSeconds(10)) <= 0) {
             throw new IllegalArgumentException("Invalid notification delivery settings or lease/SMTP timeout combination");
         }
         this.batchSize = batchSize;
