@@ -4,6 +4,7 @@ import { BrowserRouter, Link, NavLink, Navigate, Outlet, Route, Routes, useNavig
 import { AuthProvider } from './auth/AuthContext'
 import { useAuth } from './auth/auth-state'
 import { LoginPage, RegisterPage } from './auth/AuthPages'
+import { EventCatalogPage, EventDetailPage } from './catalog/EventCatalogPage'
 
 function Protected({ admin = false }: { admin?: boolean }) {
   const { identity } = useAuth()
@@ -63,7 +64,8 @@ function AppRoutes() {
     <Route path="/register" element={<RegisterPage />} />
     <Route element={<Protected />}><Route element={<AppShell />}>
       <Route path="/app" element={<Landing />} />
-      <Route path="/events" element={<FuturePage title="Discover events" phase="11" />} />
+      <Route path="/events" element={<EventCatalogPage />} />
+      <Route path="/events/:id" element={<EventDetailPage />} />
       <Route path="/bookings" element={<FuturePage title="My Bookings" phase="later" />} />
       <Route element={<Protected admin />}><Route path="/admin" element={<Landing admin />} /></Route>
     </Route></Route>
