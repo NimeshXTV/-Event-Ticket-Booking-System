@@ -39,6 +39,7 @@ function CancellationDialog({ item, onClose, onCancelled }: {
   const queryClient = useQueryClient()
   const [pending, setPending] = useState(false)
   const [uncertain, setUncertain] = useState(false)
+  const [conflict, setConflict] = useState(false)
   const [error, setError] = useState('')
   const inFlight = useRef(false)
   const dialogRef = useRef<HTMLDivElement>(null)
@@ -63,7 +64,7 @@ function CancellationDialog({ item, onClose, onCancelled }: {
   }
 
   const confirm = async () => {
-    if (inFlight.current || uncertain) return
+    if (inFlight.current || uncertain || conflict) return
     inFlight.current = true
     setPending(true)
     setError('')
@@ -79,6 +80,10 @@ function CancellationDialog({ item, onClose, onCancelled }: {
         setUncertain(true)
         setError('The cancellation may have completed. Check your booking history before taking another action.')
       } else {
+        if (cause instanceof ApiError && cause.status === 409) {
+          setConflict(true)
+          void queryClient.invalidateQueries({ queryKey: ['bookings'] })
+        }
         setError(cause instanceof Error ? cause.message : 'Could not cancel booking.')
       }
     } finally {
@@ -97,7 +102,7 @@ function CancellationDialog({ item, onClose, onCancelled }: {
       {error && <p className="catalog-validation" role="alert">{error}</p>}
       <div className="booking-actions">
         <button ref={keepRef} autoFocus type="button" className="catalog-clear" disabled={pending} onClick={onClose}>Keep booking</button>
-        <button ref={confirmRef} type="button" className="event-book-button" disabled={pending || uncertain}
+        <button ref={confirmRef} type="button" className="event-book-button" disabled={pending || uncertain || conflict}
           onClick={() => void confirm()}>{pending ? 'Cancelling…' : 'Confirm cancellation'}</button>
       </div>
     </div>
@@ -111,7 +116,11 @@ export function BookingHistoryPage() {
   const history = useQuery({ queryKey: ['bookings', 'me'],
     queryFn: () => request<BookingHistoryItem[]>('/api/bookings/me') })
   const [announcement, setAnnouncement] = useState('')
-  const dismiss = () => { setSelected(null); trigger.current?.focus() }
+  const dismiss = () => {
+    setSelected(null)
+    if (trigger.current?.isConnected) trigger.current.focus()
+    else if (selected) document.getElementById(`booking-title-${selected.id}`)?.focus()
+  }
   const cancelled = (item: BookingHistoryItem) => {
     setSelected(null)
     setAnnouncement(`Booking #${item.id} has been cancelled.`)
