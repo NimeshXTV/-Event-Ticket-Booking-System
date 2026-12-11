@@ -76,6 +76,14 @@ class Event {
         updatedAt = now;
     }
 
+    void reserveSeats(int tickets, Instant now) {
+        if (tickets <= 0 || tickets > availableSeats) {
+            throw new IllegalArgumentException("Tickets exceed available seats");
+        }
+        availableSeats -= tickets;
+        updatedAt = now;
+    }
+
     void softDelete(Instant now) {
         deletedAt = now;
         updatedAt = now;
