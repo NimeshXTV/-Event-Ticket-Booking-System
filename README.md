@@ -100,3 +100,9 @@ To provision the first administrator, set `ADMIN_PROVISIONING_ENABLED=true` and 
 The required detailed section and original session records will be added as part of delivery documentation, based on actual work performed. Every AI-assisted commit must carry the required co-author trailer.
 
 Phase 10 TDD disclosure: commit `70827bd` implemented login behavior before dedicated login tests were written in `15c2931`. The earlier registration RED cycle did not establish RED evidence for login. This deviated from the agreed test-first process. The follow-up tests for login validation, malformed and expired login tokens, and API network failures passed against the existing implementation before any production change, so they are regression coverage rather than retroactive RED cycles. Original AI conversation records and commit history are preserved; neither is reconstructed to imply a different sequence.
+
+Phase 12A TDD disclosure: no original RED execution evidence was saved for the six Codex commits (`a5cdbfb` to `3523544`), so their RED runs are unverified. The history test correction `686f219` was written after the history implementation and committed before its GREEN commit. Two cancellation behaviors in `3523544` and two presentational details in `27a2f76` shipped without tests. A retrospective replay, regression coverage, and two corrective TDD cycles followed; they do not change the historical record. See [docs/phase-12a-tdd-audit.md](docs/phase-12a-tdd-audit.md).
+
+Claude-assisted commits use `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>` after two empty lines; Codex-assisted commits keep `Co-authored-by: Codex <codex@openai.com>`.
+
+Open finding for Phase 13: `GET /actuator/health` requires authentication (returns `401`), unlike the foundation verification. It is recorded, not yet investigated.
