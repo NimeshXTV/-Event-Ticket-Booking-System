@@ -15,6 +15,7 @@ import org.springframework.security.oauth2.jwt.JwtEncoderParameters;
 import org.springframework.test.web.servlet.MockMvc;
 
 import java.time.Instant;
+import java.math.BigDecimal;
 import java.util.Map;
 import java.util.UUID;
 
@@ -52,7 +53,7 @@ class EventManagementAcceptanceTest {
         String response = mvc.perform(post("/api/events").header("Authorization", bearer("ADMIN"))
                         .contentType(MediaType.APPLICATION_JSON).content(event(code)))
                 .andExpect(status().isCreated())
-                .andExpect(jsonPath("$.eventCode").value(code))
+                .andExpect(jsonPath("$.eventCode").value(code.toUpperCase(java.util.Locale.ROOT)))
                 .andExpect(jsonPath("$.currency").value("INR"))
                 .andExpect(jsonPath("$.totalCapacity").value(10))
                 .andExpect(jsonPath("$.availableSeats").value(10))
@@ -113,7 +114,7 @@ class EventManagementAcceptanceTest {
     private String event(String code) throws Exception {
         return json.writeValueAsString(Map.of("eventCode", code, "name", "Concert",
                 "venue", "City Hall", "category", "CONCERT", "startsAt", "2099-01-01T12:00:00Z",
-                "ticketPrice", 100.00, "totalCapacity", 10));
+                "ticketPrice", new BigDecimal("100.00"), "totalCapacity", 10));
     }
 
     private String bearer(String role) {
