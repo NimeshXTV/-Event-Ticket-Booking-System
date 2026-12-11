@@ -110,10 +110,17 @@ export function BookingHistoryPage() {
   const trigger = useRef<HTMLButtonElement | null>(null)
   const history = useQuery({ queryKey: ['bookings', 'me'],
     queryFn: () => request<BookingHistoryItem[]>('/api/bookings/me') })
+  const [announcement, setAnnouncement] = useState('')
   const dismiss = () => { setSelected(null); trigger.current?.focus() }
+  const cancelled = (item: BookingHistoryItem) => {
+    setSelected(null)
+    setAnnouncement(`Booking #${item.id} has been cancelled.`)
+    document.getElementById(`booking-title-${item.id}`)?.focus()
+  }
 
   return <section className="history-page">
-    {selected && <CancellationDialog item={selected} onClose={dismiss} onCancelled={() => setSelected(null)} />}
+    {selected && <CancellationDialog item={selected} onClose={dismiss} onCancelled={() => cancelled(selected)} />}
+    <div aria-live="polite">{announcement && <p className="booking-confirmation">{announcement}</p>}</div>
     <div className="history-heading"><span className="overline">YOUR EVENTBOOK JOURNEY</span>
       <h1>My Bookings</h1><p>Your bookings and the moments behind them.</p></div>
     {history.isPending && <p className="catalog-state" role="status">Loading bookings…</p>}
@@ -129,7 +136,7 @@ export function BookingHistoryPage() {
           : <span className="event-cover-fallback">No image available</span>}</div>
         <div className="history-content">
           <div className="history-title-row"><div><span className="event-category">{item.event.category}</span>
-            <h2>{item.event.name}</h2></div>
+            <h2 id={`booking-title-${item.id}`} tabIndex={-1}>{item.event.name}</h2></div>
             <span className={`history-status ${item.status === 'CANCELLED' ? 'history-status-cancelled' : ''}`}>{item.status === 'CANCELLED' ? 'Cancelled' : 'Confirmed'}</span></div>
           <p className="event-meta">{item.event.venue} · {date(item.event.startsAt)}</p>
           <div className="history-facts"><span>Reference #{item.id}</span>
