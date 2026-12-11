@@ -51,7 +51,7 @@ describe('my booking history', () => {
     expect(within(cards[0]).getByText('Late Show')).toBeInTheDocument()
     expect(within(cards[0]).getByText(/#502/)).toBeInTheDocument()
     expect(within(cards[0]).getByText(/1 ticket/)).toBeInTheDocument()
-    expect(within(cards[0]).getByText(/₹\s?1,750/)).toBeInTheDocument()
+    expect(within(cards[0]).getByText(/Unit price ₹\s?1,750/)).toBeInTheDocument()
     expect(within(cards[0]).getByText(/confirmed/i)).toBeInTheDocument()
     expect(within(cards[0]).getByText(/12 Dec 2026/)).toBeInTheDocument()
     expect(within(cards[1]).getByText(/#501/)).toBeInTheDocument()
@@ -66,10 +66,10 @@ describe('my booking history', () => {
     await openHistory(fetchMock)
     const card = await screen.findByRole('article')
     expect(within(card).getByText('Past Jazz Night')).toBeInTheDocument()
-    expect(within(card).getByText('City Hall')).toBeInTheDocument()
-    expect(within(card).getByText(/cancelled/i)).toBeInTheDocument()
+    expect(within(card).getByText(/City Hall · 1 Mar 2027/)).toBeInTheDocument()
+    expect(within(card).getByText('Cancelled')).toBeInTheDocument()
     expect(within(card).getByText(/₹\s?2,998/)).toBeInTheDocument()
-    expect(within(card).getByText(/12 Dec 2026/)).toBeInTheDocument()
+    expect(within(card).getByText(/Cancelled 12 Dec 2026/)).toBeInTheDocument()
   })
 
   test('shows loading then an empty state when no bookings exist', async () => {
