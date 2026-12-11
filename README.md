@@ -38,7 +38,11 @@ The Vite development URL is printed by the command (normally <http://localhost:5
 
 EventBook provides responsive registration and login pages, a protected application shell, member navigation, and an ADMIN-only route boundary. Registration sends `name`, `email`, and `password` to `POST /api/auth/register` and then directs the user to login. Login sends `email` and `password` to `POST /api/auth/login`. The frontend reads `accessToken`, `tokenType`, and `expiresIn`; it uses the signed token's `sub`, `role`, and `exp` claims for the UI. The backend remains authoritative for access control.
 
-The JWT stays in application memory. Logging out, receiving a 401 from an authenticated API request, or reaching token expiration clears the session and TanStack Query cache. Reloading the page requires a new login. The Discover, My Bookings, and admin route boundaries are marked as upcoming; their business interfaces are not implemented in this phase.
+The JWT stays in application memory. Logging out, receiving a 401 from an authenticated API request, or reaching token expiration clears the session and TanStack Query cache. Reloading the page requires a new login. Discover, My Bookings and the ADMIN-only `/admin` page are described below; a USER who opens `/admin` is redirected to `/app`.
+
+## Event management UI
+
+Administrators land on `/admin`, which lists upcoming events and lets them create events, edit details and prices (inventory is never sent with an edit), add seats, and delete events after confirmation. Booking-related conflicts from the backend are shown and the event is kept. Every successful change refreshes the catalog, search, details and admin views. The page uses `GET /api/events`, so it only shows upcoming, non-deleted events: started, past and deleted events cannot be managed from the UI. See [docs/phase-12b-admin-ui.md](docs/phase-12b-admin-ui.md).
 
 ## Event management API
 
@@ -89,7 +93,7 @@ JaCoCo writes backend coverage to `backend/target/site/jacoco/index.html` after 
 
 ## Configuration
 
-The backend reads database, Redis, and SMTP settings from the environment variables in `.env.example`; `application.properties` provides matching local defaults. Do not use the sample database password outside local development. Mailpit is for local email inspection only. The frontend has a typed authentication API client and no event or booking business interfaces yet.
+The backend reads database, Redis, and SMTP settings from the environment variables in `.env.example`; `application.properties` provides matching local defaults. Do not use the sample database password outside local development. Mailpit is for local email inspection only. The frontend uses one typed API client for authentication, events and bookings.
 
 Set `JWT_SECRET` to a fresh base64-encoded 32-byte value before starting the backend (for example, generate one with `openssl rand -base64 32`). `JWT_ACCESS_TOKEN_LIFETIME` accepts an ISO-8601 duration such as `PT30M` and defaults to 30 minutes. `BOOKING_IDEMPOTENCY_EXPIRATION` accepts a positive ISO-8601 duration and defaults to 24 hours.
 
@@ -102,6 +106,8 @@ The required detailed section and original session records will be added as part
 Phase 10 TDD disclosure: commit `70827bd` implemented login behavior before dedicated login tests were written in `15c2931`. The earlier registration RED cycle did not establish RED evidence for login. This deviated from the agreed test-first process. The follow-up tests for login validation, malformed and expired login tokens, and API network failures passed against the existing implementation before any production change, so they are regression coverage rather than retroactive RED cycles. Original AI conversation records and commit history are preserved; neither is reconstructed to imply a different sequence.
 
 Phase 12A TDD disclosure: no original RED execution evidence was saved for the six Codex commits (`a5cdbfb` to `3523544`), so their RED runs are unverified. The history test correction `686f219` was written after the history implementation and committed before its GREEN commit. Two cancellation behaviors in `3523544` and two presentational details in `27a2f76` shipped without tests. A retrospective replay, regression coverage, and two corrective TDD cycles followed; they do not change the historical record. See [docs/phase-12a-tdd-audit.md](docs/phase-12a-tdd-audit.md).
+
+Phase 12B disclosure: commit `93d8efc` claims a 120/120 full-suite run, but that run had 119/120 because of an intermittently failing test that its command chain did not catch. The test was corrected in `fb26dd2` (a test-only synchronization fix, not a RED cycle) and verified over repeated runs. See [docs/phase-12b-admin-ui.md](docs/phase-12b-admin-ui.md).
 
 Claude-assisted commits use `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>` after two empty lines; Codex-assisted commits keep `Co-authored-by: Codex <codex@openai.com>`.
 
