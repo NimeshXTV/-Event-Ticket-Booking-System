@@ -1,6 +1,6 @@
 # Event Ticket Booking System
 
-Event Ticket Booking System for the Incubyte TDD Kata. The backend currently supports authentication, event management and discovery, booking, and booking idempotency. Features are added on feature branches using Red-Green-Refactor.
+Event Ticket Booking System for the Incubyte TDD Kata. The backend currently supports authentication, event management and discovery, booking, idempotency, history, and cancellation. Features are added on feature branches using Red-Green-Refactor.
 
 ## Local setup
 
@@ -52,7 +52,15 @@ List and search accept zero-based `page` (default `0`), `size` (default `20`, ma
 
 Pass an optional `Idempotency-Key` header to make a booking request safe to retry. The key must be nonblank and at most 128 characters. A successful first request returns `201`. A retry by the same user with the same key, event ID, and ticket quantity returns the original `201` response body without another booking, seat deduction, or outbox row. Reusing an active key for a different event or quantity returns `409` ProblemDetail. Keys are scoped to the authenticated user; omitting the header preserves ordinary repeat-booking behavior. Failed attempts do not consume keys.
 
-Keys expire after 24 hours by default. Set `BOOKING_IDEMPOTENCY_EXPIRATION` to a positive ISO-8601 duration, such as `PT12H`, to change this period. After expiry, the key can be used for a new booking. The original response is stored in PostgreSQL and replayed as it was returned, even if event metadata or price changes. Booking, seat deduction, the `BOOKING_CONFIRMED` outbox row, and the idempotency record commit in one transaction. Requests with the same user and key are serialized by a PostgreSQL transaction advisory lock acquired before the event row lock. Expired records are replaced on reuse; a separate cleanup process for untouched expired records is not yet implemented. No email is sent yet. Cancellation, booking history, and email delivery belong to later phases.
+Keys expire after 24 hours by default. Set `BOOKING_IDEMPOTENCY_EXPIRATION` to a positive ISO-8601 duration, such as `PT12H`, to change this period. After expiry, the key can be used for a new booking. The original response is stored in PostgreSQL and replayed as it was returned, even if event metadata or price changes. Booking, seat deduction, the `BOOKING_CONFIRMED` outbox row, and the idempotency record commit in one transaction. Requests with the same user and key are serialized by a PostgreSQL transaction advisory lock acquired before the event row lock. Expired records are replaced on reuse; a separate cleanup process for untouched expired records is not yet implemented. No email is sent yet.
+
+## Booking history and cancellation API
+
+`GET /api/bookings/me` requires a bearer token and returns a JSON array of the authenticated user's confirmed and cancelled bookings. Each item includes the booking ID, current event details (including soft-deleted events), ticket quantity, original unit and total prices, currency, status, booking time, and optional cancellation time. Results are ordered by booking time descending, then booking ID descending. An owner with no bookings receives `[]`. Event details are loaded in a batch to avoid per-booking queries.
+
+`POST /api/bookings/{id}/cancel` requires the booking owner's bearer token, including when the caller has the `ADMIN` role. It returns `200` with the updated booking details and restores the originally booked number of seats. Cancellation is allowed only before the event starts. Missing authentication returns `401`; a different owner receives `403`; a missing booking returns `404`; an already cancelled booking or one whose event has started returns `409`. Errors use ProblemDetail.
+
+Cancellation acquires the event row lock before the booking row lock. Seat restoration, booking status and timestamp, and a `BOOKING_CANCELLED` notification outbox record commit atomically. Concurrent cancellation requests restore seats once. Cancellation does not change a previously stored idempotent booking response, so replaying a successful booking key still returns its original confirmation. Email delivery remains a later phase.
 
 ## Verification
 
