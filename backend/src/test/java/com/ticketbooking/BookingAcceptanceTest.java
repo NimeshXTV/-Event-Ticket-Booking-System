@@ -22,6 +22,8 @@ import java.util.UUID;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
 @Import(TestcontainersConfiguration.class)
@@ -104,6 +106,47 @@ class BookingAcceptanceTest {
         }
     }
 
+    @Test
+    void confirmedBookingsBlockDeletionAndDateOrVenueChangesButAllowOtherUpdates() throws Exception {
+        long owner = user();
+        long event = event(Instant.now().plusSeconds(86400), "125.50", 10, false);
+        mvc.perform(post("/api/events/{id}/book", event).header("Authorization", bearer(owner))
+                        .contentType(MediaType.APPLICATION_JSON).content("{\"tickets\":2}"))
+                .andExpect(status().isCreated());
+        mvc.perform(delete("/api/events/{id}", event).header("Authorization", adminBearer()))
+                .andExpect(status().isConflict())
+                .andExpect(jsonPath("$.status").value(409));
+        assertThat(deleted(event)).isFalse();
+
+        Instant originalDate = jdbc.queryForObject("select starts_at from events where id = ?",
+                OffsetDateTime.class, event).toInstant();
+        mvc.perform(put("/api/events/{id}", event).header("Authorization", adminBearer())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(update(event, "New Venue", originalDate, "125.50")))
+                .andExpect(status().isConflict());
+        mvc.perform(put("/api/events/{id}", event).header("Authorization", adminBearer())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(update(event, "City Hall", originalDate.plusSeconds(3600), "125.50")))
+                .andExpect(status().isConflict());
+        mvc.perform(put("/api/events/{id}", event).header("Authorization", adminBearer())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(update(event, "City Hall", originalDate, "200.00")))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.ticketPrice").value(200.00));
+        assertThat(jdbc.queryForObject("select unit_price from bookings where event_id = ?",
+                BigDecimal.class, event)).isEqualByComparingTo("125.50");
+        assertThat(jdbc.queryForObject("select venue from events where id = ?", String.class, event))
+                .isEqualTo("City Hall");
+    }
+
+    private String update(long eventId, String venue, Instant startsAt, String price) {
+        String code = jdbc.queryForObject("select event_code from events where id = ?", String.class, eventId);
+        return """
+                {"eventCode":"%s","name":"Updated Event","venue":"%s","category":"CONCERT",
+                 "startsAt":"%s","ticketPrice":%s}
+                """.formatted(code, venue, startsAt, price);
+    }
+
     private long user() {
         return jdbc.queryForObject("""
                 insert into users (name, email, password_hash, role, created_at)
@@ -138,9 +181,17 @@ class BookingAcceptanceTest {
     }
 
     private String bearer(long userId) {
+        return bearer(userId, "USER");
+    }
+
+    private String adminBearer() {
+        return bearer(1, "ADMIN");
+    }
+
+    private String bearer(long userId, String role) {
         Instant now = Instant.now();
         JwtClaimsSet claims = JwtClaimsSet.builder().subject(Long.toString(userId)).issuedAt(now)
-                .expiresAt(now.plusSeconds(300)).claim("role", "USER").build();
+                .expiresAt(now.plusSeconds(300)).claim("role", role).build();
         return "Bearer " + tokens.encode(JwtEncoderParameters.from(
                 JwsHeader.with(MacAlgorithm.HS256).build(), claims)).getTokenValue();
     }
