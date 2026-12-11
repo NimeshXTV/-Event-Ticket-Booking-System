@@ -40,12 +40,12 @@ function AppShell() {
   </div>
 }
 
-function Landing({ admin = false }: { admin?: boolean }) {
+function Landing() {
   return <>
     <section className="landing-hero"><div className="landing-copy"><span className="eyebrow">WELCOME TO EVENTBOOK</span>
-      <h1>{admin ? 'Your event workspace.' : 'The best moments start here.'}</h1>
-      <p>{admin ? 'Your secure admin space is ready. Event management tools arrive in a later phase.' : 'A home for experiences worth showing up for. Event discovery opens in the next phase.'}</p>
-      <Link className="hero-link" to={admin ? '/app' : '/events'}>{admin ? 'View member space' : 'Explore what is next'} <span aria-hidden="true">↗</span></Link>
+      <h1>The best moments start here.</h1>
+      <p>A home for experiences worth showing up for. Event discovery opens in the next phase.</p>
+      <Link className="hero-link" to="/events">Explore what is next <span aria-hidden="true">↗</span></Link>
     </div><div className="hero-art" aria-hidden="true"><div className="art-circle art-one"/><div className="art-circle art-two"/><span>✳</span></div></section>
     <section className="roadmap"><div><span className="overline">A LOOK AHEAD</span><h2>More to experience</h2></div>
       <div className="roadmap-grid"><article><span className="card-icon">✦</span><h3>Discover events</h3><p>Find experiences that make the calendar feel exciting.</p><span className="coming-label">COMING NEXT</span></article>
