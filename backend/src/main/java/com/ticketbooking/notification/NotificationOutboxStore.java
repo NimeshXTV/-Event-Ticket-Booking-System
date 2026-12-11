@@ -1,0 +1,69 @@
+package com.ticketbooking.notification;
+
+import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.time.Duration;
+import java.time.Instant;
+import java.time.OffsetDateTime;
+import java.time.ZoneOffset;
+import java.util.Optional;
+import java.util.UUID;
+
+@Repository
+public class NotificationOutboxStore {
+    private final JdbcTemplate jdbc;
+
+    NotificationOutboxStore(JdbcTemplate jdbc) { this.jdbc = jdbc; }
+
+    @Transactional
+    public Optional<Claim> claimOne(Instant now, Duration lease, String owner) {
+        return jdbc.query("""
+                with candidate as (
+                    select id from notification_outbox
+                    where status = 'PENDING' and next_attempt_at <= ?
+                    order by next_attempt_at, id
+                    for update skip locked limit 1
+                ), claimed as (
+                    update notification_outbox n
+                    set status = 'PROCESSING', attempt_count = attempt_count + 1,
+                        lease_owner = ?, lease_expires_at = ?, claim_token = gen_random_uuid()
+                    from candidate c where n.id = c.id
+                    returning n.id, n.notification_type, n.payload::text as payload,
+                              n.claim_token, n.attempt_count, n.booking_id
+                )
+                select c.id, c.notification_type, c.payload, c.claim_token, c.attempt_count,
+                       u.name, u.email, e.event_code, e.name, e.venue, e.starts_at
+                from claimed c join bookings b on b.id = c.booking_id
+                    join users u on u.id = b.user_id join events e on e.id = b.event_id
+                """, (rs, row) -> new Claim(rs.getLong(1), rs.getString(2), rs.getString(3),
+                rs.getObject(4, UUID.class), rs.getInt(5), rs.getString(6), rs.getString(7),
+                rs.getString(8), rs.getString(9), rs.getString(10),
+                rs.getObject(11, OffsetDateTime.class).toInstant()),
+                now.atOffset(ZoneOffset.UTC), owner, now.plus(lease).atOffset(ZoneOffset.UTC))
+                .stream().findFirst();
+    }
+
+    @Transactional
+    public boolean markSent(long id, UUID claimToken, Instant now) {
+        return jdbc.update("""
+                update notification_outbox set status = 'SENT', sent_at = ?,
+                    lease_owner = null, lease_expires_at = null, claim_token = null, last_error = null
+                where id = ? and status = 'PROCESSING' and claim_token = ?
+                """, now.atOffset(ZoneOffset.UTC), id, claimToken) == 1;
+    }
+
+    @Transactional
+    public boolean markFailed(long id, UUID claimToken, String error) {
+        return jdbc.update("""
+                update notification_outbox set status = 'FAILED',
+                    lease_owner = null, lease_expires_at = null, claim_token = null, last_error = ?
+                where id = ? and status = 'PROCESSING' and claim_token = ?
+                """, error, id, claimToken) == 1;
+    }
+
+    public record Claim(long id, String type, String payload, UUID token, int attempt,
+                        String fallbackName, String fallbackEmail, String fallbackEventCode,
+                        String fallbackEventName, String fallbackVenue, Instant fallbackStartsAt) {}
+}
