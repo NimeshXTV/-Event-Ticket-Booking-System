@@ -1,6 +1,6 @@
 # Event Ticket Booking System
 
-Project foundation for the Incubyte TDD Kata. Business features will be added on feature branches using Red-Green-Refactor.
+Event Ticket Booking System for the Incubyte TDD Kata. The backend currently supports registration, login, JWT authorization, and administrator event management. Features are added on feature branches using Red-Green-Refactor.
 
 ## Local setup
 
@@ -32,7 +32,13 @@ npm ci
 npm run dev
 ```
 
-The Vite development URL is printed by the command (normally <http://localhost:5173>). The app currently shows only a foundation shell.
+The Vite development URL is printed by the command (normally <http://localhost:5173>). The frontend currently shows only a foundation shell.
+
+## Event management API
+
+All event mutations require an `ADMIN` bearer token. `POST /api/events` creates an event and returns `201`. `PUT /api/events/{id}` updates event details and returns `200`. `POST /api/events/{id}/add-seats` accepts `{ "seats": 50 }` and returns `200`. `DELETE /api/events/{id}` soft-deletes the event and returns `204`. Invalid requests return `400`, duplicate event codes return `409`, and missing or deleted events return `404`; errors use ProblemDetail. Unauthenticated requests return `401` and a `USER` token receives `403`.
+
+Creation requires `eventCode`, `name`, `venue`, `category`, future `startsAt` (ISO-8601 timestamp with offset), nonnegative `ticketPrice` with at most two decimal places, and positive `totalCapacity`. `coverImageUrl` is optional. Currency is fixed to INR and available seats initially equal total capacity. PUT accepts event details but rejects inventory fields; capacity changes use `add-seats`. Event codes are normalized to uppercase and remain unique after soft deletion. Booking-related restrictions on event updates and deletion will be added with the booking module.
 
 ## Verification
 
