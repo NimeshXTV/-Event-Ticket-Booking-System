@@ -30,6 +30,7 @@ import java.time.Clock;
 import java.time.Duration;
 import java.time.ZoneId;
 import java.time.ZoneOffset;
+import java.time.temporal.ChronoUnit;
 import java.util.UUID;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -118,7 +119,7 @@ class NotificationDeliveryAcceptanceTest {
                     Integer.class, booking)).isEqualTo(1);
             assertThat(jdbc.queryForObject("select next_attempt_at from notification_outbox where booking_id = ?",
                     java.time.OffsetDateTime.class, booking).toInstant())
-                    .isEqualTo(clock.instant().plus(Duration.ofMinutes(1)));
+                    .isEqualTo(clock.instant().plus(Duration.ofMinutes(1)).truncatedTo(ChronoUnit.MICROS));
             assertThat(worker.processBatch()).isZero();
             assertThat(jdbc.queryForObject("select status from bookings where id = ?", String.class, booking))
                     .isEqualTo("CONFIRMED");

@@ -13,6 +13,6 @@ class NotificationScheduler {
 
     NotificationScheduler(NotificationDeliveryWorker worker) { this.worker = worker; }
 
-    @Scheduled(fixedDelayString = "${notification.worker.poll-interval-ms:5000}")
+    @Scheduled(fixedDelayString = "${notification.worker.poll-interval-ms}")
     void poll() { worker.processBatch(); }
 }

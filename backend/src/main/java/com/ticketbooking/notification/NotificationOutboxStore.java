@@ -18,11 +18,19 @@ public class NotificationOutboxStore {
     NotificationOutboxStore(JdbcTemplate jdbc) { this.jdbc = jdbc; }
 
     @Transactional
-    public Optional<Claim> claimOne(Instant now, Duration lease, String owner) {
+    public Optional<Claim> claimOne(Instant now, Duration lease, String owner, int maxAttempts) {
+        jdbc.update("""
+                update notification_outbox set status = 'FAILED',
+                    lease_owner = null, lease_expires_at = null, claim_token = null,
+                    last_error = 'Lease expired after final delivery attempt'
+                where status = 'PROCESSING' and lease_expires_at <= ? and attempt_count >= ?
+                """, now.atOffset(ZoneOffset.UTC), maxAttempts);
         return jdbc.query("""
                 with candidate as (
                     select id from notification_outbox
-                    where status = 'PENDING' and next_attempt_at <= ?
+                    where attempt_count < ? and (
+                        (status = 'PENDING' and next_attempt_at <= ?)
+                        or (status = 'PROCESSING' and lease_expires_at <= ?))
                     order by next_attempt_at, id
                     for update skip locked limit 1
                 ), claimed as (
@@ -41,7 +49,8 @@ public class NotificationOutboxStore {
                 rs.getObject(4, UUID.class), rs.getInt(5), rs.getString(6), rs.getString(7),
                 rs.getString(8), rs.getString(9), rs.getString(10),
                 rs.getObject(11, OffsetDateTime.class).toInstant()),
-                now.atOffset(ZoneOffset.UTC), owner, now.plus(lease).atOffset(ZoneOffset.UTC))
+                maxAttempts, now.atOffset(ZoneOffset.UTC), now.atOffset(ZoneOffset.UTC),
+                owner, now.plus(lease).atOffset(ZoneOffset.UTC))
                 .stream().findFirst();
     }
 
@@ -55,12 +64,14 @@ public class NotificationOutboxStore {
     }
 
     @Transactional
-    public boolean markFailed(long id, UUID claimToken, String error) {
+    public boolean markFailure(long id, UUID claimToken, boolean exhausted,
+                               Instant nextAttempt, String error) {
         return jdbc.update("""
-                update notification_outbox set status = 'FAILED',
+                update notification_outbox set status = ?, next_attempt_at = ?,
                     lease_owner = null, lease_expires_at = null, claim_token = null, last_error = ?
                 where id = ? and status = 'PROCESSING' and claim_token = ?
-                """, error, id, claimToken) == 1;
+                """, exhausted ? "FAILED" : "PENDING", nextAttempt.atOffset(ZoneOffset.UTC),
+                error.substring(0, Math.min(error.length(), 128)), id, claimToken) == 1;
     }
 
     public record Claim(long id, String type, String payload, UUID token, int attempt,
