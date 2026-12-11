@@ -98,3 +98,5 @@ To provision the first administrator, set `ADMIN_PROVISIONING_ENABLED=true` and 
 ## My AI Usage
 
 The required detailed section and original session records will be added as part of delivery documentation, based on actual work performed. Every AI-assisted commit must carry the required co-author trailer.
+
+Phase 10 TDD disclosure: commit `70827bd` implemented login behavior before dedicated login tests were written in `15c2931`. The earlier registration RED cycle did not establish RED evidence for login. This deviated from the agreed test-first process. The follow-up tests for login validation, malformed and expired login tokens, and API network failures passed against the existing implementation before any production change, so they are regression coverage rather than retroactive RED cycles. Original AI conversation records and commit history are preserved; neither is reconstructed to imply a different sequence.
