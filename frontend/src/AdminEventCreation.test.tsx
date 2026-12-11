@@ -106,6 +106,21 @@ describe('administrative event dashboard', () => {
     expect(await screen.findByRole('article', { name: /OPERA-2027/ })).toBeInTheDocument()
     expect(String(callsTo(fetchMock, url => url.includes('/api/events?')).at(-1)![0])).toContain('page=1')
   })
+
+  test('returns to the previous page', async () => {
+    const first = page([event()], { totalPages: 2, totalElements: 21, hasNext: true })
+    const fetchMock = vi.fn().mockResolvedValueOnce(login()).mockResolvedValueOnce(json(200, first))
+      .mockResolvedValueOnce(json(200, page([event({ id: 18, eventCode: 'OPERA-2027', name: 'Opera Night' })],
+        { page: 1, totalPages: 2, totalElements: 21, hasPrevious: true })))
+      .mockResolvedValue(json(200, first))
+    const user = await openAdmin(fetchMock)
+    await screen.findByRole('article', { name: /JAZZ-2027/ })
+    await user.click(screen.getByRole('button', { name: 'Next page' }))
+    await screen.findByRole('article', { name: /OPERA-2027/ })
+    await user.click(screen.getByRole('button', { name: 'Previous page' }))
+    expect(await screen.findByRole('article', { name: /JAZZ-2027/ })).toBeInTheDocument()
+    expect(screen.getByText('Page 1 of 2')).toBeInTheDocument()
+  })
 })
 
 describe('administrative event creation', () => {
@@ -147,6 +162,25 @@ describe('administrative event creation', () => {
     expect(screen.getByText('Enter a non-negative price with at most two decimal places.')).toBeInTheDocument()
     expect(screen.getByText('Capacity must be a whole number from 1 to 2147483647.')).toBeInTheDocument()
     expect(screen.getByText('Cover image URL must be at most 2048 characters.')).toBeInTheDocument()
+    expect(createCalls(fetchMock)).toHaveLength(0)
+  })
+
+  test('enforces the remaining backend length, price and capacity limits', async () => {
+    const fetchMock = vi.fn().mockResolvedValueOnce(login()).mockResolvedValueOnce(json(200, page([])))
+    const user = await openAdmin(fetchMock)
+    await user.click(screen.getByRole('button', { name: 'New event' }))
+    await fillEventForm(user, { ...validEvent, price: '12345678901', capacity: '2147483648' })
+    for (const [label, value] of [['Event name', 'N'.repeat(201)], ['Venue', 'V'.repeat(201)], ['Category', 'C'.repeat(81)]]) {
+      await user.clear(screen.getByLabelText(label))
+      await user.click(screen.getByLabelText(label))
+      await user.paste(value)
+    }
+    await user.click(screen.getByRole('button', { name: 'Create event' }))
+    expect(screen.getByText('Event name must be at most 200 characters.')).toBeInTheDocument()
+    expect(screen.getByText('Venue must be at most 200 characters.')).toBeInTheDocument()
+    expect(screen.getByText('Category must be at most 80 characters.')).toBeInTheDocument()
+    expect(screen.getByText('Enter a non-negative price with at most two decimal places.')).toBeInTheDocument()
+    expect(screen.getByText('Capacity must be a whole number from 1 to 2147483647.')).toBeInTheDocument()
     expect(createCalls(fetchMock)).toHaveLength(0)
   })
 
