@@ -12,6 +12,7 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Import;
 import org.springframework.context.annotation.Primary;
 import org.springframework.data.redis.core.StringRedisTemplate;
+import org.springframework.http.MediaType;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.security.oauth2.jose.jws.MacAlgorithm;
 import org.springframework.security.oauth2.jwt.JwsHeader;
@@ -32,6 +33,9 @@ import java.util.UUID;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
 @Import({TestcontainersConfiguration.class, EventCatalogCacheAcceptanceTest.TestClockConfiguration.class})
@@ -133,6 +137,101 @@ class EventCatalogCacheAcceptanceTest {
         assertThat(stats.getPrepareStatementCount()).isGreaterThan(0);
     }
 
+    @Test
+    void eventMutationsInvalidateEveryCachedPageAndSort() throws Exception {
+        long existing = event("Original", 100, clock.instant().plusSeconds(3600));
+        warmCatalog();
+        mvc.perform(get("/api/events").header("Authorization", bearer("USER"))
+                .param("sortBy", "name")).andExpect(status().isOk());
+        long generation = generation();
+
+        mvc.perform(post("/api/events").header("Authorization", bearer("ADMIN"))
+                .contentType(MediaType.APPLICATION_JSON).content(eventJson("NEW", "New", 200, 10)))
+                .andExpect(status().isCreated());
+        assertThat(generation()).isEqualTo(generation + 1);
+        mvc.perform(get("/api/events").header("Authorization", bearer("USER")))
+                .andExpect(jsonPath("$.totalElements").value(2));
+        mvc.perform(get("/api/events").header("Authorization", bearer("USER"))
+                .param("sortBy", "name")).andExpect(jsonPath("$.totalElements").value(2));
+
+        generation = generation();
+        mvc.perform(put("/api/events/{id}", existing).header("Authorization", bearer("ADMIN"))
+                .contentType(MediaType.APPLICATION_JSON).content(eventJson("UPDATED", "Updated", 150, null)))
+                .andExpect(status().isOk());
+        assertThat(generation()).isEqualTo(generation + 1);
+        mvc.perform(get("/api/events").header("Authorization", bearer("USER")))
+                .andExpect(jsonPath("$.content[0].name").value("Updated"));
+
+        generation = generation();
+        mvc.perform(post("/api/events/{id}/add-seats", existing).header("Authorization", bearer("ADMIN"))
+                .contentType(MediaType.APPLICATION_JSON).content("{\"seats\":3}"))
+                .andExpect(status().isOk());
+        assertThat(generation()).isEqualTo(generation + 1);
+        mvc.perform(get("/api/events").header("Authorization", bearer("USER")))
+                .andExpect(jsonPath("$.content[0].availableSeats").value(13));
+
+        generation = generation();
+        mvc.perform(delete("/api/events/{id}", existing).header("Authorization", bearer("ADMIN")))
+                .andExpect(status().isNoContent());
+        assertThat(generation()).isEqualTo(generation + 1);
+        mvc.perform(get("/api/events").header("Authorization", bearer("USER")))
+                .andExpect(jsonPath("$.totalElements").value(1));
+    }
+
+    @Test
+    void bookingAndCancellationInvalidateButIdempotencyReplayDoesNot() throws Exception {
+        long owner = user();
+        long event = event("Booking Event", 100, clock.instant().plusSeconds(3600));
+        warmCatalog();
+        long generation = generation();
+        mvc.perform(post("/api/events/{id}/book", event).header("Authorization", bearer(owner, "USER"))
+                .header("Idempotency-Key", "cache-booking")
+                .contentType(MediaType.APPLICATION_JSON).content("{\"tickets\":2}"))
+                .andExpect(status().isCreated());
+        assertThat(generation()).isEqualTo(generation + 1);
+        mvc.perform(get("/api/events").header("Authorization", bearer("USER")))
+                .andExpect(jsonPath("$.content[0].availableSeats").value(8));
+
+        generation = generation();
+        mvc.perform(post("/api/events/{id}/book", event).header("Authorization", bearer(owner, "USER"))
+                .header("Idempotency-Key", "cache-booking")
+                .contentType(MediaType.APPLICATION_JSON).content("{\"tickets\":2}"))
+                .andExpect(status().isCreated());
+        assertThat(generation()).isEqualTo(generation);
+        long booking = jdbc.queryForObject("select id from bookings where event_id = ?", Long.class, event);
+
+        generation = generation();
+        mvc.perform(post("/api/bookings/{id}/cancel", booking)
+                .header("Authorization", bearer(owner, "USER"))).andExpect(status().isOk());
+        assertThat(generation()).isEqualTo(generation + 1);
+        mvc.perform(get("/api/events").header("Authorization", bearer("USER")))
+                .andExpect(jsonPath("$.content[0].availableSeats").value(10));
+        assertThat(jdbc.queryForObject("select count(*) from notification_outbox where booking_id = ?",
+                Long.class, booking)).isEqualTo(2);
+    }
+
+    private void warmCatalog() throws Exception {
+        mvc.perform(get("/api/events").header("Authorization", bearer("USER")))
+                .andExpect(status().isOk());
+    }
+
+    private long generation() {
+        return Long.parseLong(redis.opsForValue().get(GENERATION));
+    }
+
+    private String eventJson(String code, String name, int price, Integer capacity) {
+        return "{\"eventCode\":\"" + code + "\",\"name\":\"" + name
+                + "\",\"venue\":\"City Hall\",\"category\":\"CONCERT\",\"startsAt\":\""
+                + clock.instant().plusSeconds(3600) + "\",\"ticketPrice\":" + price
+                + (capacity == null ? "}" : ",\"totalCapacity\":" + capacity + "}");
+    }
+
+    private long user() {
+        return jdbc.queryForObject("insert into users (name, email, password_hash, role, created_at) "
+                + "values ('Cache User', ?, 'unused', 'USER', ?) returning id", Long.class,
+                "cache-" + UUID.randomUUID() + "@example.com", clock.instant().atOffset(ZoneOffset.UTC));
+    }
+
     private long event(String name, int price, Instant startsAt) {
         OffsetDateTime now = clock.instant().atOffset(ZoneOffset.UTC);
         return jdbc.queryForObject("""
@@ -144,8 +243,12 @@ class EventCatalogCacheAcceptanceTest {
     }
 
     private String bearer(String role) {
+        return bearer(1, role);
+    }
+
+    private String bearer(long userId, String role) {
         Instant now = Instant.now();
-        JwtClaimsSet claims = JwtClaimsSet.builder().subject("1").issuedAt(now)
+        JwtClaimsSet claims = JwtClaimsSet.builder().subject(Long.toString(userId)).issuedAt(now)
                 .expiresAt(now.plusSeconds(300)).claim("role", role).build();
         return "Bearer " + tokens.encode(JwtEncoderParameters.from(
                 JwsHeader.with(MacAlgorithm.HS256).build(), claims)).getTokenValue();
