@@ -294,7 +294,7 @@ class NotificationDeliveryAcceptanceTest {
 
     static class MutableClock extends Clock {
         private volatile Instant now = Instant.now();
-        void reset() { now = Instant.now(); }
+        void reset() { now = Instant.now().truncatedTo(ChronoUnit.MICROS); }
         void advance(Duration duration) { now = now.plus(duration); }
         @Override public ZoneId getZone() { return ZoneOffset.UTC; }
         @Override public Clock withZone(ZoneId zone) { return this; }
