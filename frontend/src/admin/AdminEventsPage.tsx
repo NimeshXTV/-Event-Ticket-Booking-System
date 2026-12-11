@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import type { FormEvent, KeyboardEvent } from 'react'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { useAuth } from '../auth/auth-state'
@@ -196,13 +196,19 @@ function DeleteEventDialog({ event, onClose, onDeleted }: {
   const [conflict, setConflict] = useState(false)
   const [error, setError] = useState('')
   const inFlight = useRef(false)
+  const dialogRef = useRef<HTMLDivElement>(null)
   const keepRef = useRef<HTMLButtonElement>(null)
   const confirmRef = useRef<HTMLButtonElement>(null)
+
+  useEffect(() => { if (pending) dialogRef.current?.focus() }, [pending])
 
   const handleKeyDown = (keyEvent: KeyboardEvent<HTMLDivElement>) => {
     if (keyEvent.key === 'Escape' && !pending) onClose()
     if (keyEvent.key !== 'Tab') return
-    if (keyEvent.shiftKey && document.activeElement === keepRef.current) {
+    if (pending) {
+      keyEvent.preventDefault()
+      dialogRef.current?.focus()
+    } else if (keyEvent.shiftKey && document.activeElement === keepRef.current) {
       keyEvent.preventDefault()
       confirmRef.current?.focus()
     } else if (!keyEvent.shiftKey && document.activeElement === confirmRef.current) {
@@ -229,7 +235,8 @@ function DeleteEventDialog({ event, onClose, onDeleted }: {
   }
 
   return <div className="booking-backdrop" role="presentation">
-    <div className="booking-dialog" role="dialog" aria-modal="true" aria-labelledby="delete-event-title" onKeyDown={handleKeyDown}>
+    <div className="booking-dialog" role="dialog" aria-modal="true" aria-labelledby="delete-event-title"
+      ref={dialogRef} tabIndex={-1} onKeyDown={handleKeyDown}>
       <span className="overline">REVIEW YOUR DECISION</span>
       <h2 id="delete-event-title">Delete event</h2>
       <p className="booking-event-name">{event.name} · {event.eventCode}</p>
