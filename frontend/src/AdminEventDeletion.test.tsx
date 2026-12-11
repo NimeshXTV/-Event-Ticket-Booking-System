@@ -109,6 +109,22 @@ describe('administrative event deletion', () => {
     expect(await screen.findByText('Event JAZZ-2027 deleted.')).toBeInTheDocument()
   })
 
+  test('keeps keyboard focus inside the dialog while deletion is pending', async () => {
+    let resolveDelete!: (value: Response) => void
+    const fetchMock = vi.fn().mockResolvedValueOnce(login()).mockResolvedValueOnce(json(200, page([event()])))
+      .mockImplementationOnce(() => new Promise<Response>(resolve => { resolveDelete = resolve }))
+      .mockResolvedValue(json(200, page([])))
+    const { user, dialog } = await openDeletion(fetchMock)
+    await user.click(within(dialog).getByRole('button', { name: 'Confirm deletion' }))
+    await waitFor(() => expect(dialog).toHaveFocus())
+    await user.tab()
+    expect(dialog).toHaveFocus()
+    await user.tab({ shift: true })
+    expect(dialog).toHaveFocus()
+    resolveDelete(noContent())
+    expect(await screen.findByText('Event JAZZ-2027 deleted.')).toBeInTheDocument()
+  })
+
   test('shows a booking conflict, keeps the event listed and blocks resubmission', async () => {
     const fetchMock = vi.fn().mockResolvedValueOnce(login()).mockResolvedValueOnce(json(200, page([event()])))
       .mockResolvedValueOnce(problem(409, 'Event cannot be deleted while confirmed bookings exist'))
