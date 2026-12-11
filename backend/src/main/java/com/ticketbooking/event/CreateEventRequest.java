@@ -18,6 +18,6 @@ record CreateEventRequest(
         @NotBlank @Size(max = 80) String category,
         @NotNull Instant startsAt,
         @NotNull @DecimalMin("0.00") @Digits(integer = 10, fraction = 2) BigDecimal ticketPrice,
-        @NotNull @Min(0) @Max(Integer.MAX_VALUE) Integer totalCapacity,
+        @NotNull @Min(1) @Max(Integer.MAX_VALUE) Integer totalCapacity,
         @Size(max = 2048) String coverImageUrl
 ) {}

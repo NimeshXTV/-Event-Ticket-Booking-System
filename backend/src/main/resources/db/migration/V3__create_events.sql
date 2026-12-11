@@ -7,7 +7,7 @@ CREATE TABLE events (
     starts_at TIMESTAMPTZ NOT NULL,
     ticket_price NUMERIC(12, 2) NOT NULL CHECK (ticket_price >= 0),
     currency VARCHAR(3) NOT NULL DEFAULT 'INR' CHECK (currency = 'INR'),
-    total_capacity INTEGER NOT NULL CHECK (total_capacity >= 0),
+    total_capacity INTEGER NOT NULL CHECK (total_capacity > 0),
     available_seats INTEGER NOT NULL CHECK (available_seats >= 0 AND available_seats <= total_capacity),
     cover_image_url VARCHAR(2048),
     created_at TIMESTAMPTZ NOT NULL,
