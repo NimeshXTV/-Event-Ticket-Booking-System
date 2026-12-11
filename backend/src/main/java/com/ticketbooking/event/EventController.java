@@ -3,6 +3,7 @@ package com.ticketbooking.event;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
@@ -17,6 +18,15 @@ class EventController {
     private final EventService service;
 
     EventController(EventService service) { this.service = service; }
+
+    @GetMapping
+    EventPageResponse list() { return service.listUpcoming(); }
+
+    @GetMapping("/search")
+    EventPageResponse search() { return service.listUpcoming(); }
+
+    @GetMapping("/{id}")
+    EventResponse details(@PathVariable long id) { return service.details(id); }
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)

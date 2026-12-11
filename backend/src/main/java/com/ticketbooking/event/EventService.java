@@ -5,6 +5,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Sort;
 
 import java.time.Clock;
 import java.time.Instant;
@@ -18,6 +20,18 @@ class EventService {
     EventService(EventRepository events, Clock clock) {
         this.events = events;
         this.clock = clock;
+    }
+
+    @Transactional(readOnly = true)
+    EventPageResponse listUpcoming() {
+        return EventPageResponse.from(events.findByDeletedAtIsNullAndStartsAtAfter(clock.instant(),
+                PageRequest.of(0, 20, Sort.by("startsAt").ascending().and(Sort.by("id").ascending()))));
+    }
+
+    @Transactional(readOnly = true)
+    EventResponse details(long id) {
+        return events.findByIdAndDeletedAtIsNull(id).map(EventResponse::from).orElseThrow(
+                () -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Event not found"));
     }
 
     @Transactional
