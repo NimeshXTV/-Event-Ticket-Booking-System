@@ -134,6 +134,32 @@ describe('booking cancellation', () => {
     expect(screen.queryByText('Cancelled')).not.toBeInTheDocument()
   })
 
+  const successfulCancellation = () => vi.fn().mockResolvedValueOnce(login()).mockResolvedValueOnce(json(200, [
+    booking(), booking({ id: 502, event: event({ name: 'Other Show' }) }),
+  ])).mockResolvedValueOnce(json(200, cancelledResponse()))
+    .mockResolvedValue(json(200, [booking({ status: 'CANCELLED', cancelledAt: cancelledResponse().cancelledAt }),
+      booking({ id: 502, event: event({ name: 'Other Show' }) })]))
+
+  test('after successful cancellation moves focus to the affected booking heading and keeps it there', async () => {
+    const user = await openHistory(successfulCancellation())
+    const dialog = await reviewCancellation(user)
+    await user.click(within(dialog).getByRole('button', { name: 'Confirm cancellation' }))
+    await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument())
+    const heading = screen.getByRole('heading', { name: 'Jazz Nights' })
+    expect(heading).toHaveFocus()
+    await waitFor(() => expect(within(heading.closest('article')!).getByText('Cancelled')).toBeInTheDocument())
+    expect(screen.getByRole('heading', { name: 'Jazz Nights' })).toHaveFocus()
+  })
+
+  test('after successful cancellation announces the result in a polite live region', async () => {
+    const user = await openHistory(successfulCancellation())
+    const dialog = await reviewCancellation(user)
+    await user.click(within(dialog).getByRole('button', { name: 'Confirm cancellation' }))
+    await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument())
+    const announcement = await screen.findByText('Booking #501 has been cancelled.')
+    expect(announcement.closest('[aria-live="polite"]')).not.toBeNull()
+  })
+
   test('keeps confirmation disabled after an uncertain network outcome so no blind retry is sent', async () => {
     const fetchMock = vi.fn().mockResolvedValueOnce(login()).mockResolvedValueOnce(json(200, [booking()]))
       .mockRejectedValueOnce(new TypeError('connection closed'))
