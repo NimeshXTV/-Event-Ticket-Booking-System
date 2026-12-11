@@ -72,6 +72,20 @@ describe('my booking history', () => {
     expect(within(card).getByText(/Cancelled 12 Dec 2026/)).toBeInTheDocument()
   })
 
+  test('shows each event category with its cover image or an image fallback', async () => {
+    const withCover = booking({ id: 503, event: { ...booking().event, name: 'Cover Show', category: 'Comedy',
+      coverImageUrl: 'https://images.example.com/cover-show.jpg' } })
+    const fetchMock = vi.fn().mockResolvedValueOnce(login()).mockResolvedValueOnce(json(200, [withCover, booking()]))
+    await openHistory(fetchMock)
+    const [coverCard, fallbackCard] = await screen.findAllByRole('article')
+    expect(within(coverCard).getByText('Comedy')).toBeInTheDocument()
+    expect(within(coverCard).getByRole('img', { name: 'Cover Show' })).toHaveAttribute('src', 'https://images.example.com/cover-show.jpg')
+    expect(within(coverCard).queryByText(/no image available/i)).not.toBeInTheDocument()
+    expect(within(fallbackCard).getByText('Music')).toBeInTheDocument()
+    expect(within(fallbackCard).queryByRole('img')).not.toBeInTheDocument()
+    expect(within(fallbackCard).getByText(/no image available/i)).toBeInTheDocument()
+  })
+
   test('shows loading then an empty state when no bookings exist', async () => {
     let resolveHistory!: (value: Response) => void
     const fetchMock = vi.fn().mockResolvedValueOnce(login())

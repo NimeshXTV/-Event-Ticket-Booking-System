@@ -133,4 +133,32 @@ describe('booking cancellation', () => {
     expect(screen.getByText('Confirmed')).toBeInTheDocument()
     expect(screen.queryByText('Cancelled')).not.toBeInTheDocument()
   })
+
+  test('keeps confirmation disabled after an uncertain network outcome so no blind retry is sent', async () => {
+    const fetchMock = vi.fn().mockResolvedValueOnce(login()).mockResolvedValueOnce(json(200, [booking()]))
+      .mockRejectedValueOnce(new TypeError('connection closed'))
+    const user = await openHistory(fetchMock)
+    const dialog = await reviewCancellation(user)
+    await user.click(within(dialog).getByRole('button', { name: 'Confirm cancellation' }))
+    await within(dialog).findByRole('alert')
+    const confirm = within(dialog).getByRole('button', { name: 'Confirm cancellation' })
+    expect(confirm).toBeDisabled()
+    await user.click(confirm)
+    expect(fetchMock.mock.calls.filter(args => String(args[0]).endsWith('/api/bookings/501/cancel'))).toHaveLength(1)
+  })
+
+  test('ignores Escape while the cancellation request is pending', async () => {
+    let resolveCancel!: (value: Response) => void
+    const fetchMock = vi.fn().mockResolvedValueOnce(login()).mockResolvedValueOnce(json(200, [booking()]))
+      .mockImplementationOnce(() => new Promise<Response>(resolve => { resolveCancel = resolve }))
+      .mockResolvedValue(json(200, [booking({ status: 'CANCELLED', cancelledAt: cancelledResponse().cancelledAt })]))
+    const user = await openHistory(fetchMock)
+    const dialog = await reviewCancellation(user)
+    await user.click(within(dialog).getByRole('button', { name: 'Confirm cancellation' }))
+    expect(within(dialog).getByRole('button', { name: /cancelling/i })).toBeDisabled()
+    await user.keyboard('{Escape}')
+    expect(screen.getByRole('dialog', { name: 'Cancel booking' })).toBeInTheDocument()
+    resolveCancel(json(200, cancelledResponse()))
+    await waitFor(() => expect(screen.getByText('Cancelled')).toBeInTheDocument())
+  })
 })
