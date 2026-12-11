@@ -1,0 +1,2 @@
+{'id': 32, 'eventCode': 'P12B-UI-004637', 'name': 'P12B UI Created Show', 'venue': 'UI Hall', 'category': 'Theatre', 'startsAt': '2027-03-10T19:30:00Z', 'ticketPrice': 1250.5, 'totalCapacity': 40, 'availableSeats': 40, 'coverImageUrl': None}
+{'id': 31, 'eventCode': 'P12B-BOOKED-004637', 'name': 'P12B Booked Gala 004637', 'venue': 'Verification Hall', 'category': 'Music', 'startsAt': '2026-12-31T19:16:38.015151Z', 'ticketPrice': 999.0, 'totalCapacity': 10, 'availableSeats': 8, 'coverImageUrl': None}

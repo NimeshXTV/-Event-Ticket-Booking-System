@@ -1,0 +1,5 @@
+messages to customer: 2
+  2026-12-11T19:25:45.261Z | Booking cancelled | #12 | no-reply@ticketbooking.local -> ['p12c-customer-005357@example.test'] | id CAgEPRfRmUuHcQ8beYiYA9
+  2026-12-11T19:25:09.158Z | Booking confirmed | #12 | no-reply@ticketbooking.local -> ['p12c-customer-005357@example.test'] | id jtty2pUKmzmBdaQiV4cWFS
+Booking confirmed | #12 :: Hello P12C Customer, Your booking is confirmed. Booking reference: #12 Event: P12C Integration Concert (P12C-E2E-005357) Venue: Integration Arena Starts at (UTC): 2027-03-15T20:00:00Z Tickets: 3 Unit price: INR 800.00 Total price: INR 2400.00 Status: CONFIRMED Thank you, Event Ticket Booking System
+Booking cancelled | #12 :: Hello P12C Customer, Your booking has been cancelled. Booking reference: #12 Event: P12C Integration Concert (P12C-E2E-005357) Venue: Integration Arena Starts at (UTC): 2027-03-15T20:00:00Z Tickets: 3 Unit price: INR 800.00 Total price: INR 2400.00 Status: CANCELLED Thank you, Event Ticket Booking S

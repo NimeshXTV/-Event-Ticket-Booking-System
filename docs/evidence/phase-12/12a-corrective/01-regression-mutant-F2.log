@@ -1,0 +1,33 @@
+
+ RUN  v5.1.2 /tmp/claude-1000/s/143952612205/scratchpad/replay/F2/frontend
+
+ ❯ src/BookingCancellation.test.tsx (10 tests | 1 failed) 1404ms
+   ❯ booking cancellation (10)
+     × keeps confirmation disabled after an uncertain network outcome so no blind retry is sent 121ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/BookingCancellation.test.tsx > booking cancellation > keeps confirmation disabled after an uncertain network outcome so no blind retry is sent
+Error: [2mexpect([22m[31melement[39m[2m).toBeDisabled()[22m
+
+Received element is not disabled:
+  [31m<button
+  class="event-book-button"
+  type="button"
+/>[39m
+ ❯ src/BookingCancellation.test.tsx:145:21
+    143|     await within(dialog).findByRole('alert')
+    144|     const confirm = within(dialog).getByRole('button', { name: 'Confir…
+    145|     expect(confirm).toBeDisabled()
+       |                     ^
+    146|     await user.click(confirm)
+    147|     expect(fetchMock.mock.calls.filter(args => String(args[0]).endsWit…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 9 passed (10)
+   Start at  00:16:05
+   Duration  2.03s (tests 72%, environment 17%, import 4%, transform 3%, setup 3%)
+

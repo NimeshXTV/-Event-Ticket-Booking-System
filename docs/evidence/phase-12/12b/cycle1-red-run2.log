@@ -1,0 +1,4517 @@
+
+ RUN  v5.1.2 /home/nimesh/IncubyteAssessment/Event-Ticket-Booking-System/frontend
+
+ ❯ src/AdminEventCreation.test.tsx (11 tests | 11 failed) 12330ms
+   ❯ administrative event dashboard (4)
+     × lists upcoming events through the authenticated catalog endpoint with inventory 1250ms
+     × shows loading and then an empty state 1151ms
+     × offers retry after a list error and renders the recovered response 1148ms
+     × pages through events using server pagination metadata 1118ms
+   ❯ administrative event creation (7)
+     × opens the form with focus on the event code and cancels without a request 1146ms
+     × requires every mandatory field before sending a request 1083ms
+     × rejects values the backend would reject without sending a request 1091ms
+     × creates an event with the backend contract, announces success and refreshes event queries 1086ms
+     × prevents duplicate create submissions while the request is pending 1087ms
+     × shows the 409 server error and keeps the entered values 1085ms
+     × shows the 400 server error and keeps the entered values 1083ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 11 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/AdminEventCreation.test.tsx > administrative event dashboard > lists upcoming events through the authenticated catalog endpoint with inventory
+TestingLibraryElementError: Unable to find role="heading" and name "Event management"
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"app-shell"[39m
+    [36m>[39m
+      [36m<header[39m
+        [33mclass[39m=[32m"site-header"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"header-inner"[39m
+        [36m>[39m
+          [36m<a[39m
+            [33mclass[39m=[32m"brand"[39m
+            [33mdata-discover[39m=[32m"true"[39m
+            [33mhref[39m=[32m"/app"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"brand-mark"[39m
+            [36m>[39m
+              [0m✦[0m
+            [36m</span>[39m
+            [0m EventBook[0m
+          [36m</a>[39m
+          [36m<nav[39m
+            [33maria-label[39m=[32m"Main navigation"[39m
+            [33mclass[39m=[32m"desktop-nav"[39m
+          [36m>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/app"[39m
+            [36m>[39m
+              [0mHome[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/events"[39m
+            [36m>[39m
+              [0mDiscover[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/bookings"[39m
+            [36m>[39m
+              [0mMy Bookings[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33maria-current[39m=[32m"page"[39m
+              [33mclass[39m=[32m"active"[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/admin"[39m
+            [36m>[39m
+              [0mAdmin[0m
+            [36m</a>[39m
+          [36m</nav>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"header-actions"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"role-badge"[39m
+            [36m>[39m
+              [0mAdmin[0m
+            [36m</span>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"text-button"[39m
+            [36m>[39m
+              [0mLog out[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33maria-expanded[39m=[32m"false"[39m
+              [33maria-label[39m=[32m"Toggle menu"[39m
+              [33mclass[39m=[32m"menu-button"[39m
+            [36m>[39m
+              [0m☰[0m
+            [36m</button>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</header>[39m
+      [36m<main[39m
+        [33mclass[39m=[32m"app-content"[39m
+      [36m>[39m
+        [36m<section[39m
+          [33mclass[39m=[32m"landing-hero"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"landing-copy"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"eyebrow"[39m
+            [36m>[39m
+              [0mWELCOME TO EVENTBOOK[0m
+            [36m</span>[39m
+            [36m<h1>[39m
+              [0mYour event workspace.[0m
+            [36m</h1>[39m
+            [36m<p>[39m
+              [0mYour secure admin space is ready. Event management tools arrive in a later phase.[0m
+            [36m</p>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m"hero-link"[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/app"[39m
+            [36m>[39m
+              [0mView member space[0m
+              [0m [0m
+              [36m<span[39m
+                [33maria-hidden[39m=[32m"true"[39m
+              [36m>[39m
+                [0m↗[0m
+              [36m</span>[39m
+            [36m</a>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mclass[39m=[32m"hero-art"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"art-circle art-one"[39m
+            [36m/>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"art-circle art-two"[39m
+            [36m/>[39m
+            [36m<span>[39m
+              [0m✳[0m
+            [36m</span>[39m
+          [36m</div>[39m
+        [36m</section>[39m
+        [36m<section[39m
+          [33mclass[39m=[32m"roadmap"[39m
+        [36m>[39m
+          [36m<div>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"overline"[39m
+            [36m>[39m
+              [0mA LOOK AHEAD[0m
+            [36m</span>[39m
+            [36m<h2>[39m
+              [0mMore to experience[0m
+            [36m</h2>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"roadmap-grid"[39m
+          [36m>[39m
+            [36m<article>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"card-icon"[39m
+              [36m>[39m
+                [0m✦[0m
+              [36m</span>[39m
+              [36m<h3>[39m
+                [0mDiscover events[0m
+              [36m</h3>[39m
+              [36m<p>[39m
+                [0mFind experiences that make the calendar feel exciting.[0m
+              [36m</p>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"coming-label"[39m
+              [36m>[39m
+                [0mCOMING NEXT[0m
+              [36m</span>[39m
+            [36m</article>[39m
+            [36m<article>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"card-icon"[39m
+              [36m>[39m
+                [0m◇[0m
+              [36m</span>[39m
+              [36m<h3>[39m
+                [0mMy Bookings[0m
+              [36m</h3>[39m
+              [36m<p>[39m
+                [0mAll your memorable moments, together in one place.[0m
+              [36m</p>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"coming-label"[39m
+              [36m>[39m
+                [0mCOMING LATER[0m
+              [36m</span>[39m
+            [36m</article>[39m
+            [36m<article>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"card-icon"[39m
+              [36m>[39m
+                [0m✳[0m
+              [36m</span>[39m
+              [36m<h3>[39m
+                [0mSeamless booking[0m
+              [36m</h3>[39m
+              [36m<p>[39m
+                [0mFrom discovery to confirmed seat in a few steps.[0m
+              [36m</p>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"coming-label"[39m
+              [36m>[39m
+                [0mCOMING LATER[0m
+              [36m</span>[39m
+            [36m</article>[39m
+          [36m</div>[39m
+        [36m</section>[39m
+      [36m</main>[39m
+      [36m<footer[39m
+        [33mclass[39m=[32m"site-footer"[39m
+      [36m>[39m
+        [36m<span>[39m
+          [0m✦ EventBook[0m
+        [36m</span>[39m
+        [36m<span>[39m
+          [0mFind your next moment.[0m
+        [36m</span>[39m
+      [36m</footer>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"app-shell"[39m
+    [36m>[39m
+      [36m<header[39m
+        [33mclass[39m=[32m"site-header"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"header-inner"[39m
+        [36m>[39m
+          [36m<a[39m
+            [33mclass[39m=[32m"brand"[39m
+            [33mdata-discover[39m=[32m"true"[39m
+            [33mhref[39m=[32m"/app"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"brand-mark"[39m
+            [36m>[39m
+              [0m✦[0m
+            [36m</span>[39m
+            [0m EventBook[0m
+          [36m</a>[39m
+          [36m<nav[39m
+            [33maria-label[39m=[32m"Main navigation"[39m
+            [33mclass[39m=[32m"desktop-nav"[39m
+          [36m>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/app"[39m
+            [36m>[39m
+              [0mHome[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/events"[39m
+            [36m>[39m
+              [0mDiscover[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/bookings"[39m
+            [36m>[39m
+              [0mMy Bookings[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33maria-current[39m=[32m"page"[39m
+              [33mclass[39m=[32m"active"[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/admin"[39m
+            [36m>[39m
+              [0mAdmin[0m
+            [36m</a>[39m
+          [36m</nav>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"header-actions"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"role-badge"[39m
+            [36m>[39m
+              [0mAdmin[0m
+            [36m</span>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"text-button"[39m
+            [36m>[39m
+              [0mLog out[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33maria-expanded[39m=[32m"false"[39m
+              [33maria-label[39m=[32m"Toggle menu"[39m
+              [33mclass[39m=[32m"menu-button"[39m
+            [36m>[39m
+              [0m☰[0m
+            [36m</button>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</header>[39m
+      [36m<main[39m
+        [33mclass[39m=[32m"app-content"[39m
+      [36m>[39m
+        [36m<section[39m
+          [33mclass[39m=[32m"landing-hero"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"landing-copy"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"eyebrow"[39m
+            [36m>[39m
+              [0mWELCOME TO EVENTBOOK[0m
+            [36m</span>[39m
+            [36m<h1>[39m
+              [0mYour event workspace.[0m
+            [36m</h1>[39m
+            [36m<p>[39m
+              [0mYour secure admin space is ready. Event management tools arrive in a later phase.[0m
+            [36m</p>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m"hero-link"[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/app"[39m
+            [36m>[39m
+              [0mView member space[0m
+              [0m [0m
+              [36m<span[39m
+                [33maria-hidden[39m=[32m"true"[39m
+              [36m>[39m
+                [0m↗[0m
+              [36m</span>[39m
+            [36m</a>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mclass[39m=[32m"hero-art"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"art-circle art-one"[39m
+            [36m/>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"art-circle art-two"[39m
+            [36m/>[39m
+            [36m<span>[39m
+              [0m✳[0m
+            [36m</span>[39m
+          [36m</div>[39m
+        [36m</section>[39m
+        [36m<section[39m
+          [33mclass[39m=[32m"roadmap"[39m
+        [36m>[39m
+          [36m<div>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"overline"[39m
+            [36m>[39m
+              [0mA LOOK AHEAD[0m
+            [36m</span>[39m
+            [36m<h2>[39m
+              [0mMore to experience[0m
+            [36m</h2>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"roadmap-grid"[39m
+          [36m>[39m
+            [36m<article>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"card-icon"[39m
+              [36m>[39m
+                [0m✦[0m
+              [36m</span>[39m
+              [36m<h3>[39m
+                [0mDiscover events[0m
+              [36m</h3>[39m
+              [36m<p>[39m
+                [0mFind experiences that make the calendar feel exciting.[0m
+              [36m</p>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"coming-label"[39m
+              [36m>[39m
+                [0mCOMING NEXT[0m
+              [36m</span>[39m
+            [36m</article>[39m
+            [36m<article>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"card-icon"[39m
+              [36m>[39m
+                [0m◇[0m
+              [36m</span>[39m
+              [36m<h3>[39m
+                [0mMy Bookings[0m
+              [36m</h3>[39m
+              [36m<p>[39m
+                [0mAll your memorable moments, together in one place.[0m
+              [36m</p>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"coming-label"[39m
+              [36m>[39m
+                [0mCOMING LATER[0m
+              [36m</span>[39m
+            [36m</article>[39m
+            [36m<article>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"card-icon"[39m
+              [36m>[39m
+                [0m✳[0m
+              [36m</span>[39m
+              [36m<h3>[39m
+                [0mSeamless booking[0m
+              [36m</h3>[39m
+              [36m<p>[39m
+                [0mFrom discovery to confirmed seat in a few steps.[0m
+              [36m</p>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"coming-label"[39m
+              [36m>[39m
+                [0mCOMING LATER[0m
+              [36m</span>[39m
+            [36m</article>[39m
+          [36m</div>[39m
+        [36m</section>[39m
+      [36m</main>[39m
+      [36m<footer[39m
+        [33mclass[39m=[32m"site-footer"[39m
+      [36m>[39m
+        [36m<span>[39m
+          [0m✦ EventBook[0m
+        [36m</span>[39m
+        [36m<span>[39m
+          [0mFind your next moment.[0m
+        [36m</span>[39m
+      [36m</footer>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ openAdmin src/AdminEventCreation.test.tsx:35:16
+     33|   await user.type(screen.getByLabelText(/^password$/i), 'correctPasswo…
+     34|   await user.click(screen.getByRole('button', { name: /^sign in/i }))
+     35|   await screen.findByRole('heading', { name: 'Event management' })
+       |                ^
+     36|   return user
+     37| }
+ ❯ src/AdminEventCreation.test.tsx:64:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/10]⎯
+
+ FAIL  src/AdminEventCreation.test.tsx > administrative event dashboard > shows loading and then an empty state
+TestingLibraryElementError: Unable to find role="heading" and name "Event management"
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"app-shell"[39m
+    [36m>[39m
+      [36m<header[39m
+        [33mclass[39m=[32m"site-header"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"header-inner"[39m
+        [36m>[39m
+          [36m<a[39m
+            [33mclass[39m=[32m"brand"[39m
+            [33mdata-discover[39m=[32m"true"[39m
+            [33mhref[39m=[32m"/app"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"brand-mark"[39m
+            [36m>[39m
+              [0m✦[0m
+            [36m</span>[39m
+            [0m EventBook[0m
+          [36m</a>[39m
+          [36m<nav[39m
+            [33maria-label[39m=[32m"Main navigation"[39m
+            [33mclass[39m=[32m"desktop-nav"[39m
+          [36m>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/app"[39m
+            [36m>[39m
+              [0mHome[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/events"[39m
+            [36m>[39m
+              [0mDiscover[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/bookings"[39m
+            [36m>[39m
+              [0mMy Bookings[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33maria-current[39m=[32m"page"[39m
+              [33mclass[39m=[32m"active"[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/admin"[39m
+            [36m>[39m
+              [0mAdmin[0m
+            [36m</a>[39m
+          [36m</nav>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"header-actions"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"role-badge"[39m
+            [36m>[39m
+              [0mAdmin[0m
+            [36m</span>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"text-button"[39m
+            [36m>[39m
+              [0mLog out[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33maria-expanded[39m=[32m"false"[39m
+              [33maria-label[39m=[32m"Toggle menu"[39m
+              [33mclass[39m=[32m"menu-button"[39m
+            [36m>[39m
+              [0m☰[0m
+            [36m</button>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</header>[39m
+      [36m<main[39m
+        [33mclass[39m=[32m"app-content"[39m
+      [36m>[39m
+        [36m<section[39m
+          [33mclass[39m=[32m"landing-hero"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"landing-copy"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"eyebrow"[39m
+            [36m>[39m
+              [0mWELCOME TO EVENTBOOK[0m
+            [36m</span>[39m
+            [36m<h1>[39m
+              [0mYour event workspace.[0m
+            [36m</h1>[39m
+            [36m<p>[39m
+              [0mYour secure admin space is ready. Event management tools arrive in a later phase.[0m
+            [36m</p>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m"hero-link"[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/app"[39m
+            [36m>[39m
+              [0mView member space[0m
+              [0m [0m
+              [36m<span[39m
+                [33maria-hidden[39m=[32m"true"[39m
+              [36m>[39m
+                [0m↗[0m
+              [36m</span>[39m
+            [36m</a>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mclass[39m=[32m"hero-art"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"art-circle art-one"[39m
+            [36m/>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"art-circle art-two"[39m
+            [36m/>[39m
+            [36m<span>[39m
+              [0m✳[0m
+            [36m</span>[39m
+          [36m</div>[39m
+        [36m</section>[39m
+        [36m<section[39m
+          [33mclass[39m=[32m"roadmap"[39m
+        [36m>[39m
+          [36m<div>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"overline"[39m
+            [36m>[39m
+              [0mA LOOK AHEAD[0m
+            [36m</span>[39m
+            [36m<h2>[39m
+              [0mMore to experience[0m
+            [36m</h2>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"roadmap-grid"[39m
+          [36m>[39m
+            [36m<article>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"card-icon"[39m
+              [36m>[39m
+                [0m✦[0m
+              [36m</span>[39m
+              [36m<h3>[39m
+                [0mDiscover events[0m
+              [36m</h3>[39m
+              [36m<p>[39m
+                [0mFind experiences that make the calendar feel exciting.[0m
+              [36m</p>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"coming-label"[39m
+              [36m>[39m
+                [0mCOMING NEXT[0m
+              [36m</span>[39m
+            [36m</article>[39m
+            [36m<article>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"card-icon"[39m
+              [36m>[39m
+                [0m◇[0m
+              [36m</span>[39m
+              [36m<h3>[39m
+                [0mMy Bookings[0m
+              [36m</h3>[39m
+              [36m<p>[39m
+                [0mAll your memorable moments, together in one place.[0m
+              [36m</p>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"coming-label"[39m
+              [36m>[39m
+                [0mCOMING LATER[0m
+              [36m</span>[39m
+            [36m</article>[39m
+            [36m<article>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"card-icon"[39m
+              [36m>[39m
+                [0m✳[0m
+              [36m</span>[39m
+              [36m<h3>[39m
+                [0mSeamless booking[0m
+              [36m</h3>[39m
+              [36m<p>[39m
+                [0mFrom discovery to confirmed seat in a few steps.[0m
+              [36m</p>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"coming-label"[39m
+              [36m>[39m
+                [0mCOMING LATER[0m
+              [36m</span>[39m
+            [36m</article>[39m
+          [36m</div>[39m
+        [36m</section>[39m
+      [36m</main>[39m
+      [36m<footer[39m
+        [33mclass[39m=[32m"site-footer"[39m
+      [36m>[39m
+        [36m<span>[39m
+          [0m✦ EventBook[0m
+        [36m</span>[39m
+        [36m<span>[39m
+          [0mFind your next moment.[0m
+        [36m</span>[39m
+      [36m</footer>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"app-shell"[39m
+    [36m>[39m
+      [36m<header[39m
+        [33mclass[39m=[32m"site-header"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"header-inner"[39m
+        [36m>[39m
+          [36m<a[39m
+            [33mclass[39m=[32m"brand"[39m
+            [33mdata-discover[39m=[32m"true"[39m
+            [33mhref[39m=[32m"/app"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"brand-mark"[39m
+            [36m>[39m
+              [0m✦[0m
+            [36m</span>[39m
+            [0m EventBook[0m
+          [36m</a>[39m
+          [36m<nav[39m
+            [33maria-label[39m=[32m"Main navigation"[39m
+            [33mclass[39m=[32m"desktop-nav"[39m
+          [36m>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/app"[39m
+            [36m>[39m
+              [0mHome[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/events"[39m
+            [36m>[39m
+              [0mDiscover[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/bookings"[39m
+            [36m>[39m
+              [0mMy Bookings[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33maria-current[39m=[32m"page"[39m
+              [33mclass[39m=[32m"active"[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/admin"[39m
+            [36m>[39m
+              [0mAdmin[0m
+            [36m</a>[39m
+          [36m</nav>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"header-actions"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"role-badge"[39m
+            [36m>[39m
+              [0mAdmin[0m
+            [36m</span>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"text-button"[39m
+            [36m>[39m
+              [0mLog out[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33maria-expanded[39m=[32m"false"[39m
+              [33maria-label[39m=[32m"Toggle menu"[39m
+              [33mclass[39m=[32m"menu-button"[39m
+            [36m>[39m
+              [0m☰[0m
+            [36m</button>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</header>[39m
+      [36m<main[39m
+        [33mclass[39m=[32m"app-content"[39m
+      [36m>[39m
+        [36m<section[39m
+          [33mclass[39m=[32m"landing-hero"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"landing-copy"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"eyebrow"[39m
+            [36m>[39m
+              [0mWELCOME TO EVENTBOOK[0m
+            [36m</span>[39m
+            [36m<h1>[39m
+              [0mYour event workspace.[0m
+            [36m</h1>[39m
+            [36m<p>[39m
+              [0mYour secure admin space is ready. Event management tools arrive in a later phase.[0m
+            [36m</p>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m"hero-link"[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/app"[39m
+            [36m>[39m
+              [0mView member space[0m
+              [0m [0m
+              [36m<span[39m
+                [33maria-hidden[39m=[32m"true"[39m
+              [36m>[39m
+                [0m↗[0m
+              [36m</span>[39m
+            [36m</a>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mclass[39m=[32m"hero-art"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"art-circle art-one"[39m
+            [36m/>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"art-circle art-two"[39m
+            [36m/>[39m
+            [36m<span>[39m
+              [0m✳[0m
+            [36m</span>[39m
+          [36m</div>[39m
+        [36m</section>[39m
+        [36m<section[39m
+          [33mclass[39m=[32m"roadmap"[39m
+        [36m>[39m
+          [36m<div>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"overline"[39m
+            [36m>[39m
+              [0mA LOOK AHEAD[0m
+            [36m</span>[39m
+            [36m<h2>[39m
+              [0mMore to experience[0m
+            [36m</h2>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"roadmap-grid"[39m
+          [36m>[39m
+            [36m<article>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"card-icon"[39m
+              [36m>[39m
+                [0m✦[0m
+              [36m</span>[39m
+              [36m<h3>[39m
+                [0mDiscover events[0m
+              [36m</h3>[39m
+              [36m<p>[39m
+                [0mFind experiences that make the calendar feel exciting.[0m
+              [36m</p>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"coming-label"[39m
+              [36m>[39m
+                [0mCOMING NEXT[0m
+              [36m</span>[39m
+            [36m</article>[39m
+            [36m<article>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"card-icon"[39m
+              [36m>[39m
+                [0m◇[0m
+              [36m</span>[39m
+              [36m<h3>[39m
+                [0mMy Bookings[0m
+              [36m</h3>[39m
+              [36m<p>[39m
+                [0mAll your memorable moments, together in one place.[0m
+              [36m</p>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"coming-label"[39m
+              [36m>[39m
+                [0mCOMING LATER[0m
+              [36m</span>[39m
+            [36m</article>[39m
+            [36m<article>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"card-icon"[39m
+              [36m>[39m
+                [0m✳[0m
+              [36m</span>[39m
+              [36m<h3>[39m
+                [0mSeamless booking[0m
+              [36m</h3>[39m
+              [36m<p>[39m
+                [0mFrom discovery to confirmed seat in a few steps.[0m
+              [36m</p>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"coming-label"[39m
+              [36m>[39m
+                [0mCOMING LATER[0m
+              [36m</span>[39m
+            [36m</article>[39m
+          [36m</div>[39m
+        [36m</section>[39m
+      [36m</main>[39m
+      [36m<footer[39m
+        [33mclass[39m=[32m"site-footer"[39m
+      [36m>[39m
+        [36m<span>[39m
+          [0m✦ EventBook[0m
+        [36m</span>[39m
+        [36m<span>[39m
+          [0mFind your next moment.[0m
+        [36m</span>[39m
+      [36m</footer>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ openAdmin src/AdminEventCreation.test.tsx:35:16
+     33|   await user.type(screen.getByLabelText(/^password$/i), 'correctPasswo…
+     34|   await user.click(screen.getByRole('button', { name: /^sign in/i }))
+     35|   await screen.findByRole('heading', { name: 'Event management' })
+       |                ^
+     36|   return user
+     37| }
+ ❯ src/AdminEventCreation.test.tsx:81:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/10]⎯
+
+ FAIL  src/AdminEventCreation.test.tsx > administrative event dashboard > offers retry after a list error and renders the recovered response
+TestingLibraryElementError: Unable to find role="heading" and name "Event management"
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"app-shell"[39m
+    [36m>[39m
+      [36m<header[39m
+        [33mclass[39m=[32m"site-header"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"header-inner"[39m
+        [36m>[39m
+          [36m<a[39m
+            [33mclass[39m=[32m"brand"[39m
+            [33mdata-discover[39m=[32m"true"[39m
+            [33mhref[39m=[32m"/app"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"brand-mark"[39m
+            [36m>[39m
+              [0m✦[0m
+            [36m</span>[39m
+            [0m EventBook[0m
+          [36m</a>[39m
+          [36m<nav[39m
+            [33maria-label[39m=[32m"Main navigation"[39m
+            [33mclass[39m=[32m"desktop-nav"[39m
+          [36m>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/app"[39m
+            [36m>[39m
+              [0mHome[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/events"[39m
+            [36m>[39m
+              [0mDiscover[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/bookings"[39m
+            [36m>[39m
+              [0mMy Bookings[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33maria-current[39m=[32m"page"[39m
+              [33mclass[39m=[32m"active"[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/admin"[39m
+            [36m>[39m
+              [0mAdmin[0m
+            [36m</a>[39m
+          [36m</nav>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"header-actions"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"role-badge"[39m
+            [36m>[39m
+              [0mAdmin[0m
+            [36m</span>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"text-button"[39m
+            [36m>[39m
+              [0mLog out[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33maria-expanded[39m=[32m"false"[39m
+              [33maria-label[39m=[32m"Toggle menu"[39m
+              [33mclass[39m=[32m"menu-button"[39m
+            [36m>[39m
+              [0m☰[0m
+            [36m</button>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</header>[39m
+      [36m<main[39m
+        [33mclass[39m=[32m"app-content"[39m
+      [36m>[39m
+        [36m<section[39m
+          [33mclass[39m=[32m"landing-hero"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"landing-copy"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"eyebrow"[39m
+            [36m>[39m
+              [0mWELCOME TO EVENTBOOK[0m
+            [36m</span>[39m
+            [36m<h1>[39m
+              [0mYour event workspace.[0m
+            [36m</h1>[39m
+            [36m<p>[39m
+              [0mYour secure admin space is ready. Event management tools arrive in a later phase.[0m
+            [36m</p>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m"hero-link"[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/app"[39m
+            [36m>[39m
+              [0mView member space[0m
+              [0m [0m
+              [36m<span[39m
+                [33maria-hidden[39m=[32m"true"[39m
+              [36m>[39m
+                [0m↗[0m
+              [36m</span>[39m
+            [36m</a>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mclass[39m=[32m"hero-art"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"art-circle art-one"[39m
+            [36m/>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"art-circle art-two"[39m
+            [36m/>[39m
+            [36m<span>[39m
+              [0m✳[0m
+            [36m</span>[39m
+          [36m</div>[39m
+        [36m</section>[39m
+        [36m<section[39m
+          [33mclass[39m=[32m"roadmap"[39m
+        [36m>[39m
+          [36m<div>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"overline"[39m
+            [36m>[39m
+              [0mA LOOK AHEAD[0m
+            [36m</span>[39m
+            [36m<h2>[39m
+              [0mMore to experience[0m
+            [36m</h2>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"roadmap-grid"[39m
+          [36m>[39m
+            [36m<article>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"card-icon"[39m
+              [36m>[39m
+                [0m✦[0m
+              [36m</span>[39m
+              [36m<h3>[39m
+                [0mDiscover events[0m
+              [36m</h3>[39m
+              [36m<p>[39m
+                [0mFind experiences that make the calendar feel exciting.[0m
+              [36m</p>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"coming-label"[39m
+              [36m>[39m
+                [0mCOMING NEXT[0m
+              [36m</span>[39m
+            [36m</article>[39m
+            [36m<article>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"card-icon"[39m
+              [36m>[39m
+                [0m◇[0m
+              [36m</span>[39m
+              [36m<h3>[39m
+                [0mMy Bookings[0m
+              [36m</h3>[39m
+              [36m<p>[39m
+                [0mAll your memorable moments, together in one place.[0m
+              [36m</p>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"coming-label"[39m
+              [36m>[39m
+                [0mCOMING LATER[0m
+              [36m</span>[39m
+            [36m</article>[39m
+            [36m<article>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"card-icon"[39m
+              [36m>[39m
+                [0m✳[0m
+              [36m</span>[39m
+              [36m<h3>[39m
+                [0mSeamless booking[0m
+              [36m</h3>[39m
+              [36m<p>[39m
+                [0mFrom discovery to confirmed seat in a few steps.[0m
+              [36m</p>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"coming-label"[39m
+              [36m>[39m
+                [0mCOMING LATER[0m
+              [36m</span>[39m
+            [36m</article>[39m
+          [36m</div>[39m
+        [36m</section>[39m
+      [36m</main>[39m
+      [36m<footer[39m
+        [33mclass[39m=[32m"site-footer"[39m
+      [36m>[39m
+        [36m<span>[39m
+          [0m✦ EventBook[0m
+        [36m</span>[39m
+        [36m<span>[39m
+          [0mFind your next moment.[0m
+        [36m</span>[39m
+      [36m</footer>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"app-shell"[39m
+    [36m>[39m
+      [36m<header[39m
+        [33mclass[39m=[32m"site-header"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"header-inner"[39m
+        [36m>[39m
+          [36m<a[39m
+            [33mclass[39m=[32m"brand"[39m
+            [33mdata-discover[39m=[32m"true"[39m
+            [33mhref[39m=[32m"/app"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"brand-mark"[39m
+            [36m>[39m
+              [0m✦[0m
+            [36m</span>[39m
+            [0m EventBook[0m
+          [36m</a>[39m
+          [36m<nav[39m
+            [33maria-label[39m=[32m"Main navigation"[39m
+            [33mclass[39m=[32m"desktop-nav"[39m
+          [36m>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/app"[39m
+            [36m>[39m
+              [0mHome[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/events"[39m
+            [36m>[39m
+              [0mDiscover[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/bookings"[39m
+            [36m>[39m
+              [0mMy Bookings[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33maria-current[39m=[32m"page"[39m
+              [33mclass[39m=[32m"active"[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/admin"[39m
+            [36m>[39m
+              [0mAdmin[0m
+            [36m</a>[39m
+          [36m</nav>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"header-actions"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"role-badge"[39m
+            [36m>[39m
+              [0mAdmin[0m
+            [36m</span>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"text-button"[39m
+            [36m>[39m
+              [0mLog out[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33maria-expanded[39m=[32m"false"[39m
+              [33maria-label[39m=[32m"Toggle menu"[39m
+              [33mclass[39m=[32m"menu-button"[39m
+            [36m>[39m
+              [0m☰[0m
+            [36m</button>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</header>[39m
+      [36m<main[39m
+        [33mclass[39m=[32m"app-content"[39m
+      [36m>[39m
+        [36m<section[39m
+          [33mclass[39m=[32m"landing-hero"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"landing-copy"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"eyebrow"[39m
+            [36m>[39m
+              [0mWELCOME TO EVENTBOOK[0m
+            [36m</span>[39m
+            [36m<h1>[39m
+              [0mYour event workspace.[0m
+            [36m</h1>[39m
+            [36m<p>[39m
+              [0mYour secure admin space is ready. Event management tools arrive in a later phase.[0m
+            [36m</p>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m"hero-link"[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/app"[39m
+            [36m>[39m
+              [0mView member space[0m
+              [0m [0m
+              [36m<span[39m
+                [33maria-hidden[39m=[32m"true"[39m
+              [36m>[39m
+                [0m↗[0m
+              [36m</span>[39m
+            [36m</a>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mclass[39m=[32m"hero-art"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"art-circle art-one"[39m
+            [36m/>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"art-circle art-two"[39m
+            [36m/>[39m
+            [36m<span>[39m
+              [0m✳[0m
+            [36m</span>[39m
+          [36m</div>[39m
+        [36m</section>[39m
+        [36m<section[39m
+          [33mclass[39m=[32m"roadmap"[39m
+        [36m>[39m
+          [36m<div>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"overline"[39m
+            [36m>[39m
+              [0mA LOOK AHEAD[0m
+            [36m</span>[39m
+            [36m<h2>[39m
+              [0mMore to experience[0m
+            [36m</h2>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"roadmap-grid"[39m
+          [36m>[39m
+            [36m<article>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"card-icon"[39m
+              [36m>[39m
+                [0m✦[0m
+              [36m</span>[39m
+              [36m<h3>[39m
+                [0mDiscover events[0m
+              [36m</h3>[39m
+              [36m<p>[39m
+                [0mFind experiences that make the calendar feel exciting.[0m
+              [36m</p>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"coming-label"[39m
+              [36m>[39m
+                [0mCOMING NEXT[0m
+              [36m</span>[39m
+            [36m</article>[39m
+            [36m<article>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"card-icon"[39m
+              [36m>[39m
+                [0m◇[0m
+              [36m</span>[39m
+              [36m<h3>[39m
+                [0mMy Bookings[0m
+              [36m</h3>[39m
+              [36m<p>[39m
+                [0mAll your memorable moments, together in one place.[0m
+              [36m</p>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"coming-label"[39m
+              [36m>[39m
+                [0mCOMING LATER[0m
+              [36m</span>[39m
+            [36m</article>[39m
+            [36m<article>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"card-icon"[39m
+              [36m>[39m
+                [0m✳[0m
+              [36m</span>[39m
+              [36m<h3>[39m
+                [0mSeamless booking[0m
+              [36m</h3>[39m
+              [36m<p>[39m
+                [0mFrom discovery to confirmed seat in a few steps.[0m
+              [36m</p>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"coming-label"[39m
+              [36m>[39m
+                [0mCOMING LATER[0m
+              [36m</span>[39m
+            [36m</article>[39m
+          [36m</div>[39m
+        [36m</section>[39m
+      [36m</main>[39m
+      [36m<footer[39m
+        [33mclass[39m=[32m"site-footer"[39m
+      [36m>[39m
+        [36m<span>[39m
+          [0m✦ EventBook[0m
+        [36m</span>[39m
+        [36m<span>[39m
+          [0mFind your next moment.[0m
+        [36m</span>[39m
+      [36m</footer>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ openAdmin src/AdminEventCreation.test.tsx:35:16
+     33|   await user.type(screen.getByLabelText(/^password$/i), 'correctPasswo…
+     34|   await user.click(screen.getByRole('button', { name: /^sign in/i }))
+     35|   await screen.findByRole('heading', { name: 'Event management' })
+       |                ^
+     36|   return user
+     37| }
+ ❯ src/AdminEventCreation.test.tsx:91:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/10]⎯
+
+ FAIL  src/AdminEventCreation.test.tsx > administrative event dashboard > pages through events using server pagination metadata
+TestingLibraryElementError: Unable to find role="heading" and name "Event management"
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"app-shell"[39m
+    [36m>[39m
+      [36m<header[39m
+        [33mclass[39m=[32m"site-header"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"header-inner"[39m
+        [36m>[39m
+          [36m<a[39m
+            [33mclass[39m=[32m"brand"[39m
+            [33mdata-discover[39m=[32m"true"[39m
+            [33mhref[39m=[32m"/app"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"brand-mark"[39m
+            [36m>[39m
+              [0m✦[0m
+            [36m</span>[39m
+            [0m EventBook[0m
+          [36m</a>[39m
+          [36m<nav[39m
+            [33maria-label[39m=[32m"Main navigation"[39m
+            [33mclass[39m=[32m"desktop-nav"[39m
+          [36m>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/app"[39m
+            [36m>[39m
+              [0mHome[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/events"[39m
+            [36m>[39m
+              [0mDiscover[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/bookings"[39m
+            [36m>[39m
+              [0mMy Bookings[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33maria-current[39m=[32m"page"[39m
+              [33mclass[39m=[32m"active"[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/admin"[39m
+            [36m>[39m
+              [0mAdmin[0m
+            [36m</a>[39m
+          [36m</nav>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"header-actions"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"role-badge"[39m
+            [36m>[39m
+              [0mAdmin[0m
+            [36m</span>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"text-button"[39m
+            [36m>[39m
+              [0mLog out[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33maria-expanded[39m=[32m"false"[39m
+              [33maria-label[39m=[32m"Toggle menu"[39m
+              [33mclass[39m=[32m"menu-button"[39m
+            [36m>[39m
+              [0m☰[0m
+            [36m</button>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</header>[39m
+      [36m<main[39m
+        [33mclass[39m=[32m"app-content"[39m
+      [36m>[39m
+        [36m<section[39m
+          [33mclass[39m=[32m"landing-hero"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"landing-copy"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"eyebrow"[39m
+            [36m>[39m
+              [0mWELCOME TO EVENTBOOK[0m
+            [36m</span>[39m
+            [36m<h1>[39m
+              [0mYour event workspace.[0m
+            [36m</h1>[39m
+            [36m<p>[39m
+              [0mYour secure admin space is ready. Event management tools arrive in a later phase.[0m
+            [36m</p>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m"hero-link"[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/app"[39m
+            [36m>[39m
+              [0mView member space[0m
+              [0m [0m
+              [36m<span[39m
+                [33maria-hidden[39m=[32m"true"[39m
+              [36m>[39m
+                [0m↗[0m
+              [36m</span>[39m
+            [36m</a>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mclass[39m=[32m"hero-art"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"art-circle art-one"[39m
+            [36m/>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"art-circle art-two"[39m
+            [36m/>[39m
+            [36m<span>[39m
+              [0m✳[0m
+            [36m</span>[39m
+          [36m</div>[39m
+        [36m</section>[39m
+        [36m<section[39m
+          [33mclass[39m=[32m"roadmap"[39m
+        [36m>[39m
+          [36m<div>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"overline"[39m
+            [36m>[39m
+              [0mA LOOK AHEAD[0m
+            [36m</span>[39m
+            [36m<h2>[39m
+              [0mMore to experience[0m
+            [36m</h2>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"roadmap-grid"[39m
+          [36m>[39m
+            [36m<article>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"card-icon"[39m
+              [36m>[39m
+                [0m✦[0m
+              [36m</span>[39m
+              [36m<h3>[39m
+                [0mDiscover events[0m
+              [36m</h3>[39m
+              [36m<p>[39m
+                [0mFind experiences that make the calendar feel exciting.[0m
+              [36m</p>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"coming-label"[39m
+              [36m>[39m
+                [0mCOMING NEXT[0m
+              [36m</span>[39m
+            [36m</article>[39m
+            [36m<article>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"card-icon"[39m
+              [36m>[39m
+                [0m◇[0m
+              [36m</span>[39m
+              [36m<h3>[39m
+                [0mMy Bookings[0m
+              [36m</h3>[39m
+              [36m<p>[39m
+                [0mAll your memorable moments, together in one place.[0m
+              [36m</p>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"coming-label"[39m
+              [36m>[39m
+                [0mCOMING LATER[0m
+              [36m</span>[39m
+            [36m</article>[39m
+            [36m<article>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"card-icon"[39m
+              [36m>[39m
+                [0m✳[0m
+              [36m</span>[39m
+              [36m<h3>[39m
+                [0mSeamless booking[0m
+              [36m</h3>[39m
+              [36m<p>[39m
+                [0mFrom discovery to confirmed seat in a few steps.[0m
+              [36m</p>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"coming-label"[39m
+              [36m>[39m
+                [0mCOMING LATER[0m
+              [36m</span>[39m
+            [36m</article>[39m
+          [36m</div>[39m
+        [36m</section>[39m
+      [36m</main>[39m
+      [36m<footer[39m
+        [33mclass[39m=[32m"site-footer"[39m
+      [36m>[39m
+        [36m<span>[39m
+          [0m✦ EventBook[0m
+        [36m</span>[39m
+        [36m<span>[39m
+          [0mFind your next moment.[0m
+        [36m</span>[39m
+      [36m</footer>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"app-shell"[39m
+    [36m>[39m
+      [36m<header[39m
+        [33mclass[39m=[32m"site-header"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"header-inner"[39m
+        [36m>[39m
+          [36m<a[39m
+            [33mclass[39m=[32m"brand"[39m
+            [33mdata-discover[39m=[32m"true"[39m
+            [33mhref[39m=[32m"/app"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"brand-mark"[39m
+            [36m>[39m
+              [0m✦[0m
+            [36m</span>[39m
+            [0m EventBook[0m
+          [36m</a>[39m
+          [36m<nav[39m
+            [33maria-label[39m=[32m"Main navigation"[39m
+            [33mclass[39m=[32m"desktop-nav"[39m
+          [36m>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/app"[39m
+            [36m>[39m
+              [0mHome[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/events"[39m
+            [36m>[39m
+              [0mDiscover[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/bookings"[39m
+            [36m>[39m
+              [0mMy Bookings[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33maria-current[39m=[32m"page"[39m
+              [33mclass[39m=[32m"active"[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/admin"[39m
+            [36m>[39m
+              [0mAdmin[0m
+            [36m</a>[39m
+          [36m</nav>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"header-actions"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"role-badge"[39m
+            [36m>[39m
+              [0mAdmin[0m
+            [36m</span>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"text-button"[39m
+            [36m>[39m
+              [0mLog out[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33maria-expanded[39m=[32m"false"[39m
+              [33maria-label[39m=[32m"Toggle menu"[39m
+              [33mclass[39m=[32m"menu-button"[39m
+            [36m>[39m
+              [0m☰[0m
+            [36m</button>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</header>[39m
+      [36m<main[39m
+        [33mclass[39m=[32m"app-content"[39m
+      [36m>[39m
+        [36m<section[39m
+          [33mclass[39m=[32m"landing-hero"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"landing-copy"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"eyebrow"[39m
+            [36m>[39m
+              [0mWELCOME TO EVENTBOOK[0m
+            [36m</span>[39m
+            [36m<h1>[39m
+              [0mYour event workspace.[0m
+            [36m</h1>[39m
+            [36m<p>[39m
+              [0mYour secure admin space is ready. Event management tools arrive in a later phase.[0m
+            [36m</p>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m"hero-link"[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/app"[39m
+            [36m>[39m
+              [0mView member space[0m
+              [0m [0m
+              [36m<span[39m
+                [33maria-hidden[39m=[32m"true"[39m
+              [36m>[39m
+                [0m↗[0m
+              [36m</span>[39m
+            [36m</a>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mclass[39m=[32m"hero-art"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"art-circle art-one"[39m
+            [36m/>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"art-circle art-two"[39m
+            [36m/>[39m
+            [36m<span>[39m
+              [0m✳[0m
+            [36m</span>[39m
+          [36m</div>[39m
+        [36m</section>[39m
+        [36m<section[39m
+          [33mclass[39m=[32m"roadmap"[39m
+        [36m>[39m
+          [36m<div>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"overline"[39m
+            [36m>[39m
+              [0mA LOOK AHEAD[0m
+            [36m</span>[39m
+            [36m<h2>[39m
+              [0mMore to experience[0m
+            [36m</h2>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"roadmap-grid"[39m
+          [36m>[39m
+            [36m<article>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"card-icon"[39m
+              [36m>[39m
+                [0m✦[0m
+              [36m</span>[39m
+              [36m<h3>[39m
+                [0mDiscover events[0m
+              [36m</h3>[39m
+              [36m<p>[39m
+                [0mFind experiences that make the calendar feel exciting.[0m
+              [36m</p>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"coming-label"[39m
+              [36m>[39m
+                [0mCOMING NEXT[0m
+              [36m</span>[39m
+            [36m</article>[39m
+            [36m<article>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"card-icon"[39m
+              [36m>[39m
+                [0m◇[0m
+              [36m</span>[39m
+              [36m<h3>[39m
+                [0mMy Bookings[0m
+              [36m</h3>[39m
+              [36m<p>[39m
+                [0mAll your memorable moments, together in one place.[0m
+              [36m</p>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"coming-label"[39m
+              [36m>[39m
+                [0mCOMING LATER[0m
+              [36m</span>[39m
+            [36m</article>[39m
+            [36m<article>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"card-icon"[39m
+              [36m>[39m
+                [0m✳[0m
+              [36m</span>[39m
+              [36m<h3>[39m
+                [0mSeamless booking[0m
+              [36m</h3>[39m
+              [36m<p>[39m
+                [0mFrom discovery to confirmed seat in a few steps.[0m
+              [36m</p>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"coming-label"[39m
+              [36m>[39m
+                [0mCOMING LATER[0m
+              [36m</span>[39m
+            [36m</article>[39m
+          [36m</div>[39m
+        [36m</section>[39m
+      [36m</main>[39m
+      [36m<footer[39m
+        [33mclass[39m=[32m"site-footer"[39m
+      [36m>[39m
+        [36m<span>[39m
+          [0m✦ EventBook[0m
+        [36m</span>[39m
+        [36m<span>[39m
+          [0mFind your next moment.[0m
+        [36m</span>[39m
+      [36m</footer>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ openAdmin src/AdminEventCreation.test.tsx:35:16
+     33|   await user.type(screen.getByLabelText(/^password$/i), 'correctPasswo…
+     34|   await user.click(screen.getByRole('button', { name: /^sign in/i }))
+     35|   await screen.findByRole('heading', { name: 'Event management' })
+       |                ^
+     36|   return user
+     37| }
+ ❯ src/AdminEventCreation.test.tsx:102:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/10]⎯
+
+ FAIL  src/AdminEventCreation.test.tsx > administrative event creation > opens the form with focus on the event code and cancels without a request
+TestingLibraryElementError: Unable to find role="heading" and name "Event management"
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"app-shell"[39m
+    [36m>[39m
+      [36m<header[39m
+        [33mclass[39m=[32m"site-header"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"header-inner"[39m
+        [36m>[39m
+          [36m<a[39m
+            [33mclass[39m=[32m"brand"[39m
+            [33mdata-discover[39m=[32m"true"[39m
+            [33mhref[39m=[32m"/app"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"brand-mark"[39m
+            [36m>[39m
+              [0m✦[0m
+            [36m</span>[39m
+            [0m EventBook[0m
+          [36m</a>[39m
+          [36m<nav[39m
+            [33maria-label[39m=[32m"Main navigation"[39m
+            [33mclass[39m=[32m"desktop-nav"[39m
+          [36m>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/app"[39m
+            [36m>[39m
+              [0mHome[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/events"[39m
+            [36m>[39m
+              [0mDiscover[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/bookings"[39m
+            [36m>[39m
+              [0mMy Bookings[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33maria-current[39m=[32m"page"[39m
+              [33mclass[39m=[32m"active"[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/admin"[39m
+            [36m>[39m
+              [0mAdmin[0m
+            [36m</a>[39m
+          [36m</nav>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"header-actions"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"role-badge"[39m
+            [36m>[39m
+              [0mAdmin[0m
+            [36m</span>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"text-button"[39m
+            [36m>[39m
+              [0mLog out[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33maria-expanded[39m=[32m"false"[39m
+              [33maria-label[39m=[32m"Toggle menu"[39m
+              [33mclass[39m=[32m"menu-button"[39m
+            [36m>[39m
+              [0m☰[0m
+            [36m</button>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</header>[39m
+      [36m<main[39m
+        [33mclass[39m=[32m"app-content"[39m
+      [36m>[39m
+        [36m<section[39m
+          [33mclass[39m=[32m"landing-hero"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"landing-copy"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"eyebrow"[39m
+            [36m>[39m
+              [0mWELCOME TO EVENTBOOK[0m
+            [36m</span>[39m
+            [36m<h1>[39m
+              [0mYour event workspace.[0m
+            [36m</h1>[39m
+            [36m<p>[39m
+              [0mYour secure admin space is ready. Event management tools arrive in a later phase.[0m
+            [36m</p>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m"hero-link"[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/app"[39m
+            [36m>[39m
+              [0mView member space[0m
+              [0m [0m
+              [36m<span[39m
+                [33maria-hidden[39m=[32m"true"[39m
+              [36m>[39m
+                [0m↗[0m
+              [36m</span>[39m
+            [36m</a>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mclass[39m=[32m"hero-art"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"art-circle art-one"[39m
+            [36m/>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"art-circle art-two"[39m
+            [36m/>[39m
+            [36m<span>[39m
+              [0m✳[0m
+            [36m</span>[39m
+          [36m</div>[39m
+        [36m</section>[39m
+        [36m<section[39m
+          [33mclass[39m=[32m"roadmap"[39m
+        [36m>[39m
+          [36m<div>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"overline"[39m
+            [36m>[39m
+              [0mA LOOK AHEAD[0m
+            [36m</span>[39m
+            [36m<h2>[39m
+              [0mMore to experience[0m
+            [36m</h2>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"roadmap-grid"[39m
+          [36m>[39m
+            [36m<article>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"card-icon"[39m
+              [36m>[39m
+                [0m✦[0m
+              [36m</span>[39m
+              [36m<h3>[39m
+                [0mDiscover events[0m
+              [36m</h3>[39m
+              [36m<p>[39m
+                [0mFind experiences that make the calendar feel exciting.[0m
+              [36m</p>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"coming-label"[39m
+              [36m>[39m
+                [0mCOMING NEXT[0m
+              [36m</span>[39m
+            [36m</article>[39m
+            [36m<article>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"card-icon"[39m
+              [36m>[39m
+                [0m◇[0m
+              [36m</span>[39m
+              [36m<h3>[39m
+                [0mMy Bookings[0m
+              [36m</h3>[39m
+              [36m<p>[39m
+                [0mAll your memorable moments, together in one place.[0m
+              [36m</p>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"coming-label"[39m
+              [36m>[39m
+                [0mCOMING LATER[0m
+              [36m</span>[39m
+            [36m</article>[39m
+            [36m<article>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"card-icon"[39m
+              [36m>[39m
+                [0m✳[0m
+              [36m</span>[39m
+              [36m<h3>[39m
+                [0mSeamless booking[0m
+              [36m</h3>[39m
+              [36m<p>[39m
+                [0mFrom discovery to confirmed seat in a few steps.[0m
+              [36m</p>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"coming-label"[39m
+              [36m>[39m
+                [0mCOMING LATER[0m
+              [36m</span>[39m
+            [36m</article>[39m
+          [36m</div>[39m
+        [36m</section>[39m
+      [36m</main>[39m
+      [36m<footer[39m
+        [33mclass[39m=[32m"site-footer"[39m
+      [36m>[39m
+        [36m<span>[39m
+          [0m✦ EventBook[0m
+        [36m</span>[39m
+        [36m<span>[39m
+          [0mFind your next moment.[0m
+        [36m</span>[39m
+      [36m</footer>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"app-shell"[39m
+    [36m>[39m
+      [36m<header[39m
+        [33mclass[39m=[32m"site-header"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"header-inner"[39m
+        [36m>[39m
+          [36m<a[39m
+            [33mclass[39m=[32m"brand"[39m
+            [33mdata-discover[39m=[32m"true"[39m
+            [33mhref[39m=[32m"/app"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"brand-mark"[39m
+            [36m>[39m
+              [0m✦[0m
+            [36m</span>[39m
+            [0m EventBook[0m
+          [36m</a>[39m
+          [36m<nav[39m
+            [33maria-label[39m=[32m"Main navigation"[39m
+            [33mclass[39m=[32m"desktop-nav"[39m
+          [36m>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/app"[39m
+            [36m>[39m
+              [0mHome[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/events"[39m
+            [36m>[39m
+              [0mDiscover[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/bookings"[39m
+            [36m>[39m
+              [0mMy Bookings[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33maria-current[39m=[32m"page"[39m
+              [33mclass[39m=[32m"active"[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/admin"[39m
+            [36m>[39m
+              [0mAdmin[0m
+            [36m</a>[39m
+          [36m</nav>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"header-actions"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"role-badge"[39m
+            [36m>[39m
+              [0mAdmin[0m
+            [36m</span>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"text-button"[39m
+            [36m>[39m
+              [0mLog out[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33maria-expanded[39m=[32m"false"[39m
+              [33maria-label[39m=[32m"Toggle menu"[39m
+              [33mclass[39m=[32m"menu-button"[39m
+            [36m>[39m
+              [0m☰[0m
+            [36m</button>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</header>[39m
+      [36m<main[39m
+        [33mclass[39m=[32m"app-content"[39m
+      [36m>[39m
+        [36m<section[39m
+          [33mclass[39m=[32m"landing-hero"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"landing-copy"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"eyebrow"[39m
+            [36m>[39m
+              [0mWELCOME TO EVENTBOOK[0m
+            [36m</span>[39m
+            [36m<h1>[39m
+              [0mYour event workspace.[0m
+            [36m</h1>[39m
+            [36m<p>[39m
+              [0mYour secure admin space is ready. Event management tools arrive in a later phase.[0m
+            [36m</p>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m"hero-link"[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/app"[39m
+            [36m>[39m
+              [0mView member space[0m
+              [0m [0m
+              [36m<span[39m
+                [33maria-hidden[39m=[32m"true"[39m
+              [36m>[39m
+                [0m↗[0m
+              [36m</span>[39m
+            [36m</a>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mclass[39m=[32m"hero-art"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"art-circle art-one"[39m
+            [36m/>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"art-circle art-two"[39m
+            [36m/>[39m
+            [36m<span>[39m
+              [0m✳[0m
+            [36m</span>[39m
+          [36m</div>[39m
+        [36m</section>[39m
+        [36m<section[39m
+          [33mclass[39m=[32m"roadmap"[39m
+        [36m>[39m
+          [36m<div>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"overline"[39m
+            [36m>[39m
+              [0mA LOOK AHEAD[0m
+            [36m</span>[39m
+            [36m<h2>[39m
+              [0mMore to experience[0m
+            [36m</h2>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"roadmap-grid"[39m
+          [36m>[39m
+            [36m<article>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"card-icon"[39m
+              [36m>[39m
+                [0m✦[0m
+              [36m</span>[39m
+              [36m<h3>[39m
+                [0mDiscover events[0m
+              [36m</h3>[39m
+              [36m<p>[39m
+                [0mFind experiences that make the calendar feel exciting.[0m
+              [36m</p>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"coming-label"[39m
+              [36m>[39m
+                [0mCOMING NEXT[0m
+              [36m</span>[39m
+            [36m</article>[39m
+            [36m<article>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"card-icon"[39m
+              [36m>[39m
+                [0m◇[0m
+              [36m</span>[39m
+              [36m<h3>[39m
+                [0mMy Bookings[0m
+              [36m</h3>[39m
+              [36m<p>[39m
+                [0mAll your memorable moments, together in one place.[0m
+              [36m</p>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"coming-label"[39m
+              [36m>[39m
+                [0mCOMING LATER[0m
+              [36m</span>[39m
+            [36m</article>[39m
+            [36m<article>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"card-icon"[39m
+              [36m>[39m
+                [0m✳[0m
+              [36m</span>[39m
+              [36m<h3>[39m
+                [0mSeamless booking[0m
+              [36m</h3>[39m
+              [36m<p>[39m
+                [0mFrom discovery to confirmed seat in a few steps.[0m
+              [36m</p>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"coming-label"[39m
+              [36m>[39m
+                [0mCOMING LATER[0m
+              [36m</span>[39m
+            [36m</article>[39m
+          [36m</div>[39m
+        [36m</section>[39m
+      [36m</main>[39m
+      [36m<footer[39m
+        [33mclass[39m=[32m"site-footer"[39m
+      [36m>[39m
+        [36m<span>[39m
+          [0m✦ EventBook[0m
+        [36m</span>[39m
+        [36m<span>[39m
+          [0mFind your next moment.[0m
+        [36m</span>[39m
+      [36m</footer>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ openAdmin src/AdminEventCreation.test.tsx:35:16
+     33|   await user.type(screen.getByLabelText(/^password$/i), 'correctPasswo…
+     34|   await user.click(screen.getByRole('button', { name: /^sign in/i }))
+     35|   await screen.findByRole('heading', { name: 'Event management' })
+       |                ^
+     36|   return user
+     37| }
+ ❯ src/AdminEventCreation.test.tsx:114:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/10]⎯
+
+ FAIL  src/AdminEventCreation.test.tsx > administrative event creation > requires every mandatory field before sending a request
+TestingLibraryElementError: Unable to find role="heading" and name "Event management"
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"app-shell"[39m
+    [36m>[39m
+      [36m<header[39m
+        [33mclass[39m=[32m"site-header"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"header-inner"[39m
+        [36m>[39m
+          [36m<a[39m
+            [33mclass[39m=[32m"brand"[39m
+            [33mdata-discover[39m=[32m"true"[39m
+            [33mhref[39m=[32m"/app"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"brand-mark"[39m
+            [36m>[39m
+              [0m✦[0m
+            [36m</span>[39m
+            [0m EventBook[0m
+          [36m</a>[39m
+          [36m<nav[39m
+            [33maria-label[39m=[32m"Main navigation"[39m
+            [33mclass[39m=[32m"desktop-nav"[39m
+          [36m>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/app"[39m
+            [36m>[39m
+              [0mHome[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/events"[39m
+            [36m>[39m
+              [0mDiscover[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/bookings"[39m
+            [36m>[39m
+              [0mMy Bookings[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33maria-current[39m=[32m"page"[39m
+              [33mclass[39m=[32m"active"[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/admin"[39m
+            [36m>[39m
+              [0mAdmin[0m
+            [36m</a>[39m
+          [36m</nav>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"header-actions"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"role-badge"[39m
+            [36m>[39m
+              [0mAdmin[0m
+            [36m</span>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"text-button"[39m
+            [36m>[39m
+              [0mLog out[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33maria-expanded[39m=[32m"false"[39m
+              [33maria-label[39m=[32m"Toggle menu"[39m
+              [33mclass[39m=[32m"menu-button"[39m
+            [36m>[39m
+              [0m☰[0m
+            [36m</button>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</header>[39m
+      [36m<main[39m
+        [33mclass[39m=[32m"app-content"[39m
+      [36m>[39m
+        [36m<section[39m
+          [33mclass[39m=[32m"landing-hero"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"landing-copy"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"eyebrow"[39m
+            [36m>[39m
+              [0mWELCOME TO EVENTBOOK[0m
+            [36m</span>[39m
+            [36m<h1>[39m
+              [0mYour event workspace.[0m
+            [36m</h1>[39m
+            [36m<p>[39m
+              [0mYour secure admin space is ready. Event management tools arrive in a later phase.[0m
+            [36m</p>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m"hero-link"[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/app"[39m
+            [36m>[39m
+              [0mView member space[0m
+              [0m [0m
+              [36m<span[39m
+                [33maria-hidden[39m=[32m"true"[39m
+              [36m>[39m
+                [0m↗[0m
+              [36m</span>[39m
+            [36m</a>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mclass[39m=[32m"hero-art"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"art-circle art-one"[39m
+            [36m/>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"art-circle art-two"[39m
+            [36m/>[39m
+            [36m<span>[39m
+              [0m✳[0m
+            [36m</span>[39m
+          [36m</div>[39m
+        [36m</section>[39m
+        [36m<section[39m
+          [33mclass[39m=[32m"roadmap"[39m
+        [36m>[39m
+          [36m<div>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"overline"[39m
+            [36m>[39m
+              [0mA LOOK AHEAD[0m
+            [36m</span>[39m
+            [36m<h2>[39m
+              [0mMore to experience[0m
+            [36m</h2>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"roadmap-grid"[39m
+          [36m>[39m
+            [36m<article>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"card-icon"[39m
+              [36m>[39m
+                [0m✦[0m
+              [36m</span>[39m
+              [36m<h3>[39m
+                [0mDiscover events[0m
+              [36m</h3>[39m
+              [36m<p>[39m
+                [0mFind experiences that make the calendar feel exciting.[0m
+              [36m</p>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"coming-label"[39m
+              [36m>[39m
+                [0mCOMING NEXT[0m
+              [36m</span>[39m
+            [36m</article>[39m
+            [36m<article>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"card-icon"[39m
+              [36m>[39m
+                [0m◇[0m
+              [36m</span>[39m
+              [36m<h3>[39m
+                [0mMy Bookings[0m
+              [36m</h3>[39m
+              [36m<p>[39m
+                [0mAll your memorable moments, together in one place.[0m
+              [36m</p>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"coming-label"[39m
+              [36m>[39m
+                [0mCOMING LATER[0m
+              [36m</span>[39m
+            [36m</article>[39m
+            [36m<article>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"card-icon"[39m
+              [36m>[39m
+                [0m✳[0m
+              [36m</span>[39m
+              [36m<h3>[39m
+                [0mSeamless booking[0m
+              [36m</h3>[39m
+              [36m<p>[39m
+                [0mFrom discovery to confirmed seat in a few steps.[0m
+              [36m</p>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"coming-label"[39m
+              [36m>[39m
+                [0mCOMING LATER[0m
+              [36m</span>[39m
+            [36m</article>[39m
+          [36m</div>[39m
+        [36m</section>[39m
+      [36m</main>[39m
+      [36m<footer[39m
+        [33mclass[39m=[32m"site-footer"[39m
+      [36m>[39m
+        [36m<span>[39m
+          [0m✦ EventBook[0m
+        [36m</span>[39m
+        [36m<span>[39m
+          [0mFind your next moment.[0m
+        [36m</span>[39m
+      [36m</footer>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"app-shell"[39m
+    [36m>[39m
+      [36m<header[39m
+        [33mclass[39m=[32m"site-header"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"header-inner"[39m
+        [36m>[39m
+          [36m<a[39m
+            [33mclass[39m=[32m"brand"[39m
+            [33mdata-discover[39m=[32m"true"[39m
+            [33mhref[39m=[32m"/app"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"brand-mark"[39m
+            [36m>[39m
+              [0m✦[0m
+            [36m</span>[39m
+            [0m EventBook[0m
+          [36m</a>[39m
+          [36m<nav[39m
+            [33maria-label[39m=[32m"Main navigation"[39m
+            [33mclass[39m=[32m"desktop-nav"[39m
+          [36m>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/app"[39m
+            [36m>[39m
+              [0mHome[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/events"[39m
+            [36m>[39m
+              [0mDiscover[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/bookings"[39m
+            [36m>[39m
+              [0mMy Bookings[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33maria-current[39m=[32m"page"[39m
+              [33mclass[39m=[32m"active"[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/admin"[39m
+            [36m>[39m
+              [0mAdmin[0m
+            [36m</a>[39m
+          [36m</nav>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"header-actions"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"role-badge"[39m
+            [36m>[39m
+              [0mAdmin[0m
+            [36m</span>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"text-button"[39m
+            [36m>[39m
+              [0mLog out[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33maria-expanded[39m=[32m"false"[39m
+              [33maria-label[39m=[32m"Toggle menu"[39m
+              [33mclass[39m=[32m"menu-button"[39m
+            [36m>[39m
+              [0m☰[0m
+            [36m</button>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</header>[39m
+      [36m<main[39m
+        [33mclass[39m=[32m"app-content"[39m
+      [36m>[39m
+        [36m<section[39m
+          [33mclass[39m=[32m"landing-hero"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"landing-copy"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"eyebrow"[39m
+            [36m>[39m
+              [0mWELCOME TO EVENTBOOK[0m
+            [36m</span>[39m
+            [36m<h1>[39m
+              [0mYour event workspace.[0m
+            [36m</h1>[39m
+            [36m<p>[39m
+              [0mYour secure admin space is ready. Event management tools arrive in a later phase.[0m
+            [36m</p>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m"hero-link"[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/app"[39m
+            [36m>[39m
+              [0mView member space[0m
+              [0m [0m
+              [36m<span[39m
+                [33maria-hidden[39m=[32m"true"[39m
+              [36m>[39m
+                [0m↗[0m
+              [36m</span>[39m
+            [36m</a>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mclass[39m=[32m"hero-art"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"art-circle art-one"[39m
+            [36m/>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"art-circle art-two"[39m
+            [36m/>[39m
+            [36m<span>[39m
+              [0m✳[0m
+            [36m</span>[39m
+          [36m</div>[39m
+        [36m</section>[39m
+        [36m<section[39m
+          [33mclass[39m=[32m"roadmap"[39m
+        [36m>[39m
+          [36m<div>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"overline"[39m
+            [36m>[39m
+              [0mA LOOK AHEAD[0m
+            [36m</span>[39m
+            [36m<h2>[39m
+              [0mMore to experience[0m
+            [36m</h2>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"roadmap-grid"[39m
+          [36m>[39m
+            [36m<article>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"card-icon"[39m
+              [36m>[39m
+                [0m✦[0m
+              [36m</span>[39m
+              [36m<h3>[39m
+                [0mDiscover events[0m
+              [36m</h3>[39m
+              [36m<p>[39m
+                [0mFind experiences that make the calendar feel exciting.[0m
+              [36m</p>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"coming-label"[39m
+              [36m>[39m
+                [0mCOMING NEXT[0m
+              [36m</span>[39m
+            [36m</article>[39m
+            [36m<article>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"card-icon"[39m
+              [36m>[39m
+                [0m◇[0m
+              [36m</span>[39m
+              [36m<h3>[39m
+                [0mMy Bookings[0m
+              [36m</h3>[39m
+              [36m<p>[39m
+                [0mAll your memorable moments, together in one place.[0m
+              [36m</p>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"coming-label"[39m
+              [36m>[39m
+                [0mCOMING LATER[0m
+              [36m</span>[39m
+            [36m</article>[39m
+            [36m<article>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"card-icon"[39m
+              [36m>[39m
+                [0m✳[0m
+              [36m</span>[39m
+              [36m<h3>[39m
+                [0mSeamless booking[0m
+              [36m</h3>[39m
+              [36m<p>[39m
+                [0mFrom discovery to confirmed seat in a few steps.[0m
+              [36m</p>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"coming-label"[39m
+              [36m>[39m
+                [0mCOMING LATER[0m
+              [36m</span>[39m
+            [36m</article>[39m
+          [36m</div>[39m
+        [36m</section>[39m
+      [36m</main>[39m
+      [36m<footer[39m
+        [33mclass[39m=[32m"site-footer"[39m
+      [36m>[39m
+        [36m<span>[39m
+          [0m✦ EventBook[0m
+        [36m</span>[39m
+        [36m<span>[39m
+          [0mFind your next moment.[0m
+        [36m</span>[39m
+      [36m</footer>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ openAdmin src/AdminEventCreation.test.tsx:35:16
+     33|   await user.type(screen.getByLabelText(/^password$/i), 'correctPasswo…
+     34|   await user.click(screen.getByRole('button', { name: /^sign in/i }))
+     35|   await screen.findByRole('heading', { name: 'Event management' })
+       |                ^
+     36|   return user
+     37| }
+ ❯ src/AdminEventCreation.test.tsx:126:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/10]⎯
+
+ FAIL  src/AdminEventCreation.test.tsx > administrative event creation > rejects values the backend would reject without sending a request
+TestingLibraryElementError: Unable to find role="heading" and name "Event management"
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"app-shell"[39m
+    [36m>[39m
+      [36m<header[39m
+        [33mclass[39m=[32m"site-header"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"header-inner"[39m
+        [36m>[39m
+          [36m<a[39m
+            [33mclass[39m=[32m"brand"[39m
+            [33mdata-discover[39m=[32m"true"[39m
+            [33mhref[39m=[32m"/app"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"brand-mark"[39m
+            [36m>[39m
+              [0m✦[0m
+            [36m</span>[39m
+            [0m EventBook[0m
+          [36m</a>[39m
+          [36m<nav[39m
+            [33maria-label[39m=[32m"Main navigation"[39m
+            [33mclass[39m=[32m"desktop-nav"[39m
+          [36m>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/app"[39m
+            [36m>[39m
+              [0mHome[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/events"[39m
+            [36m>[39m
+              [0mDiscover[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/bookings"[39m
+            [36m>[39m
+              [0mMy Bookings[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33maria-current[39m=[32m"page"[39m
+              [33mclass[39m=[32m"active"[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/admin"[39m
+            [36m>[39m
+              [0mAdmin[0m
+            [36m</a>[39m
+          [36m</nav>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"header-actions"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"role-badge"[39m
+            [36m>[39m
+              [0mAdmin[0m
+            [36m</span>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"text-button"[39m
+            [36m>[39m
+              [0mLog out[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33maria-expanded[39m=[32m"false"[39m
+              [33maria-label[39m=[32m"Toggle menu"[39m
+              [33mclass[39m=[32m"menu-button"[39m
+            [36m>[39m
+              [0m☰[0m
+            [36m</button>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</header>[39m
+      [36m<main[39m
+        [33mclass[39m=[32m"app-content"[39m
+      [36m>[39m
+        [36m<section[39m
+          [33mclass[39m=[32m"landing-hero"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"landing-copy"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"eyebrow"[39m
+            [36m>[39m
+              [0mWELCOME TO EVENTBOOK[0m
+            [36m</span>[39m
+            [36m<h1>[39m
+              [0mYour event workspace.[0m
+            [36m</h1>[39m
+            [36m<p>[39m
+              [0mYour secure admin space is ready. Event management tools arrive in a later phase.[0m
+            [36m</p>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m"hero-link"[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/app"[39m
+            [36m>[39m
+              [0mView member space[0m
+              [0m [0m
+              [36m<span[39m
+                [33maria-hidden[39m=[32m"true"[39m
+              [36m>[39m
+                [0m↗[0m
+              [36m</span>[39m
+            [36m</a>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mclass[39m=[32m"hero-art"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"art-circle art-one"[39m
+            [36m/>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"art-circle art-two"[39m
+            [36m/>[39m
+            [36m<span>[39m
+              [0m✳[0m
+            [36m</span>[39m
+          [36m</div>[39m
+        [36m</section>[39m
+        [36m<section[39m
+          [33mclass[39m=[32m"roadmap"[39m
+        [36m>[39m
+          [36m<div>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"overline"[39m
+            [36m>[39m
+              [0mA LOOK AHEAD[0m
+            [36m</span>[39m
+            [36m<h2>[39m
+              [0mMore to experience[0m
+            [36m</h2>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"roadmap-grid"[39m
+          [36m>[39m
+            [36m<article>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"card-icon"[39m
+              [36m>[39m
+                [0m✦[0m
+              [36m</span>[39m
+              [36m<h3>[39m
+                [0mDiscover events[0m
+              [36m</h3>[39m
+              [36m<p>[39m
+                [0mFind experiences that make the calendar feel exciting.[0m
+              [36m</p>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"coming-label"[39m
+              [36m>[39m
+                [0mCOMING NEXT[0m
+              [36m</span>[39m
+            [36m</article>[39m
+            [36m<article>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"card-icon"[39m
+              [36m>[39m
+                [0m◇[0m
+              [36m</span>[39m
+              [36m<h3>[39m
+                [0mMy Bookings[0m
+              [36m</h3>[39m
+              [36m<p>[39m
+                [0mAll your memorable moments, together in one place.[0m
+              [36m</p>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"coming-label"[39m
+              [36m>[39m
+                [0mCOMING LATER[0m
+              [36m</span>[39m
+            [36m</article>[39m
+            [36m<article>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"card-icon"[39m
+              [36m>[39m
+                [0m✳[0m
+              [36m</span>[39m
+              [36m<h3>[39m
+                [0mSeamless booking[0m
+              [36m</h3>[39m
+              [36m<p>[39m
+                [0mFrom discovery to confirmed seat in a few steps.[0m
+              [36m</p>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"coming-label"[39m
+              [36m>[39m
+                [0mCOMING LATER[0m
+              [36m</span>[39m
+            [36m</article>[39m
+          [36m</div>[39m
+        [36m</section>[39m
+      [36m</main>[39m
+      [36m<footer[39m
+        [33mclass[39m=[32m"site-footer"[39m
+      [36m>[39m
+        [36m<span>[39m
+          [0m✦ EventBook[0m
+        [36m</span>[39m
+        [36m<span>[39m
+          [0mFind your next moment.[0m
+        [36m</span>[39m
+      [36m</footer>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"app-shell"[39m
+    [36m>[39m
+      [36m<header[39m
+        [33mclass[39m=[32m"site-header"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"header-inner"[39m
+        [36m>[39m
+          [36m<a[39m
+            [33mclass[39m=[32m"brand"[39m
+            [33mdata-discover[39m=[32m"true"[39m
+            [33mhref[39m=[32m"/app"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"brand-mark"[39m
+            [36m>[39m
+              [0m✦[0m
+            [36m</span>[39m
+            [0m EventBook[0m
+          [36m</a>[39m
+          [36m<nav[39m
+            [33maria-label[39m=[32m"Main navigation"[39m
+            [33mclass[39m=[32m"desktop-nav"[39m
+          [36m>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/app"[39m
+            [36m>[39m
+              [0mHome[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/events"[39m
+            [36m>[39m
+              [0mDiscover[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/bookings"[39m
+            [36m>[39m
+              [0mMy Bookings[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33maria-current[39m=[32m"page"[39m
+              [33mclass[39m=[32m"active"[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/admin"[39m
+            [36m>[39m
+              [0mAdmin[0m
+            [36m</a>[39m
+          [36m</nav>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"header-actions"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"role-badge"[39m
+            [36m>[39m
+              [0mAdmin[0m
+            [36m</span>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"text-button"[39m
+            [36m>[39m
+              [0mLog out[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33maria-expanded[39m=[32m"false"[39m
+              [33maria-label[39m=[32m"Toggle menu"[39m
+              [33mclass[39m=[32m"menu-button"[39m
+            [36m>[39m
+              [0m☰[0m
+            [36m</button>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</header>[39m
+      [36m<main[39m
+        [33mclass[39m=[32m"app-content"[39m
+      [36m>[39m
+        [36m<section[39m
+          [33mclass[39m=[32m"landing-hero"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"landing-copy"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"eyebrow"[39m
+            [36m>[39m
+              [0mWELCOME TO EVENTBOOK[0m
+            [36m</span>[39m
+            [36m<h1>[39m
+              [0mYour event workspace.[0m
+            [36m</h1>[39m
+            [36m<p>[39m
+              [0mYour secure admin space is ready. Event management tools arrive in a later phase.[0m
+            [36m</p>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m"hero-link"[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/app"[39m
+            [36m>[39m
+              [0mView member space[0m
+              [0m [0m
+              [36m<span[39m
+                [33maria-hidden[39m=[32m"true"[39m
+              [36m>[39m
+                [0m↗[0m
+              [36m</span>[39m
+            [36m</a>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mclass[39m=[32m"hero-art"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"art-circle art-one"[39m
+            [36m/>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"art-circle art-two"[39m
+            [36m/>[39m
+            [36m<span>[39m
+              [0m✳[0m
+            [36m</span>[39m
+          [36m</div>[39m
+        [36m</section>[39m
+        [36m<section[39m
+          [33mclass[39m=[32m"roadmap"[39m
+        [36m>[39m
+          [36m<div>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"overline"[39m
+            [36m>[39m
+              [0mA LOOK AHEAD[0m
+            [36m</span>[39m
+            [36m<h2>[39m
+              [0mMore to experience[0m
+            [36m</h2>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"roadmap-grid"[39m
+          [36m>[39m
+            [36m<article>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"card-icon"[39m
+              [36m>[39m
+                [0m✦[0m
+              [36m</span>[39m
+              [36m<h3>[39m
+                [0mDiscover events[0m
+              [36m</h3>[39m
+              [36m<p>[39m
+                [0mFind experiences that make the calendar feel exciting.[0m
+              [36m</p>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"coming-label"[39m
+              [36m>[39m
+                [0mCOMING NEXT[0m
+              [36m</span>[39m
+            [36m</article>[39m
+            [36m<article>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"card-icon"[39m
+              [36m>[39m
+                [0m◇[0m
+              [36m</span>[39m
+              [36m<h3>[39m
+                [0mMy Bookings[0m
+              [36m</h3>[39m
+              [36m<p>[39m
+                [0mAll your memorable moments, together in one place.[0m
+              [36m</p>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"coming-label"[39m
+              [36m>[39m
+                [0mCOMING LATER[0m
+              [36m</span>[39m
+            [36m</article>[39m
+            [36m<article>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"card-icon"[39m
+              [36m>[39m
+                [0m✳[0m
+              [36m</span>[39m
+              [36m<h3>[39m
+                [0mSeamless booking[0m
+              [36m</h3>[39m
+              [36m<p>[39m
+                [0mFrom discovery to confirmed seat in a few steps.[0m
+              [36m</p>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"coming-label"[39m
+              [36m>[39m
+                [0mCOMING LATER[0m
+              [36m</span>[39m
+            [36m</article>[39m
+          [36m</div>[39m
+        [36m</section>[39m
+      [36m</main>[39m
+      [36m<footer[39m
+        [33mclass[39m=[32m"site-footer"[39m
+      [36m>[39m
+        [36m<span>[39m
+          [0m✦ EventBook[0m
+        [36m</span>[39m
+        [36m<span>[39m
+          [0mFind your next moment.[0m
+        [36m</span>[39m
+      [36m</footer>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ openAdmin src/AdminEventCreation.test.tsx:35:16
+     33|   await user.type(screen.getByLabelText(/^password$/i), 'correctPasswo…
+     34|   await user.click(screen.getByRole('button', { name: /^sign in/i }))
+     35|   await screen.findByRole('heading', { name: 'Event management' })
+       |                ^
+     36|   return user
+     37| }
+ ❯ src/AdminEventCreation.test.tsx:140:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/10]⎯
+
+ FAIL  src/AdminEventCreation.test.tsx > administrative event creation > creates an event with the backend contract, announces success and refreshes event queries
+TestingLibraryElementError: Unable to find role="heading" and name "Event management"
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"app-shell"[39m
+    [36m>[39m
+      [36m<header[39m
+        [33mclass[39m=[32m"site-header"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"header-inner"[39m
+        [36m>[39m
+          [36m<a[39m
+            [33mclass[39m=[32m"brand"[39m
+            [33mdata-discover[39m=[32m"true"[39m
+            [33mhref[39m=[32m"/app"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"brand-mark"[39m
+            [36m>[39m
+              [0m✦[0m
+            [36m</span>[39m
+            [0m EventBook[0m
+          [36m</a>[39m
+          [36m<nav[39m
+            [33maria-label[39m=[32m"Main navigation"[39m
+            [33mclass[39m=[32m"desktop-nav"[39m
+          [36m>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/app"[39m
+            [36m>[39m
+              [0mHome[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/events"[39m
+            [36m>[39m
+              [0mDiscover[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/bookings"[39m
+            [36m>[39m
+              [0mMy Bookings[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33maria-current[39m=[32m"page"[39m
+              [33mclass[39m=[32m"active"[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/admin"[39m
+            [36m>[39m
+              [0mAdmin[0m
+            [36m</a>[39m
+          [36m</nav>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"header-actions"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"role-badge"[39m
+            [36m>[39m
+              [0mAdmin[0m
+            [36m</span>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"text-button"[39m
+            [36m>[39m
+              [0mLog out[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33maria-expanded[39m=[32m"false"[39m
+              [33maria-label[39m=[32m"Toggle menu"[39m
+              [33mclass[39m=[32m"menu-button"[39m
+            [36m>[39m
+              [0m☰[0m
+            [36m</button>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</header>[39m
+      [36m<main[39m
+        [33mclass[39m=[32m"app-content"[39m
+      [36m>[39m
+        [36m<section[39m
+          [33mclass[39m=[32m"landing-hero"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"landing-copy"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"eyebrow"[39m
+            [36m>[39m
+              [0mWELCOME TO EVENTBOOK[0m
+            [36m</span>[39m
+            [36m<h1>[39m
+              [0mYour event workspace.[0m
+            [36m</h1>[39m
+            [36m<p>[39m
+              [0mYour secure admin space is ready. Event management tools arrive in a later phase.[0m
+            [36m</p>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m"hero-link"[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/app"[39m
+            [36m>[39m
+              [0mView member space[0m
+              [0m [0m
+              [36m<span[39m
+                [33maria-hidden[39m=[32m"true"[39m
+              [36m>[39m
+                [0m↗[0m
+              [36m</span>[39m
+            [36m</a>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mclass[39m=[32m"hero-art"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"art-circle art-one"[39m
+            [36m/>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"art-circle art-two"[39m
+            [36m/>[39m
+            [36m<span>[39m
+              [0m✳[0m
+            [36m</span>[39m
+          [36m</div>[39m
+        [36m</section>[39m
+        [36m<section[39m
+          [33mclass[39m=[32m"roadmap"[39m
+        [36m>[39m
+          [36m<div>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"overline"[39m
+            [36m>[39m
+              [0mA LOOK AHEAD[0m
+            [36m</span>[39m
+            [36m<h2>[39m
+              [0mMore to experience[0m
+            [36m</h2>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"roadmap-grid"[39m
+          [36m>[39m
+            [36m<article>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"card-icon"[39m
+              [36m>[39m
+                [0m✦[0m
+              [36m</span>[39m
+              [36m<h3>[39m
+                [0mDiscover events[0m
+              [36m</h3>[39m
+              [36m<p>[39m
+                [0mFind experiences that make the calendar feel exciting.[0m
+              [36m</p>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"coming-label"[39m
+              [36m>[39m
+                [0mCOMING NEXT[0m
+              [36m</span>[39m
+            [36m</article>[39m
+            [36m<article>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"card-icon"[39m
+              [36m>[39m
+                [0m◇[0m
+              [36m</span>[39m
+              [36m<h3>[39m
+                [0mMy Bookings[0m
+              [36m</h3>[39m
+              [36m<p>[39m
+                [0mAll your memorable moments, together in one place.[0m
+              [36m</p>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"coming-label"[39m
+              [36m>[39m
+                [0mCOMING LATER[0m
+              [36m</span>[39m
+            [36m</article>[39m
+            [36m<article>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"card-icon"[39m
+              [36m>[39m
+                [0m✳[0m
+              [36m</span>[39m
+              [36m<h3>[39m
+                [0mSeamless booking[0m
+              [36m</h3>[39m
+              [36m<p>[39m
+                [0mFrom discovery to confirmed seat in a few steps.[0m
+              [36m</p>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"coming-label"[39m
+              [36m>[39m
+                [0mCOMING LATER[0m
+              [36m</span>[39m
+            [36m</article>[39m
+          [36m</div>[39m
+        [36m</section>[39m
+      [36m</main>[39m
+      [36m<footer[39m
+        [33mclass[39m=[32m"site-footer"[39m
+      [36m>[39m
+        [36m<span>[39m
+          [0m✦ EventBook[0m
+        [36m</span>[39m
+        [36m<span>[39m
+          [0mFind your next moment.[0m
+        [36m</span>[39m
+      [36m</footer>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"app-shell"[39m
+    [36m>[39m
+      [36m<header[39m
+        [33mclass[39m=[32m"site-header"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"header-inner"[39m
+        [36m>[39m
+          [36m<a[39m
+            [33mclass[39m=[32m"brand"[39m
+            [33mdata-discover[39m=[32m"true"[39m
+            [33mhref[39m=[32m"/app"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"brand-mark"[39m
+            [36m>[39m
+              [0m✦[0m
+            [36m</span>[39m
+            [0m EventBook[0m
+          [36m</a>[39m
+          [36m<nav[39m
+            [33maria-label[39m=[32m"Main navigation"[39m
+            [33mclass[39m=[32m"desktop-nav"[39m
+          [36m>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/app"[39m
+            [36m>[39m
+              [0mHome[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/events"[39m
+            [36m>[39m
+              [0mDiscover[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/bookings"[39m
+            [36m>[39m
+              [0mMy Bookings[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33maria-current[39m=[32m"page"[39m
+              [33mclass[39m=[32m"active"[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/admin"[39m
+            [36m>[39m
+              [0mAdmin[0m
+            [36m</a>[39m
+          [36m</nav>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"header-actions"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"role-badge"[39m
+            [36m>[39m
+              [0mAdmin[0m
+            [36m</span>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"text-button"[39m
+            [36m>[39m
+              [0mLog out[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33maria-expanded[39m=[32m"false"[39m
+              [33maria-label[39m=[32m"Toggle menu"[39m
+              [33mclass[39m=[32m"menu-button"[39m
+            [36m>[39m
+              [0m☰[0m
+            [36m</button>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</header>[39m
+      [36m<main[39m
+        [33mclass[39m=[32m"app-content"[39m
+      [36m>[39m
+        [36m<section[39m
+          [33mclass[39m=[32m"landing-hero"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"landing-copy"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"eyebrow"[39m
+            [36m>[39m
+              [0mWELCOME TO EVENTBOOK[0m
+            [36m</span>[39m
+            [36m<h1>[39m
+              [0mYour event workspace.[0m
+            [36m</h1>[39m
+            [36m<p>[39m
+              [0mYour secure admin space is ready. Event management tools arrive in a later phase.[0m
+            [36m</p>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m"hero-link"[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/app"[39m
+            [36m>[39m
+              [0mView member space[0m
+              [0m [0m
+              [36m<span[39m
+                [33maria-hidden[39m=[32m"true"[39m
+              [36m>[39m
+                [0m↗[0m
+              [36m</span>[39m
+            [36m</a>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mclass[39m=[32m"hero-art"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"art-circle art-one"[39m
+            [36m/>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"art-circle art-two"[39m
+            [36m/>[39m
+            [36m<span>[39m
+              [0m✳[0m
+            [36m</span>[39m
+          [36m</div>[39m
+        [36m</section>[39m
+        [36m<section[39m
+          [33mclass[39m=[32m"roadmap"[39m
+        [36m>[39m
+          [36m<div>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"overline"[39m
+            [36m>[39m
+              [0mA LOOK AHEAD[0m
+            [36m</span>[39m
+            [36m<h2>[39m
+              [0mMore to experience[0m
+            [36m</h2>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"roadmap-grid"[39m
+          [36m>[39m
+            [36m<article>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"card-icon"[39m
+              [36m>[39m
+                [0m✦[0m
+              [36m</span>[39m
+              [36m<h3>[39m
+                [0mDiscover events[0m
+              [36m</h3>[39m
+              [36m<p>[39m
+                [0mFind experiences that make the calendar feel exciting.[0m
+              [36m</p>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"coming-label"[39m
+              [36m>[39m
+                [0mCOMING NEXT[0m
+              [36m</span>[39m
+            [36m</article>[39m
+            [36m<article>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"card-icon"[39m
+              [36m>[39m
+                [0m◇[0m
+              [36m</span>[39m
+              [36m<h3>[39m
+                [0mMy Bookings[0m
+              [36m</h3>[39m
+              [36m<p>[39m
+                [0mAll your memorable moments, together in one place.[0m
+              [36m</p>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"coming-label"[39m
+              [36m>[39m
+                [0mCOMING LATER[0m
+              [36m</span>[39m
+            [36m</article>[39m
+            [36m<article>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"card-icon"[39m
+              [36m>[39m
+                [0m✳[0m
+              [36m</span>[39m
+              [36m<h3>[39m
+                [0mSeamless booking[0m
+              [36m</h3>[39m
+              [36m<p>[39m
+                [0mFrom discovery to confirmed seat in a few steps.[0m
+              [36m</p>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"coming-label"[39m
+              [36m>[39m
+                [0mCOMING LATER[0m
+              [36m</span>[39m
+            [36m</article>[39m
+          [36m</div>[39m
+        [36m</section>[39m
+      [36m</main>[39m
+      [36m<footer[39m
+        [33mclass[39m=[32m"site-footer"[39m
+      [36m>[39m
+        [36m<span>[39m
+          [0m✦ EventBook[0m
+        [36m</span>[39m
+        [36m<span>[39m
+          [0mFind your next moment.[0m
+        [36m</span>[39m
+      [36m</footer>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ openAdmin src/AdminEventCreation.test.tsx:35:16
+     33|   await user.type(screen.getByLabelText(/^password$/i), 'correctPasswo…
+     34|   await user.click(screen.getByRole('button', { name: /^sign in/i }))
+     35|   await screen.findByRole('heading', { name: 'Event management' })
+       |                ^
+     36|   return user
+     37| }
+ ❯ src/AdminEventCreation.test.tsx:159:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/10]⎯
+
+ FAIL  src/AdminEventCreation.test.tsx > administrative event creation > prevents duplicate create submissions while the request is pending
+TestingLibraryElementError: Unable to find role="heading" and name "Event management"
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"app-shell"[39m
+    [36m>[39m
+      [36m<header[39m
+        [33mclass[39m=[32m"site-header"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"header-inner"[39m
+        [36m>[39m
+          [36m<a[39m
+            [33mclass[39m=[32m"brand"[39m
+            [33mdata-discover[39m=[32m"true"[39m
+            [33mhref[39m=[32m"/app"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"brand-mark"[39m
+            [36m>[39m
+              [0m✦[0m
+            [36m</span>[39m
+            [0m EventBook[0m
+          [36m</a>[39m
+          [36m<nav[39m
+            [33maria-label[39m=[32m"Main navigation"[39m
+            [33mclass[39m=[32m"desktop-nav"[39m
+          [36m>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/app"[39m
+            [36m>[39m
+              [0mHome[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/events"[39m
+            [36m>[39m
+              [0mDiscover[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/bookings"[39m
+            [36m>[39m
+              [0mMy Bookings[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33maria-current[39m=[32m"page"[39m
+              [33mclass[39m=[32m"active"[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/admin"[39m
+            [36m>[39m
+              [0mAdmin[0m
+            [36m</a>[39m
+          [36m</nav>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"header-actions"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"role-badge"[39m
+            [36m>[39m
+              [0mAdmin[0m
+            [36m</span>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"text-button"[39m
+            [36m>[39m
+              [0mLog out[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33maria-expanded[39m=[32m"false"[39m
+              [33maria-label[39m=[32m"Toggle menu"[39m
+              [33mclass[39m=[32m"menu-button"[39m
+            [36m>[39m
+              [0m☰[0m
+            [36m</button>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</header>[39m
+      [36m<main[39m
+        [33mclass[39m=[32m"app-content"[39m
+      [36m>[39m
+        [36m<section[39m
+          [33mclass[39m=[32m"landing-hero"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"landing-copy"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"eyebrow"[39m
+            [36m>[39m
+              [0mWELCOME TO EVENTBOOK[0m
+            [36m</span>[39m
+            [36m<h1>[39m
+              [0mYour event workspace.[0m
+            [36m</h1>[39m
+            [36m<p>[39m
+              [0mYour secure admin space is ready. Event management tools arrive in a later phase.[0m
+            [36m</p>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m"hero-link"[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/app"[39m
+            [36m>[39m
+              [0mView member space[0m
+              [0m [0m
+              [36m<span[39m
+                [33maria-hidden[39m=[32m"true"[39m
+              [36m>[39m
+                [0m↗[0m
+              [36m</span>[39m
+            [36m</a>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mclass[39m=[32m"hero-art"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"art-circle art-one"[39m
+            [36m/>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"art-circle art-two"[39m
+            [36m/>[39m
+            [36m<span>[39m
+              [0m✳[0m
+            [36m</span>[39m
+          [36m</div>[39m
+        [36m</section>[39m
+        [36m<section[39m
+          [33mclass[39m=[32m"roadmap"[39m
+        [36m>[39m
+          [36m<div>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"overline"[39m
+            [36m>[39m
+              [0mA LOOK AHEAD[0m
+            [36m</span>[39m
+            [36m<h2>[39m
+              [0mMore to experience[0m
+            [36m</h2>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"roadmap-grid"[39m
+          [36m>[39m
+            [36m<article>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"card-icon"[39m
+              [36m>[39m
+                [0m✦[0m
+              [36m</span>[39m
+              [36m<h3>[39m
+                [0mDiscover events[0m
+              [36m</h3>[39m
+              [36m<p>[39m
+                [0mFind experiences that make the calendar feel exciting.[0m
+              [36m</p>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"coming-label"[39m
+              [36m>[39m
+                [0mCOMING NEXT[0m
+              [36m</span>[39m
+            [36m</article>[39m
+            [36m<article>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"card-icon"[39m
+              [36m>[39m
+                [0m◇[0m
+              [36m</span>[39m
+              [36m<h3>[39m
+                [0mMy Bookings[0m
+              [36m</h3>[39m
+              [36m<p>[39m
+                [0mAll your memorable moments, together in one place.[0m
+              [36m</p>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"coming-label"[39m
+              [36m>[39m
+                [0mCOMING LATER[0m
+              [36m</span>[39m
+            [36m</article>[39m
+            [36m<article>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"card-icon"[39m
+              [36m>[39m
+                [0m✳[0m
+              [36m</span>[39m
+              [36m<h3>[39m
+                [0mSeamless booking[0m
+              [36m</h3>[39m
+              [36m<p>[39m
+                [0mFrom discovery to confirmed seat in a few steps.[0m
+              [36m</p>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"coming-label"[39m
+              [36m>[39m
+                [0mCOMING LATER[0m
+              [36m</span>[39m
+            [36m</article>[39m
+          [36m</div>[39m
+        [36m</section>[39m
+      [36m</main>[39m
+      [36m<footer[39m
+        [33mclass[39m=[32m"site-footer"[39m
+      [36m>[39m
+        [36m<span>[39m
+          [0m✦ EventBook[0m
+        [36m</span>[39m
+        [36m<span>[39m
+          [0mFind your next moment.[0m
+        [36m</span>[39m
+      [36m</footer>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"app-shell"[39m
+    [36m>[39m
+      [36m<header[39m
+        [33mclass[39m=[32m"site-header"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"header-inner"[39m
+        [36m>[39m
+          [36m<a[39m
+            [33mclass[39m=[32m"brand"[39m
+            [33mdata-discover[39m=[32m"true"[39m
+            [33mhref[39m=[32m"/app"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"brand-mark"[39m
+            [36m>[39m
+              [0m✦[0m
+            [36m</span>[39m
+            [0m EventBook[0m
+          [36m</a>[39m
+          [36m<nav[39m
+            [33maria-label[39m=[32m"Main navigation"[39m
+            [33mclass[39m=[32m"desktop-nav"[39m
+          [36m>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/app"[39m
+            [36m>[39m
+              [0mHome[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/events"[39m
+            [36m>[39m
+              [0mDiscover[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/bookings"[39m
+            [36m>[39m
+              [0mMy Bookings[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33maria-current[39m=[32m"page"[39m
+              [33mclass[39m=[32m"active"[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/admin"[39m
+            [36m>[39m
+              [0mAdmin[0m
+            [36m</a>[39m
+          [36m</nav>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"header-actions"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"role-badge"[39m
+            [36m>[39m
+              [0mAdmin[0m
+            [36m</span>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"text-button"[39m
+            [36m>[39m
+              [0mLog out[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33maria-expanded[39m=[32m"false"[39m
+              [33maria-label[39m=[32m"Toggle menu"[39m
+              [33mclass[39m=[32m"menu-button"[39m
+            [36m>[39m
+              [0m☰[0m
+            [36m</button>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</header>[39m
+      [36m<main[39m
+        [33mclass[39m=[32m"app-content"[39m
+      [36m>[39m
+        [36m<section[39m
+          [33mclass[39m=[32m"landing-hero"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"landing-copy"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"eyebrow"[39m
+            [36m>[39m
+              [0mWELCOME TO EVENTBOOK[0m
+            [36m</span>[39m
+            [36m<h1>[39m
+              [0mYour event workspace.[0m
+            [36m</h1>[39m
+            [36m<p>[39m
+              [0mYour secure admin space is ready. Event management tools arrive in a later phase.[0m
+            [36m</p>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m"hero-link"[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/app"[39m
+            [36m>[39m
+              [0mView member space[0m
+              [0m [0m
+              [36m<span[39m
+                [33maria-hidden[39m=[32m"true"[39m
+              [36m>[39m
+                [0m↗[0m
+              [36m</span>[39m
+            [36m</a>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mclass[39m=[32m"hero-art"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"art-circle art-one"[39m
+            [36m/>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"art-circle art-two"[39m
+            [36m/>[39m
+            [36m<span>[39m
+              [0m✳[0m
+            [36m</span>[39m
+          [36m</div>[39m
+        [36m</section>[39m
+        [36m<section[39m
+          [33mclass[39m=[32m"roadmap"[39m
+        [36m>[39m
+          [36m<div>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"overline"[39m
+            [36m>[39m
+              [0mA LOOK AHEAD[0m
+            [36m</span>[39m
+            [36m<h2>[39m
+              [0mMore to experience[0m
+            [36m</h2>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"roadmap-grid"[39m
+          [36m>[39m
+            [36m<article>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"card-icon"[39m
+              [36m>[39m
+                [0m✦[0m
+              [36m</span>[39m
+              [36m<h3>[39m
+                [0mDiscover events[0m
+              [36m</h3>[39m
+              [36m<p>[39m
+                [0mFind experiences that make the calendar feel exciting.[0m
+              [36m</p>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"coming-label"[39m
+              [36m>[39m
+                [0mCOMING NEXT[0m
+              [36m</span>[39m
+            [36m</article>[39m
+            [36m<article>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"card-icon"[39m
+              [36m>[39m
+                [0m◇[0m
+              [36m</span>[39m
+              [36m<h3>[39m
+                [0mMy Bookings[0m
+              [36m</h3>[39m
+              [36m<p>[39m
+                [0mAll your memorable moments, together in one place.[0m
+              [36m</p>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"coming-label"[39m
+              [36m>[39m
+                [0mCOMING LATER[0m
+              [36m</span>[39m
+            [36m</article>[39m
+            [36m<article>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"card-icon"[39m
+              [36m>[39m
+                [0m✳[0m
+              [36m</span>[39m
+              [36m<h3>[39m
+                [0mSeamless booking[0m
+              [36m</h3>[39m
+              [36m<p>[39m
+                [0mFrom discovery to confirmed seat in a few steps.[0m
+              [36m</p>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"coming-label"[39m
+              [36m>[39m
+                [0mCOMING LATER[0m
+              [36m</span>[39m
+            [36m</article>[39m
+          [36m</div>[39m
+        [36m</section>[39m
+      [36m</main>[39m
+      [36m<footer[39m
+        [33mclass[39m=[32m"site-footer"[39m
+      [36m>[39m
+        [36m<span>[39m
+          [0m✦ EventBook[0m
+        [36m</span>[39m
+        [36m<span>[39m
+          [0mFind your next moment.[0m
+        [36m</span>[39m
+      [36m</footer>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ openAdmin src/AdminEventCreation.test.tsx:35:16
+     33|   await user.type(screen.getByLabelText(/^password$/i), 'correctPasswo…
+     34|   await user.click(screen.getByRole('button', { name: /^sign in/i }))
+     35|   await screen.findByRole('heading', { name: 'Event management' })
+       |                ^
+     36|   return user
+     37| }
+ ❯ src/AdminEventCreation.test.tsx:182:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/10]⎯
+
+ FAIL  src/AdminEventCreation.test.tsx > administrative event creation > shows the 409 server error and keeps the entered values
+ FAIL  src/AdminEventCreation.test.tsx > administrative event creation > shows the 400 server error and keeps the entered values
+TestingLibraryElementError: Unable to find role="heading" and name "Event management"
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"app-shell"[39m
+    [36m>[39m
+      [36m<header[39m
+        [33mclass[39m=[32m"site-header"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"header-inner"[39m
+        [36m>[39m
+          [36m<a[39m
+            [33mclass[39m=[32m"brand"[39m
+            [33mdata-discover[39m=[32m"true"[39m
+            [33mhref[39m=[32m"/app"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"brand-mark"[39m
+            [36m>[39m
+              [0m✦[0m
+            [36m</span>[39m
+            [0m EventBook[0m
+          [36m</a>[39m
+          [36m<nav[39m
+            [33maria-label[39m=[32m"Main navigation"[39m
+            [33mclass[39m=[32m"desktop-nav"[39m
+          [36m>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/app"[39m
+            [36m>[39m
+              [0mHome[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/events"[39m
+            [36m>[39m
+              [0mDiscover[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/bookings"[39m
+            [36m>[39m
+              [0mMy Bookings[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33maria-current[39m=[32m"page"[39m
+              [33mclass[39m=[32m"active"[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/admin"[39m
+            [36m>[39m
+              [0mAdmin[0m
+            [36m</a>[39m
+          [36m</nav>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"header-actions"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"role-badge"[39m
+            [36m>[39m
+              [0mAdmin[0m
+            [36m</span>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"text-button"[39m
+            [36m>[39m
+              [0mLog out[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33maria-expanded[39m=[32m"false"[39m
+              [33maria-label[39m=[32m"Toggle menu"[39m
+              [33mclass[39m=[32m"menu-button"[39m
+            [36m>[39m
+              [0m☰[0m
+            [36m</button>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</header>[39m
+      [36m<main[39m
+        [33mclass[39m=[32m"app-content"[39m
+      [36m>[39m
+        [36m<section[39m
+          [33mclass[39m=[32m"landing-hero"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"landing-copy"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"eyebrow"[39m
+            [36m>[39m
+              [0mWELCOME TO EVENTBOOK[0m
+            [36m</span>[39m
+            [36m<h1>[39m
+              [0mYour event workspace.[0m
+            [36m</h1>[39m
+            [36m<p>[39m
+              [0mYour secure admin space is ready. Event management tools arrive in a later phase.[0m
+            [36m</p>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m"hero-link"[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/app"[39m
+            [36m>[39m
+              [0mView member space[0m
+              [0m [0m
+              [36m<span[39m
+                [33maria-hidden[39m=[32m"true"[39m
+              [36m>[39m
+                [0m↗[0m
+              [36m</span>[39m
+            [36m</a>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mclass[39m=[32m"hero-art"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"art-circle art-one"[39m
+            [36m/>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"art-circle art-two"[39m
+            [36m/>[39m
+            [36m<span>[39m
+              [0m✳[0m
+            [36m</span>[39m
+          [36m</div>[39m
+        [36m</section>[39m
+        [36m<section[39m
+          [33mclass[39m=[32m"roadmap"[39m
+        [36m>[39m
+          [36m<div>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"overline"[39m
+            [36m>[39m
+              [0mA LOOK AHEAD[0m
+            [36m</span>[39m
+            [36m<h2>[39m
+              [0mMore to experience[0m
+            [36m</h2>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"roadmap-grid"[39m
+          [36m>[39m
+            [36m<article>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"card-icon"[39m
+              [36m>[39m
+                [0m✦[0m
+              [36m</span>[39m
+              [36m<h3>[39m
+                [0mDiscover events[0m
+              [36m</h3>[39m
+              [36m<p>[39m
+                [0mFind experiences that make the calendar feel exciting.[0m
+              [36m</p>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"coming-label"[39m
+              [36m>[39m
+                [0mCOMING NEXT[0m
+              [36m</span>[39m
+            [36m</article>[39m
+            [36m<article>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"card-icon"[39m
+              [36m>[39m
+                [0m◇[0m
+              [36m</span>[39m
+              [36m<h3>[39m
+                [0mMy Bookings[0m
+              [36m</h3>[39m
+              [36m<p>[39m
+                [0mAll your memorable moments, together in one place.[0m
+              [36m</p>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"coming-label"[39m
+              [36m>[39m
+                [0mCOMING LATER[0m
+              [36m</span>[39m
+            [36m</article>[39m
+            [36m<article>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"card-icon"[39m
+              [36m>[39m
+                [0m✳[0m
+              [36m</span>[39m
+              [36m<h3>[39m
+                [0mSeamless booking[0m
+              [36m</h3>[39m
+              [36m<p>[39m
+                [0mFrom discovery to confirmed seat in a few steps.[0m
+              [36m</p>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"coming-label"[39m
+              [36m>[39m
+                [0mCOMING LATER[0m
+              [36m</span>[39m
+            [36m</article>[39m
+          [36m</div>[39m
+        [36m</section>[39m
+      [36m</main>[39m
+      [36m<footer[39m
+        [33mclass[39m=[32m"site-footer"[39m
+      [36m>[39m
+        [36m<span>[39m
+          [0m✦ EventBook[0m
+        [36m</span>[39m
+        [36m<span>[39m
+          [0mFind your next moment.[0m
+        [36m</span>[39m
+      [36m</footer>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"app-shell"[39m
+    [36m>[39m
+      [36m<header[39m
+        [33mclass[39m=[32m"site-header"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"header-inner"[39m
+        [36m>[39m
+          [36m<a[39m
+            [33mclass[39m=[32m"brand"[39m
+            [33mdata-discover[39m=[32m"true"[39m
+            [33mhref[39m=[32m"/app"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"brand-mark"[39m
+            [36m>[39m
+              [0m✦[0m
+            [36m</span>[39m
+            [0m EventBook[0m
+          [36m</a>[39m
+          [36m<nav[39m
+            [33maria-label[39m=[32m"Main navigation"[39m
+            [33mclass[39m=[32m"desktop-nav"[39m
+          [36m>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/app"[39m
+            [36m>[39m
+              [0mHome[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/events"[39m
+            [36m>[39m
+              [0mDiscover[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/bookings"[39m
+            [36m>[39m
+              [0mMy Bookings[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33maria-current[39m=[32m"page"[39m
+              [33mclass[39m=[32m"active"[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/admin"[39m
+            [36m>[39m
+              [0mAdmin[0m
+            [36m</a>[39m
+          [36m</nav>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"header-actions"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"role-badge"[39m
+            [36m>[39m
+              [0mAdmin[0m
+            [36m</span>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"text-button"[39m
+            [36m>[39m
+              [0mLog out[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33maria-expanded[39m=[32m"false"[39m
+              [33maria-label[39m=[32m"Toggle menu"[39m
+              [33mclass[39m=[32m"menu-button"[39m
+            [36m>[39m
+              [0m☰[0m
+            [36m</button>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</header>[39m
+      [36m<main[39m
+        [33mclass[39m=[32m"app-content"[39m
+      [36m>[39m
+        [36m<section[39m
+          [33mclass[39m=[32m"landing-hero"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"landing-copy"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"eyebrow"[39m
+            [36m>[39m
+              [0mWELCOME TO EVENTBOOK[0m
+            [36m</span>[39m
+            [36m<h1>[39m
+              [0mYour event workspace.[0m
+            [36m</h1>[39m
+            [36m<p>[39m
+              [0mYour secure admin space is ready. Event management tools arrive in a later phase.[0m
+            [36m</p>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m"hero-link"[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/app"[39m
+            [36m>[39m
+              [0mView member space[0m
+              [0m [0m
+              [36m<span[39m
+                [33maria-hidden[39m=[32m"true"[39m
+              [36m>[39m
+                [0m↗[0m
+              [36m</span>[39m
+            [36m</a>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mclass[39m=[32m"hero-art"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"art-circle art-one"[39m
+            [36m/>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"art-circle art-two"[39m
+            [36m/>[39m
+            [36m<span>[39m
+              [0m✳[0m
+            [36m</span>[39m
+          [36m</div>[39m
+        [36m</section>[39m
+        [36m<section[39m
+          [33mclass[39m=[32m"roadmap"[39m
+        [36m>[39m
+          [36m<div>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"overline"[39m
+            [36m>[39m
+              [0mA LOOK AHEAD[0m
+            [36m</span>[39m
+            [36m<h2>[39m
+              [0mMore to experience[0m
+            [36m</h2>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"roadmap-grid"[39m
+          [36m>[39m
+            [36m<article>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"card-icon"[39m
+              [36m>[39m
+                [0m✦[0m
+              [36m</span>[39m
+              [36m<h3>[39m
+                [0mDiscover events[0m
+              [36m</h3>[39m
+              [36m<p>[39m
+                [0mFind experiences that make the calendar feel exciting.[0m
+              [36m</p>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"coming-label"[39m
+              [36m>[39m
+                [0mCOMING NEXT[0m
+              [36m</span>[39m
+            [36m</article>[39m
+            [36m<article>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"card-icon"[39m
+              [36m>[39m
+                [0m◇[0m
+              [36m</span>[39m
+              [36m<h3>[39m
+                [0mMy Bookings[0m
+              [36m</h3>[39m
+              [36m<p>[39m
+                [0mAll your memorable moments, together in one place.[0m
+              [36m</p>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"coming-label"[39m
+              [36m>[39m
+                [0mCOMING LATER[0m
+              [36m</span>[39m
+            [36m</article>[39m
+            [36m<article>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"card-icon"[39m
+              [36m>[39m
+                [0m✳[0m
+              [36m</span>[39m
+              [36m<h3>[39m
+                [0mSeamless booking[0m
+              [36m</h3>[39m
+              [36m<p>[39m
+                [0mFrom discovery to confirmed seat in a few steps.[0m
+              [36m</p>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"coming-label"[39m
+              [36m>[39m
+                [0mCOMING LATER[0m
+              [36m</span>[39m
+            [36m</article>[39m
+          [36m</div>[39m
+        [36m</section>[39m
+      [36m</main>[39m
+      [36m<footer[39m
+        [33mclass[39m=[32m"site-footer"[39m
+      [36m>[39m
+        [36m<span>[39m
+          [0m✦ EventBook[0m
+        [36m</span>[39m
+        [36m<span>[39m
+          [0mFind your next moment.[0m
+        [36m</span>[39m
+      [36m</footer>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ openAdmin src/AdminEventCreation.test.tsx:35:16
+     33|   await user.type(screen.getByLabelText(/^password$/i), 'correctPasswo…
+     34|   await user.click(screen.getByRole('button', { name: /^sign in/i }))
+     35|   await screen.findByRole('heading', { name: 'Event management' })
+       |                ^
+     36|   return user
+     37| }
+ ❯ src/AdminEventCreation.test.tsx:200:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/10]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  11 failed (11)
+   Start at  00:27:41
+   Duration  13.13s (tests 95%, environment 3%, import 1%, transform 1%)
+

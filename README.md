@@ -109,6 +109,8 @@ Phase 12A TDD disclosure: no original RED execution evidence was saved for the s
 
 Phase 12B disclosure: commit `93d8efc` claims a 120/120 full-suite run, but that run had 119/120 because of an intermittently failing test that its command chain did not catch. The test was corrected in `fb26dd2` (a test-only synchronization fix, not a RED cycle) and verified over repeated runs. See [docs/phase-12b-admin-ui.md](docs/phase-12b-admin-ui.md).
 
+Phase 12 checkpoint: the end-to-end workflow, final regression results, remaining limitations and items carried to Phase 13 are in [docs/phase-12-checkpoint.md](docs/phase-12-checkpoint.md). Raw Phase 12 execution logs are kept in [docs/evidence/phase-12](docs/evidence/phase-12).
+
 Claude-assisted commits use `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>` after two empty lines; Codex-assisted commits keep `Co-authored-by: Codex <codex@openai.com>`.
 
 Open finding for Phase 13: `GET /actuator/health` requires authentication (returns `401`), unlike the foundation verification. It is recorded, not yet investigated.

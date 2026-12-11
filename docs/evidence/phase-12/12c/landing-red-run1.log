@@ -1,0 +1,598 @@
+
+ RUN  v5.1.2 /home/nimesh/IncubyteAssessment/Event-Ticket-Booking-System/frontend
+
+ ❯ src/Landing.test.tsx (3 tests | 3 failed) 433ms
+   ❯ authenticated landing page (3)
+     × describes available features without announcing them as upcoming 208ms
+     × links to event discovery and booking history 119ms
+     × navigates to My Bookings from the landing page 105ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/Landing.test.tsx > authenticated landing page > describes available features without announcing them as upcoming
+TestingLibraryElementError: Found multiple elements with the text: /next phase|coming next|coming later|look ahead/i
+
+Here are the matching elements:
+
+Ignored nodes: comments, script, style
+[36m<p>[39m
+  [0mA home for experiences worth showing up for. Event discovery opens in the next phase.[0m
+[36m</p>[39m
+
+Ignored nodes: comments, script, style
+[36m<span[39m
+  [33mclass[39m=[32m"overline"[39m
+[36m>[39m
+  [0mA LOOK AHEAD[0m
+[36m</span>[39m
+
+Ignored nodes: comments, script, style
+[36m<span[39m
+  [33mclass[39m=[32m"coming-label"[39m
+[36m>[39m
+  [0mCOMING NEXT[0m
+[36m</span>[39m
+
+Ignored nodes: comments, script, style
+[36m<span[39m
+  [33mclass[39m=[32m"coming-label"[39m
+[36m>[39m
+  [0mCOMING LATER[0m
+[36m</span>[39m
+
+Ignored nodes: comments, script, style
+[36m<span[39m
+  [33mclass[39m=[32m"coming-label"[39m
+[36m>[39m
+  [0mCOMING LATER[0m
+[36m</span>[39m
+
+(If this is intentional, then use the `*AllBy*` variant of the query (like `queryAllByText`, `getAllByText`, or `findAllByText`)).
+
+Ignored nodes: comments, script, style
+[36m<main[39m
+  [33mclass[39m=[32m"app-content"[39m
+[36m>[39m
+  [36m<section[39m
+    [33mclass[39m=[32m"landing-hero"[39m
+  [36m>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"landing-copy"[39m
+    [36m>[39m
+      [36m<span[39m
+        [33mclass[39m=[32m"eyebrow"[39m
+      [36m>[39m
+        [0mWELCOME TO EVENTBOOK[0m
+      [36m</span>[39m
+      [36m<h1>[39m
+        [0mThe best moments start here.[0m
+      [36m</h1>[39m
+      [36m<p>[39m
+        [0mA home for experiences worth showing up for. Event discovery opens in the next phase.[0m
+      [36m</p>[39m
+      [36m<a[39m
+        [33mclass[39m=[32m"hero-link"[39m
+        [33mdata-discover[39m=[32m"true"[39m
+        [33mhref[39m=[32m"/events"[39m
+      [36m>[39m
+        [0mExplore what is next [0m
+        [36m<span[39m
+          [33maria-hidden[39m=[32m"true"[39m
+        [36m>[39m
+          [0m↗[0m
+        [36m</span>[39m
+      [36m</a>[39m
+    [36m</div>[39m
+    [36m<div[39m
+      [33maria-hidden[39m=[32m"true"[39m
+      [33mclass[39m=[32m"hero-art"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"art-circle art-one"[39m
+      [36m/>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"art-circle art-two"[39m
+      [36m/>[39m
+      [36m<span>[39m
+        [0m✳[0m
+      [36m</span>[39m
+    [36m</div>[39m
+  [36m</section>[39m
+  [36m<section[39m
+    [33mclass[39m=[32m"roadmap"[39m
+  [36m>[39m
+    [36m<div>[39m
+      [36m<span[39m
+        [33mclass[39m=[32m"overline"[39m
+      [36m>[39m
+        [0mA LOOK AHEAD[0m
+      [36m</span>[39m
+      [36m<h2>[39m
+        [0mMore to experience[0m
+      [36m</h2>[39m
+    [36m</div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"roadmap-grid"[39m
+    [36m>[39m
+      [36m<article>[39m
+        [36m<span[39m
+          [33mclass[39m=[32m"card-icon"[39m
+        [36m>[39m
+          [0m✦[0m
+        [36m</span>[39m
+        [36m<h3>[39m
+          [0mDiscover events[0m
+        [36m</h3>[39m
+        [36m<p>[39m
+          [0mFind experiences that make the calendar feel exciting.[0m
+        [36m</p>[39m
+        [36m<span[39m
+          [33mclass[39m=[32m"coming-label"[39m
+        [36m>[39m
+          [0mCOMING NEXT[0m
+        [36m</span>[39m
+      [36m</article>[39m
+      [36m<article>[39m
+        [36m<span[39m
+          [33mclass[39m=[32m"card-icon"[39m
+        [36m>[39m
+          [0m◇[0m
+        [36m</span>[39m
+        [36m<h3>[39m
+          [0mMy Bookings[0m
+        [36m</h3>[39m
+        [36m<p>[39m
+          [0mAll your memorable moments, together in one place.[0m
+        [36m</p>[39m
+        [36m<span[39m
+          [33mclass[39m=[32m"coming-label"[39m
+        [36m>[39m
+          [0mCOMING LATER[0m
+        [36m</span>[39m
+      [36m</article>[39m
+      [36m<article>[39m
+        [36m<span[39m
+          [33mclass[39m=[32m"card-icon"[39m
+        [36m>[39m
+          [0m✳[0m
+        [36m</span>[39m
+        [36m<h3>[39m
+          [0mSeamless booking[0m
+        [36m</h3>[39m
+        [36m<p>[39m
+          [0mFrom discovery to confirmed seat in a few steps.[0m
+        [36m</p>[39m
+        [36m<span[39m
+          [33mclass[39m=[32m"coming-label"[39m
+        [36m>[39m
+          [0mCOMING LATER[0m
+        [36m</span>[39m
+      [36m</article>[39m
+    [36m</div>[39m
+  [36m</section>[39m
+[36m</main>[39m
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ getElementError node_modules/@testing-library/dom/dist/query-helpers.js:20:35
+ ❯ getMultipleElementsFoundError node_modules/@testing-library/dom/dist/query-helpers.js:23:10
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:55:13
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/Landing.test.tsx:31:25
+     29|     await openLanding()
+     30|     const main = screen.getByRole('main')
+     31|     expect(within(main).queryByText(/next phase|coming next|coming lat…
+       |                         ^
+     32|     expect(within(main).getByText(/discover upcoming events, book seat…
+     33|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  src/Landing.test.tsx > authenticated landing page > links to event discovery and booking history
+TestingLibraryElementError: Unable to find an accessible element with the role "link" and name `/browse upcoming events/i`
+
+Here are the accessible roles:
+
+  heading:
+
+  Name "The best moments start here.":
+  [36m<h1 />[39m
+
+  --------------------------------------------------
+  paragraph:
+
+  Name "":
+  [36m<p />[39m
+
+  --------------------------------------------------
+  link:
+
+  Name "Explore what is next":
+  [36m<a[39m
+    [33mclass[39m=[32m"hero-link"[39m
+    [33mdata-discover[39m=[32m"true"[39m
+    [33mhref[39m=[32m"/events"[39m
+  [36m/>[39m
+
+  --------------------------------------------------heading:
+
+  Name "More to experience":
+  [36m<h2 />[39m
+
+  Name "Discover events":
+  [36m<h3 />[39m
+
+  Name "My Bookings":
+  [36m<h3 />[39m
+
+  Name "Seamless booking":
+  [36m<h3 />[39m
+
+  --------------------------------------------------
+  article:
+
+  Name "":
+  [36m<article />[39m
+
+  Name "":
+  [36m<article />[39m
+
+  Name "":
+  [36m<article />[39m
+
+  --------------------------------------------------
+  paragraph:
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p />[39m
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+[36m<main[39m
+  [33mclass[39m=[32m"app-content"[39m
+[36m>[39m
+  [36m<section[39m
+    [33mclass[39m=[32m"landing-hero"[39m
+  [36m>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"landing-copy"[39m
+    [36m>[39m
+      [36m<span[39m
+        [33mclass[39m=[32m"eyebrow"[39m
+      [36m>[39m
+        [0mWELCOME TO EVENTBOOK[0m
+      [36m</span>[39m
+      [36m<h1>[39m
+        [0mThe best moments start here.[0m
+      [36m</h1>[39m
+      [36m<p>[39m
+        [0mA home for experiences worth showing up for. Event discovery opens in the next phase.[0m
+      [36m</p>[39m
+      [36m<a[39m
+        [33mclass[39m=[32m"hero-link"[39m
+        [33mdata-discover[39m=[32m"true"[39m
+        [33mhref[39m=[32m"/events"[39m
+      [36m>[39m
+        [0mExplore what is next [0m
+        [36m<span[39m
+          [33maria-hidden[39m=[32m"true"[39m
+        [36m>[39m
+          [0m↗[0m
+        [36m</span>[39m
+      [36m</a>[39m
+    [36m</div>[39m
+    [36m<div[39m
+      [33maria-hidden[39m=[32m"true"[39m
+      [33mclass[39m=[32m"hero-art"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"art-circle art-one"[39m
+      [36m/>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"art-circle art-two"[39m
+      [36m/>[39m
+      [36m<span>[39m
+        [0m✳[0m
+      [36m</span>[39m
+    [36m</div>[39m
+  [36m</section>[39m
+  [36m<section[39m
+    [33mclass[39m=[32m"roadmap"[39m
+  [36m>[39m
+    [36m<div>[39m
+      [36m<span[39m
+        [33mclass[39m=[32m"overline"[39m
+      [36m>[39m
+        [0mA LOOK AHEAD[0m
+      [36m</span>[39m
+      [36m<h2>[39m
+        [0mMore to experience[0m
+      [36m</h2>[39m
+    [36m</div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"roadmap-grid"[39m
+    [36m>[39m
+      [36m<article>[39m
+        [36m<span[39m
+          [33mclass[39m=[32m"card-icon"[39m
+        [36m>[39m
+          [0m✦[0m
+        [36m</span>[39m
+        [36m<h3>[39m
+          [0mDiscover events[0m
+        [36m</h3>[39m
+        [36m<p>[39m
+          [0mFind experiences that make the calendar feel exciting.[0m
+        [36m</p>[39m
+        [36m<span[39m
+          [33mclass[39m=[32m"coming-label"[39m
+        [36m>[39m
+          [0mCOMING NEXT[0m
+        [36m</span>[39m
+      [36m</article>[39m
+      [36m<article>[39m
+        [36m<span[39m
+          [33mclass[39m=[32m"card-icon"[39m
+        [36m>[39m
+          [0m◇[0m
+        [36m</span>[39m
+        [36m<h3>[39m
+          [0mMy Bookings[0m
+        [36m</h3>[39m
+        [36m<p>[39m
+          [0mAll your memorable moments, together in one place.[0m
+        [36m</p>[39m
+        [36m<span[39m
+          [33mclass[39m=[32m"coming-label"[39m
+        [36m>[39m
+          [0mCOMING LATER[0m
+        [36m</span>[39m
+      [36m</article>[39m
+      [36m<article>[39m
+        [36m<span[39m
+          [33mclass[39m=[32m"card-icon"[39m
+        [36m>[39m
+          [0m✳[0m
+        [36m</span>[39m
+        [36m<h3>[39m
+          [0mSeamless booking[0m
+        [36m</h3>[39m
+        [36m<p>[39m
+          [0mFrom discovery to confirmed seat in a few steps.[0m
+        [36m</p>[39m
+        [36m<span[39m
+          [33mclass[39m=[32m"coming-label"[39m
+        [36m>[39m
+          [0mCOMING LATER[0m
+        [36m</span>[39m
+      [36m</article>[39m
+    [36m</div>[39m
+  [36m</section>[39m
+[36m</main>[39m
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/Landing.test.tsx:38:25
+     36|     await openLanding()
+     37|     const main = screen.getByRole('main')
+     38|     expect(within(main).getByRole('link', { name: /browse upcoming eve…
+       |                         ^
+     39|     expect(within(main).getByRole('link', { name: 'Find an event' })).…
+     40|     expect(within(main).getByRole('link', { name: 'View my bookings' }…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  src/Landing.test.tsx > authenticated landing page > navigates to My Bookings from the landing page
+TestingLibraryElementError: Unable to find an accessible element with the role "link" and name "View my bookings"
+
+Here are the accessible roles:
+
+  heading:
+
+  Name "The best moments start here.":
+  [36m<h1 />[39m
+
+  --------------------------------------------------
+  paragraph:
+
+  Name "":
+  [36m<p />[39m
+
+  --------------------------------------------------
+  link:
+
+  Name "Explore what is next":
+  [36m<a[39m
+    [33mclass[39m=[32m"hero-link"[39m
+    [33mdata-discover[39m=[32m"true"[39m
+    [33mhref[39m=[32m"/events"[39m
+  [36m/>[39m
+
+  --------------------------------------------------heading:
+
+  Name "More to experience":
+  [36m<h2 />[39m
+
+  Name "Discover events":
+  [36m<h3 />[39m
+
+  Name "My Bookings":
+  [36m<h3 />[39m
+
+  Name "Seamless booking":
+  [36m<h3 />[39m
+
+  --------------------------------------------------
+  article:
+
+  Name "":
+  [36m<article />[39m
+
+  Name "":
+  [36m<article />[39m
+
+  Name "":
+  [36m<article />[39m
+
+  --------------------------------------------------
+  paragraph:
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p />[39m
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+[36m<main[39m
+  [33mclass[39m=[32m"app-content"[39m
+[36m>[39m
+  [36m<section[39m
+    [33mclass[39m=[32m"landing-hero"[39m
+  [36m>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"landing-copy"[39m
+    [36m>[39m
+      [36m<span[39m
+        [33mclass[39m=[32m"eyebrow"[39m
+      [36m>[39m
+        [0mWELCOME TO EVENTBOOK[0m
+      [36m</span>[39m
+      [36m<h1>[39m
+        [0mThe best moments start here.[0m
+      [36m</h1>[39m
+      [36m<p>[39m
+        [0mA home for experiences worth showing up for. Event discovery opens in the next phase.[0m
+      [36m</p>[39m
+      [36m<a[39m
+        [33mclass[39m=[32m"hero-link"[39m
+        [33mdata-discover[39m=[32m"true"[39m
+        [33mhref[39m=[32m"/events"[39m
+      [36m>[39m
+        [0mExplore what is next [0m
+        [36m<span[39m
+          [33maria-hidden[39m=[32m"true"[39m
+        [36m>[39m
+          [0m↗[0m
+        [36m</span>[39m
+      [36m</a>[39m
+    [36m</div>[39m
+    [36m<div[39m
+      [33maria-hidden[39m=[32m"true"[39m
+      [33mclass[39m=[32m"hero-art"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"art-circle art-one"[39m
+      [36m/>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"art-circle art-two"[39m
+      [36m/>[39m
+      [36m<span>[39m
+        [0m✳[0m
+      [36m</span>[39m
+    [36m</div>[39m
+  [36m</section>[39m
+  [36m<section[39m
+    [33mclass[39m=[32m"roadmap"[39m
+  [36m>[39m
+    [36m<div>[39m
+      [36m<span[39m
+        [33mclass[39m=[32m"overline"[39m
+      [36m>[39m
+        [0mA LOOK AHEAD[0m
+      [36m</span>[39m
+      [36m<h2>[39m
+        [0mMore to experience[0m
+      [36m</h2>[39m
+    [36m</div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"roadmap-grid"[39m
+    [36m>[39m
+      [36m<article>[39m
+        [36m<span[39m
+          [33mclass[39m=[32m"card-icon"[39m
+        [36m>[39m
+          [0m✦[0m
+        [36m</span>[39m
+        [36m<h3>[39m
+          [0mDiscover events[0m
+        [36m</h3>[39m
+        [36m<p>[39m
+          [0mFind experiences that make the calendar feel exciting.[0m
+        [36m</p>[39m
+        [36m<span[39m
+          [33mclass[39m=[32m"coming-label"[39m
+        [36m>[39m
+          [0mCOMING NEXT[0m
+        [36m</span>[39m
+      [36m</article>[39m
+      [36m<article>[39m
+        [36m<span[39m
+          [33mclass[39m=[32m"card-icon"[39m
+        [36m>[39m
+          [0m◇[0m
+        [36m</span>[39m
+        [36m<h3>[39m
+          [0mMy Bookings[0m
+        [36m</h3>[39m
+        [36m<p>[39m
+          [0mAll your memorable moments, together in one place.[0m
+        [36m</p>[39m
+        [36m<span[39m
+          [33mclass[39m=[32m"coming-label"[39m
+        [36m>[39m
+          [0mCOMING LATER[0m
+        [36m</span>[39m
+      [36m</article>[39m
+      [36m<article>[39m
+        [36m<span[39m
+          [33mclass[39m=[32m"card-icon"[39m
+        [36m>[39m
+          [0m✳[0m
+        [36m</span>[39m
+        [36m<h3>[39m
+          [0mSeamless booking[0m
+        [36m</h3>[39m
+        [36m<p>[39m
+          [0mFrom discovery to confirmed seat in a few steps.[0m
+        [36m</p>[39m
+        [36m<span[39m
+          [33mclass[39m=[32m"coming-label"[39m
+        [36m>[39m
+          [0mCOMING LATER[0m
+        [36m</span>[39m
+      [36m</article>[39m
+    [36m</div>[39m
+  [36m</section>[39m
+[36m</main>[39m
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/Landing.test.tsx:45:55
+     43|   test('navigates to My Bookings from the landing page', async () => {
+     44|     const user = await openLanding()
+     45|     await user.click(within(screen.getByRole('main')).getByRole('link'…
+       |                                                       ^
+     46|     expect(window.location.pathname).toBe('/bookings')
+     47|     expect(await screen.findByRole('heading', { level: 1, name: /my bo…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed (3)
+   Start at  00:52:55
+   Duration  1.10s (tests 43%, environment 35%, import 10%, setup 7%, transform 5%)
+

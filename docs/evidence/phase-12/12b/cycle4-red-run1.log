@@ -1,0 +1,2191 @@
+
+ RUN  v5.1.2 /home/nimesh/IncubyteAssessment/Event-Ticket-Booking-System/frontend
+
+ ❯ src/AdminEventDeletion.test.tsx (7 tests | 6 failed) 5528ms
+   ❯ api client response bodies (2)
+     × resolves an empty 204 No Content response without parsing a body 9ms
+   ❯ administrative event deletion (5)
+     × confirms in an accessible dialog with contained focus, dismissal and focus restoration 1174ms
+     × deletes with an empty 204 response, announces it, refreshes queries and moves focus to the page heading 1090ms
+     × prevents duplicate deletion and ignores Escape while the request is pending 1086ms
+     × shows a booking conflict, keeps the event listed and blocks resubmission 1084ms
+     × shows a not-found error without removing the event from the interface 1082ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/AdminEventDeletion.test.tsx > api client response bodies > resolves an empty 204 No Content response without parsing a body
+AssertionError: promise rejected "SyntaxError: Unexpected end of JSON input" instead of resolving
+ ❯ src/AdminEventDeletion.test.tsx:47:69
+     45|   test('resolves an empty 204 No Content response without parsing a bo…
+     46|     vi.stubGlobal('fetch', vi.fn().mockResolvedValueOnce(noContent()))
+     47|     await expect(apiRequest('/api/events/17', { method: 'DELETE' })).r…
+       |                                                                     ^
+     48|   })
+     49|
+
+Caused by: SyntaxError: Unexpected end of JSON input
+ ❯ apiRequest src/api/client.ts:33:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  src/AdminEventDeletion.test.tsx > administrative event deletion > confirms in an accessible dialog with contained focus, dismissal and focus restoration
+TestingLibraryElementError: Unable to find role="button" and name "Delete JAZZ-2027"
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"app-shell"[39m
+    [36m>[39m
+      [36m<header[39m
+        [33mclass[39m=[32m"site-header"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"header-inner"[39m
+        [36m>[39m
+          [36m<a[39m
+            [33mclass[39m=[32m"brand"[39m
+            [33mdata-discover[39m=[32m"true"[39m
+            [33mhref[39m=[32m"/app"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"brand-mark"[39m
+            [36m>[39m
+              [0m✦[0m
+            [36m</span>[39m
+            [0m EventBook[0m
+          [36m</a>[39m
+          [36m<nav[39m
+            [33maria-label[39m=[32m"Main navigation"[39m
+            [33mclass[39m=[32m"desktop-nav"[39m
+          [36m>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/app"[39m
+            [36m>[39m
+              [0mHome[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/events"[39m
+            [36m>[39m
+              [0mDiscover[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/bookings"[39m
+            [36m>[39m
+              [0mMy Bookings[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33maria-current[39m=[32m"page"[39m
+              [33mclass[39m=[32m"active"[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/admin"[39m
+            [36m>[39m
+              [0mAdmin[0m
+            [36m</a>[39m
+          [36m</nav>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"header-actions"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"role-badge"[39m
+            [36m>[39m
+              [0mAdmin[0m
+            [36m</span>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"text-button"[39m
+            [36m>[39m
+              [0mLog out[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33maria-expanded[39m=[32m"false"[39m
+              [33maria-label[39m=[32m"Toggle menu"[39m
+              [33mclass[39m=[32m"menu-button"[39m
+            [36m>[39m
+              [0m☰[0m
+            [36m</button>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</header>[39m
+      [36m<main[39m
+        [33mclass[39m=[32m"app-content"[39m
+      [36m>[39m
+        [36m<section[39m
+          [33mclass[39m=[32m"admin-page"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33maria-live[39m=[32m"polite"[39m
+          [36m/>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"admin-heading"[39m
+          [36m>[39m
+            [36m<div>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"overline"[39m
+              [36m>[39m
+                [0mADMIN WORKSPACE[0m
+              [36m</span>[39m
+              [36m<h1>[39m
+                [0mEvent management[0m
+              [36m</h1>[39m
+              [36m<p>[39m
+                [0mCreate and maintain the upcoming events customers can book.[0m
+              [36m</p>[39m
+            [36m</div>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"event-book-button"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mNew event[0m
+            [36m</button>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"admin-list"[39m
+          [36m>[39m
+            [36m<article[39m
+              [33maria-label[39m=[32m"JAZZ-2027 Jazz Nights"[39m
+              [33mclass[39m=[32m"admin-event"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"admin-event-main"[39m
+              [36m>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"event-category"[39m
+                [36m>[39m
+                  [0mJAZZ-2027[0m
+                [36m</span>[39m
+                [36m<h2>[39m
+                  [0mJazz Nights[0m
+                [36m</h2>[39m
+                [36m<p[39m
+                  [33mclass[39m=[32m"event-meta"[39m
+                [36m>[39m
+                  [0mCity Hall[0m
+                  [0m · [0m
+                  [0m15 Jan 2027, 18:30 UTC[0m
+                [36m</p>[39m
+              [36m</div>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"admin-event-facts"[39m
+              [36m>[39m
+                [36m<strong>[39m
+                  [0m₹1,499.00[0m
+                [36m</strong>[39m
+                [36m<span>[39m
+                  [0m12[0m
+                  [0m of [0m
+                  [0m100[0m
+                  [0m seats available[0m
+                [36m</span>[39m
+                [36m<button[39m
+                  [33maria-label[39m=[32m"Edit JAZZ-2027"[39m
+                  [33mclass[39m=[32m"catalog-control"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [0mEdit[0m
+                [36m</button>[39m
+                [36m<button[39m
+                  [33maria-label[39m=[32m"Add seats to JAZZ-2027"[39m
+                  [33mclass[39m=[32m"catalog-control"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [0mAdd seats[0m
+                [36m</button>[39m
+              [36m</div>[39m
+            [36m</article>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"catalog-pagination"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"catalog-control"[39m
+              [33mdisabled[39m=[32m""[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mPrevious page[0m
+            [36m</button>[39m
+            [36m<span>[39m
+              [0mPage [0m
+              [0m1[0m
+              [0m of [0m
+              [0m1[0m
+            [36m</span>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"catalog-control"[39m
+              [33mdisabled[39m=[32m""[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mNext page[0m
+            [36m</button>[39m
+          [36m</div>[39m
+        [36m</section>[39m
+      [36m</main>[39m
+      [36m<footer[39m
+        [33mclass[39m=[32m"site-footer"[39m
+      [36m>[39m
+        [36m<span>[39m
+          [0m✦ EventBook[0m
+        [36m</span>[39m
+        [36m<span>[39m
+          [0mFind your next moment.[0m
+        [36m</span>[39m
+      [36m</footer>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"app-shell"[39m
+    [36m>[39m
+      [36m<header[39m
+        [33mclass[39m=[32m"site-header"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"header-inner"[39m
+        [36m>[39m
+          [36m<a[39m
+            [33mclass[39m=[32m"brand"[39m
+            [33mdata-discover[39m=[32m"true"[39m
+            [33mhref[39m=[32m"/app"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"brand-mark"[39m
+            [36m>[39m
+              [0m✦[0m
+            [36m</span>[39m
+            [0m EventBook[0m
+          [36m</a>[39m
+          [36m<nav[39m
+            [33maria-label[39m=[32m"Main navigation"[39m
+            [33mclass[39m=[32m"desktop-nav"[39m
+          [36m>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/app"[39m
+            [36m>[39m
+              [0mHome[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/events"[39m
+            [36m>[39m
+              [0mDiscover[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/bookings"[39m
+            [36m>[39m
+              [0mMy Bookings[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33maria-current[39m=[32m"page"[39m
+              [33mclass[39m=[32m"active"[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/admin"[39m
+            [36m>[39m
+              [0mAdmin[0m
+            [36m</a>[39m
+          [36m</nav>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"header-actions"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"role-badge"[39m
+            [36m>[39m
+              [0mAdmin[0m
+            [36m</span>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"text-button"[39m
+            [36m>[39m
+              [0mLog out[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33maria-expanded[39m=[32m"false"[39m
+              [33maria-label[39m=[32m"Toggle menu"[39m
+              [33mclass[39m=[32m"menu-button"[39m
+            [36m>[39m
+              [0m☰[0m
+            [36m</button>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</header>[39m
+      [36m<main[39m
+        [33mclass[39m=[32m"app-content"[39m
+      [36m>[39m
+        [36m<section[39m
+          [33mclass[39m=[32m"admin-page"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33maria-live[39m=[32m"polite"[39m
+          [36m/>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"admin-heading"[39m
+          [36m>[39m
+            [36m<div>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"overline"[39m
+              [36m>[39m
+                [0mADMIN WORKSPACE[0m
+              [36m</span>[39m
+              [36m<h1>[39m
+                [0mEvent management[0m
+              [36m</h1>[39m
+              [36m<p>[39m
+                [0mCreate and maintain the upcoming events customers can book.[0m
+              [36m</p>[39m
+            [36m</div>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"event-book-button"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mNew event[0m
+            [36m</button>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"admin-list"[39m
+          [36m>[39m
+            [36m<article[39m
+              [33maria-label[39m=[32m"JAZZ-2027 Jazz Nights"[39m
+              [33mclass[39m=[32m"admin-event"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"admin-event-main"[39m
+              [36m>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"event-category"[39m
+                [36m>[39m
+                  [0mJAZZ-2027[0m
+                [36m</span>[39m
+                [36m<h2>[39m
+                  [0mJazz Nights[0m
+                [36m</h2>[39m
+                [36m<p[39m
+                  [33mclass[39m=[32m"event-meta"[39m
+                [36m>[39m
+                  [0mCity Hall[0m
+                  [0m · [0m
+                  [0m15 Jan 2027, 18:30 UTC[0m
+                [36m</p>[39m
+              [36m</div>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"admin-event-facts"[39m
+              [36m>[39m
+                [36m<strong>[39m
+                  [0m₹1,499.00[0m
+                [36m</strong>[39m
+                [36m<span>[39m
+                  [0m12[0m
+                  [0m of [0m
+                  [0m100[0m
+                  [0m seats available[0m
+                [36m</span>[39m
+                [36m<button[39m
+                  [33maria-label[39m=[32m"Edit JAZZ-2027"[39m
+                  [33mclass[39m=[32m"catalog-control"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [0mEdit[0m
+                [36m</button>[39m
+                [36m<button[39m
+                  [33maria-label[39m=[32m"Add seats to JAZZ-2027"[39m
+                  [33mclass[39m=[32m"catalog-control"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [0mAdd seats[0m
+                [36m</button>[39m
+              [36m</div>[39m
+            [36m</article>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"catalog-pagination"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"catalog-control"[39m
+              [33mdisabled[39m=[32m""[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mPrevious page[0m
+            [36m</button>[39m
+            [36m<span>[39m
+              [0mPage [0m
+              [0m1[0m
+              [0m of [0m
+              [0m1[0m
+            [36m</span>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"catalog-control"[39m
+              [33mdisabled[39m=[32m""[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mNext page[0m
+            [36m</button>[39m
+          [36m</div>[39m
+        [36m</section>[39m
+      [36m</main>[39m
+      [36m<footer[39m
+        [33mclass[39m=[32m"site-footer"[39m
+      [36m>[39m
+        [36m<span>[39m
+          [0m✦ EventBook[0m
+        [36m</span>[39m
+        [36m<span>[39m
+          [0mFind your next moment.[0m
+        [36m</span>[39m
+      [36m</footer>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ openDeletion src/AdminEventDeletion.test.tsx:35:32
+     33|   await user.type(screen.getByLabelText(/^password$/i), 'correctPasswo…
+     34|   await user.click(screen.getByRole('button', { name: /^sign in/i }))
+     35|   const trigger = await screen.findByRole('button', { name: 'Delete JA…
+       |                                ^
+     36|   await user.click(trigger)
+     37|   const dialog = await screen.findByRole('dialog', { name: 'Delete eve…
+ ❯ src/AdminEventDeletion.test.tsx:59:39
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  src/AdminEventDeletion.test.tsx > administrative event deletion > deletes with an empty 204 response, announces it, refreshes queries and moves focus to the page heading
+TestingLibraryElementError: Unable to find role="button" and name "Delete JAZZ-2027"
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"app-shell"[39m
+    [36m>[39m
+      [36m<header[39m
+        [33mclass[39m=[32m"site-header"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"header-inner"[39m
+        [36m>[39m
+          [36m<a[39m
+            [33mclass[39m=[32m"brand"[39m
+            [33mdata-discover[39m=[32m"true"[39m
+            [33mhref[39m=[32m"/app"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"brand-mark"[39m
+            [36m>[39m
+              [0m✦[0m
+            [36m</span>[39m
+            [0m EventBook[0m
+          [36m</a>[39m
+          [36m<nav[39m
+            [33maria-label[39m=[32m"Main navigation"[39m
+            [33mclass[39m=[32m"desktop-nav"[39m
+          [36m>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/app"[39m
+            [36m>[39m
+              [0mHome[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/events"[39m
+            [36m>[39m
+              [0mDiscover[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/bookings"[39m
+            [36m>[39m
+              [0mMy Bookings[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33maria-current[39m=[32m"page"[39m
+              [33mclass[39m=[32m"active"[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/admin"[39m
+            [36m>[39m
+              [0mAdmin[0m
+            [36m</a>[39m
+          [36m</nav>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"header-actions"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"role-badge"[39m
+            [36m>[39m
+              [0mAdmin[0m
+            [36m</span>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"text-button"[39m
+            [36m>[39m
+              [0mLog out[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33maria-expanded[39m=[32m"false"[39m
+              [33maria-label[39m=[32m"Toggle menu"[39m
+              [33mclass[39m=[32m"menu-button"[39m
+            [36m>[39m
+              [0m☰[0m
+            [36m</button>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</header>[39m
+      [36m<main[39m
+        [33mclass[39m=[32m"app-content"[39m
+      [36m>[39m
+        [36m<section[39m
+          [33mclass[39m=[32m"admin-page"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33maria-live[39m=[32m"polite"[39m
+          [36m/>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"admin-heading"[39m
+          [36m>[39m
+            [36m<div>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"overline"[39m
+              [36m>[39m
+                [0mADMIN WORKSPACE[0m
+              [36m</span>[39m
+              [36m<h1>[39m
+                [0mEvent management[0m
+              [36m</h1>[39m
+              [36m<p>[39m
+                [0mCreate and maintain the upcoming events customers can book.[0m
+              [36m</p>[39m
+            [36m</div>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"event-book-button"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mNew event[0m
+            [36m</button>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"admin-list"[39m
+          [36m>[39m
+            [36m<article[39m
+              [33maria-label[39m=[32m"JAZZ-2027 Jazz Nights"[39m
+              [33mclass[39m=[32m"admin-event"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"admin-event-main"[39m
+              [36m>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"event-category"[39m
+                [36m>[39m
+                  [0mJAZZ-2027[0m
+                [36m</span>[39m
+                [36m<h2>[39m
+                  [0mJazz Nights[0m
+                [36m</h2>[39m
+                [36m<p[39m
+                  [33mclass[39m=[32m"event-meta"[39m
+                [36m>[39m
+                  [0mCity Hall[0m
+                  [0m · [0m
+                  [0m15 Jan 2027, 18:30 UTC[0m
+                [36m</p>[39m
+              [36m</div>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"admin-event-facts"[39m
+              [36m>[39m
+                [36m<strong>[39m
+                  [0m₹1,499.00[0m
+                [36m</strong>[39m
+                [36m<span>[39m
+                  [0m12[0m
+                  [0m of [0m
+                  [0m100[0m
+                  [0m seats available[0m
+                [36m</span>[39m
+                [36m<button[39m
+                  [33maria-label[39m=[32m"Edit JAZZ-2027"[39m
+                  [33mclass[39m=[32m"catalog-control"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [0mEdit[0m
+                [36m</button>[39m
+                [36m<button[39m
+                  [33maria-label[39m=[32m"Add seats to JAZZ-2027"[39m
+                  [33mclass[39m=[32m"catalog-control"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [0mAdd seats[0m
+                [36m</button>[39m
+              [36m</div>[39m
+            [36m</article>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"catalog-pagination"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"catalog-control"[39m
+              [33mdisabled[39m=[32m""[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mPrevious page[0m
+            [36m</button>[39m
+            [36m<span>[39m
+              [0mPage [0m
+              [0m1[0m
+              [0m of [0m
+              [0m1[0m
+            [36m</span>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"catalog-control"[39m
+              [33mdisabled[39m=[32m""[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mNext page[0m
+            [36m</button>[39m
+          [36m</div>[39m
+        [36m</section>[39m
+      [36m</main>[39m
+      [36m<footer[39m
+        [33mclass[39m=[32m"site-footer"[39m
+      [36m>[39m
+        [36m<span>[39m
+          [0m✦ EventBook[0m
+        [36m</span>[39m
+        [36m<span>[39m
+          [0mFind your next moment.[0m
+        [36m</span>[39m
+      [36m</footer>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"app-shell"[39m
+    [36m>[39m
+      [36m<header[39m
+        [33mclass[39m=[32m"site-header"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"header-inner"[39m
+        [36m>[39m
+          [36m<a[39m
+            [33mclass[39m=[32m"brand"[39m
+            [33mdata-discover[39m=[32m"true"[39m
+            [33mhref[39m=[32m"/app"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"brand-mark"[39m
+            [36m>[39m
+              [0m✦[0m
+            [36m</span>[39m
+            [0m EventBook[0m
+          [36m</a>[39m
+          [36m<nav[39m
+            [33maria-label[39m=[32m"Main navigation"[39m
+            [33mclass[39m=[32m"desktop-nav"[39m
+          [36m>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/app"[39m
+            [36m>[39m
+              [0mHome[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/events"[39m
+            [36m>[39m
+              [0mDiscover[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/bookings"[39m
+            [36m>[39m
+              [0mMy Bookings[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33maria-current[39m=[32m"page"[39m
+              [33mclass[39m=[32m"active"[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/admin"[39m
+            [36m>[39m
+              [0mAdmin[0m
+            [36m</a>[39m
+          [36m</nav>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"header-actions"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"role-badge"[39m
+            [36m>[39m
+              [0mAdmin[0m
+            [36m</span>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"text-button"[39m
+            [36m>[39m
+              [0mLog out[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33maria-expanded[39m=[32m"false"[39m
+              [33maria-label[39m=[32m"Toggle menu"[39m
+              [33mclass[39m=[32m"menu-button"[39m
+            [36m>[39m
+              [0m☰[0m
+            [36m</button>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</header>[39m
+      [36m<main[39m
+        [33mclass[39m=[32m"app-content"[39m
+      [36m>[39m
+        [36m<section[39m
+          [33mclass[39m=[32m"admin-page"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33maria-live[39m=[32m"polite"[39m
+          [36m/>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"admin-heading"[39m
+          [36m>[39m
+            [36m<div>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"overline"[39m
+              [36m>[39m
+                [0mADMIN WORKSPACE[0m
+              [36m</span>[39m
+              [36m<h1>[39m
+                [0mEvent management[0m
+              [36m</h1>[39m
+              [36m<p>[39m
+                [0mCreate and maintain the upcoming events customers can book.[0m
+              [36m</p>[39m
+            [36m</div>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"event-book-button"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mNew event[0m
+            [36m</button>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"admin-list"[39m
+          [36m>[39m
+            [36m<article[39m
+              [33maria-label[39m=[32m"JAZZ-2027 Jazz Nights"[39m
+              [33mclass[39m=[32m"admin-event"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"admin-event-main"[39m
+              [36m>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"event-category"[39m
+                [36m>[39m
+                  [0mJAZZ-2027[0m
+                [36m</span>[39m
+                [36m<h2>[39m
+                  [0mJazz Nights[0m
+                [36m</h2>[39m
+                [36m<p[39m
+                  [33mclass[39m=[32m"event-meta"[39m
+                [36m>[39m
+                  [0mCity Hall[0m
+                  [0m · [0m
+                  [0m15 Jan 2027, 18:30 UTC[0m
+                [36m</p>[39m
+              [36m</div>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"admin-event-facts"[39m
+              [36m>[39m
+                [36m<strong>[39m
+                  [0m₹1,499.00[0m
+                [36m</strong>[39m
+                [36m<span>[39m
+                  [0m12[0m
+                  [0m of [0m
+                  [0m100[0m
+                  [0m seats available[0m
+                [36m</span>[39m
+                [36m<button[39m
+                  [33maria-label[39m=[32m"Edit JAZZ-2027"[39m
+                  [33mclass[39m=[32m"catalog-control"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [0mEdit[0m
+                [36m</button>[39m
+                [36m<button[39m
+                  [33maria-label[39m=[32m"Add seats to JAZZ-2027"[39m
+                  [33mclass[39m=[32m"catalog-control"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [0mAdd seats[0m
+                [36m</button>[39m
+              [36m</div>[39m
+            [36m</article>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"catalog-pagination"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"catalog-control"[39m
+              [33mdisabled[39m=[32m""[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mPrevious page[0m
+            [36m</button>[39m
+            [36m<span>[39m
+              [0mPage [0m
+              [0m1[0m
+              [0m of [0m
+              [0m1[0m
+            [36m</span>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"catalog-control"[39m
+              [33mdisabled[39m=[32m""[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mNext page[0m
+            [36m</button>[39m
+          [36m</div>[39m
+        [36m</section>[39m
+      [36m</main>[39m
+      [36m<footer[39m
+        [33mclass[39m=[32m"site-footer"[39m
+      [36m>[39m
+        [36m<span>[39m
+          [0m✦ EventBook[0m
+        [36m</span>[39m
+        [36m<span>[39m
+          [0mFind your next moment.[0m
+        [36m</span>[39m
+      [36m</footer>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ openDeletion src/AdminEventDeletion.test.tsx:35:32
+     33|   await user.type(screen.getByLabelText(/^password$/i), 'correctPasswo…
+     34|   await user.click(screen.getByRole('button', { name: /^sign in/i }))
+     35|   const trigger = await screen.findByRole('button', { name: 'Delete JA…
+       |                                ^
+     36|   await user.click(trigger)
+     37|   const dialog = await screen.findByRole('dialog', { name: 'Delete eve…
+ ❯ src/AdminEventDeletion.test.tsx:83:30
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+ FAIL  src/AdminEventDeletion.test.tsx > administrative event deletion > prevents duplicate deletion and ignores Escape while the request is pending
+TestingLibraryElementError: Unable to find role="button" and name "Delete JAZZ-2027"
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"app-shell"[39m
+    [36m>[39m
+      [36m<header[39m
+        [33mclass[39m=[32m"site-header"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"header-inner"[39m
+        [36m>[39m
+          [36m<a[39m
+            [33mclass[39m=[32m"brand"[39m
+            [33mdata-discover[39m=[32m"true"[39m
+            [33mhref[39m=[32m"/app"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"brand-mark"[39m
+            [36m>[39m
+              [0m✦[0m
+            [36m</span>[39m
+            [0m EventBook[0m
+          [36m</a>[39m
+          [36m<nav[39m
+            [33maria-label[39m=[32m"Main navigation"[39m
+            [33mclass[39m=[32m"desktop-nav"[39m
+          [36m>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/app"[39m
+            [36m>[39m
+              [0mHome[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/events"[39m
+            [36m>[39m
+              [0mDiscover[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/bookings"[39m
+            [36m>[39m
+              [0mMy Bookings[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33maria-current[39m=[32m"page"[39m
+              [33mclass[39m=[32m"active"[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/admin"[39m
+            [36m>[39m
+              [0mAdmin[0m
+            [36m</a>[39m
+          [36m</nav>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"header-actions"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"role-badge"[39m
+            [36m>[39m
+              [0mAdmin[0m
+            [36m</span>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"text-button"[39m
+            [36m>[39m
+              [0mLog out[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33maria-expanded[39m=[32m"false"[39m
+              [33maria-label[39m=[32m"Toggle menu"[39m
+              [33mclass[39m=[32m"menu-button"[39m
+            [36m>[39m
+              [0m☰[0m
+            [36m</button>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</header>[39m
+      [36m<main[39m
+        [33mclass[39m=[32m"app-content"[39m
+      [36m>[39m
+        [36m<section[39m
+          [33mclass[39m=[32m"admin-page"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33maria-live[39m=[32m"polite"[39m
+          [36m/>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"admin-heading"[39m
+          [36m>[39m
+            [36m<div>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"overline"[39m
+              [36m>[39m
+                [0mADMIN WORKSPACE[0m
+              [36m</span>[39m
+              [36m<h1>[39m
+                [0mEvent management[0m
+              [36m</h1>[39m
+              [36m<p>[39m
+                [0mCreate and maintain the upcoming events customers can book.[0m
+              [36m</p>[39m
+            [36m</div>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"event-book-button"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mNew event[0m
+            [36m</button>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"admin-list"[39m
+          [36m>[39m
+            [36m<article[39m
+              [33maria-label[39m=[32m"JAZZ-2027 Jazz Nights"[39m
+              [33mclass[39m=[32m"admin-event"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"admin-event-main"[39m
+              [36m>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"event-category"[39m
+                [36m>[39m
+                  [0mJAZZ-2027[0m
+                [36m</span>[39m
+                [36m<h2>[39m
+                  [0mJazz Nights[0m
+                [36m</h2>[39m
+                [36m<p[39m
+                  [33mclass[39m=[32m"event-meta"[39m
+                [36m>[39m
+                  [0mCity Hall[0m
+                  [0m · [0m
+                  [0m15 Jan 2027, 18:30 UTC[0m
+                [36m</p>[39m
+              [36m</div>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"admin-event-facts"[39m
+              [36m>[39m
+                [36m<strong>[39m
+                  [0m₹1,499.00[0m
+                [36m</strong>[39m
+                [36m<span>[39m
+                  [0m12[0m
+                  [0m of [0m
+                  [0m100[0m
+                  [0m seats available[0m
+                [36m</span>[39m
+                [36m<button[39m
+                  [33maria-label[39m=[32m"Edit JAZZ-2027"[39m
+                  [33mclass[39m=[32m"catalog-control"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [0mEdit[0m
+                [36m</button>[39m
+                [36m<button[39m
+                  [33maria-label[39m=[32m"Add seats to JAZZ-2027"[39m
+                  [33mclass[39m=[32m"catalog-control"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [0mAdd seats[0m
+                [36m</button>[39m
+              [36m</div>[39m
+            [36m</article>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"catalog-pagination"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"catalog-control"[39m
+              [33mdisabled[39m=[32m""[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mPrevious page[0m
+            [36m</button>[39m
+            [36m<span>[39m
+              [0mPage [0m
+              [0m1[0m
+              [0m of [0m
+              [0m1[0m
+            [36m</span>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"catalog-control"[39m
+              [33mdisabled[39m=[32m""[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mNext page[0m
+            [36m</button>[39m
+          [36m</div>[39m
+        [36m</section>[39m
+      [36m</main>[39m
+      [36m<footer[39m
+        [33mclass[39m=[32m"site-footer"[39m
+      [36m>[39m
+        [36m<span>[39m
+          [0m✦ EventBook[0m
+        [36m</span>[39m
+        [36m<span>[39m
+          [0mFind your next moment.[0m
+        [36m</span>[39m
+      [36m</footer>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"app-shell"[39m
+    [36m>[39m
+      [36m<header[39m
+        [33mclass[39m=[32m"site-header"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"header-inner"[39m
+        [36m>[39m
+          [36m<a[39m
+            [33mclass[39m=[32m"brand"[39m
+            [33mdata-discover[39m=[32m"true"[39m
+            [33mhref[39m=[32m"/app"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"brand-mark"[39m
+            [36m>[39m
+              [0m✦[0m
+            [36m</span>[39m
+            [0m EventBook[0m
+          [36m</a>[39m
+          [36m<nav[39m
+            [33maria-label[39m=[32m"Main navigation"[39m
+            [33mclass[39m=[32m"desktop-nav"[39m
+          [36m>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/app"[39m
+            [36m>[39m
+              [0mHome[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/events"[39m
+            [36m>[39m
+              [0mDiscover[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/bookings"[39m
+            [36m>[39m
+              [0mMy Bookings[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33maria-current[39m=[32m"page"[39m
+              [33mclass[39m=[32m"active"[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/admin"[39m
+            [36m>[39m
+              [0mAdmin[0m
+            [36m</a>[39m
+          [36m</nav>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"header-actions"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"role-badge"[39m
+            [36m>[39m
+              [0mAdmin[0m
+            [36m</span>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"text-button"[39m
+            [36m>[39m
+              [0mLog out[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33maria-expanded[39m=[32m"false"[39m
+              [33maria-label[39m=[32m"Toggle menu"[39m
+              [33mclass[39m=[32m"menu-button"[39m
+            [36m>[39m
+              [0m☰[0m
+            [36m</button>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</header>[39m
+      [36m<main[39m
+        [33mclass[39m=[32m"app-content"[39m
+      [36m>[39m
+        [36m<section[39m
+          [33mclass[39m=[32m"admin-page"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33maria-live[39m=[32m"polite"[39m
+          [36m/>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"admin-heading"[39m
+          [36m>[39m
+            [36m<div>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"overline"[39m
+              [36m>[39m
+                [0mADMIN WORKSPACE[0m
+              [36m</span>[39m
+              [36m<h1>[39m
+                [0mEvent management[0m
+              [36m</h1>[39m
+              [36m<p>[39m
+                [0mCreate and maintain the upcoming events customers can book.[0m
+              [36m</p>[39m
+            [36m</div>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"event-book-button"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mNew event[0m
+            [36m</button>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"admin-list"[39m
+          [36m>[39m
+            [36m<article[39m
+              [33maria-label[39m=[32m"JAZZ-2027 Jazz Nights"[39m
+              [33mclass[39m=[32m"admin-event"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"admin-event-main"[39m
+              [36m>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"event-category"[39m
+                [36m>[39m
+                  [0mJAZZ-2027[0m
+                [36m</span>[39m
+                [36m<h2>[39m
+                  [0mJazz Nights[0m
+                [36m</h2>[39m
+                [36m<p[39m
+                  [33mclass[39m=[32m"event-meta"[39m
+                [36m>[39m
+                  [0mCity Hall[0m
+                  [0m · [0m
+                  [0m15 Jan 2027, 18:30 UTC[0m
+                [36m</p>[39m
+              [36m</div>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"admin-event-facts"[39m
+              [36m>[39m
+                [36m<strong>[39m
+                  [0m₹1,499.00[0m
+                [36m</strong>[39m
+                [36m<span>[39m
+                  [0m12[0m
+                  [0m of [0m
+                  [0m100[0m
+                  [0m seats available[0m
+                [36m</span>[39m
+                [36m<button[39m
+                  [33maria-label[39m=[32m"Edit JAZZ-2027"[39m
+                  [33mclass[39m=[32m"catalog-control"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [0mEdit[0m
+                [36m</button>[39m
+                [36m<button[39m
+                  [33maria-label[39m=[32m"Add seats to JAZZ-2027"[39m
+                  [33mclass[39m=[32m"catalog-control"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [0mAdd seats[0m
+                [36m</button>[39m
+              [36m</div>[39m
+            [36m</article>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"catalog-pagination"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"catalog-control"[39m
+              [33mdisabled[39m=[32m""[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mPrevious page[0m
+            [36m</button>[39m
+            [36m<span>[39m
+              [0mPage [0m
+              [0m1[0m
+              [0m of [0m
+              [0m1[0m
+            [36m</span>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"catalog-control"[39m
+              [33mdisabled[39m=[32m""[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mNext page[0m
+            [36m</button>[39m
+          [36m</div>[39m
+        [36m</section>[39m
+      [36m</main>[39m
+      [36m<footer[39m
+        [33mclass[39m=[32m"site-footer"[39m
+      [36m>[39m
+        [36m<span>[39m
+          [0m✦ EventBook[0m
+        [36m</span>[39m
+        [36m<span>[39m
+          [0mFind your next moment.[0m
+        [36m</span>[39m
+      [36m</footer>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ openDeletion src/AdminEventDeletion.test.tsx:35:32
+     33|   await user.type(screen.getByLabelText(/^password$/i), 'correctPasswo…
+     34|   await user.click(screen.getByRole('button', { name: /^sign in/i }))
+     35|   const trigger = await screen.findByRole('button', { name: 'Delete JA…
+       |                                ^
+     36|   await user.click(trigger)
+     37|   const dialog = await screen.findByRole('dialog', { name: 'Delete eve…
+ ❯ src/AdminEventDeletion.test.tsx:100:30
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+
+ FAIL  src/AdminEventDeletion.test.tsx > administrative event deletion > shows a booking conflict, keeps the event listed and blocks resubmission
+TestingLibraryElementError: Unable to find role="button" and name "Delete JAZZ-2027"
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"app-shell"[39m
+    [36m>[39m
+      [36m<header[39m
+        [33mclass[39m=[32m"site-header"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"header-inner"[39m
+        [36m>[39m
+          [36m<a[39m
+            [33mclass[39m=[32m"brand"[39m
+            [33mdata-discover[39m=[32m"true"[39m
+            [33mhref[39m=[32m"/app"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"brand-mark"[39m
+            [36m>[39m
+              [0m✦[0m
+            [36m</span>[39m
+            [0m EventBook[0m
+          [36m</a>[39m
+          [36m<nav[39m
+            [33maria-label[39m=[32m"Main navigation"[39m
+            [33mclass[39m=[32m"desktop-nav"[39m
+          [36m>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/app"[39m
+            [36m>[39m
+              [0mHome[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/events"[39m
+            [36m>[39m
+              [0mDiscover[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/bookings"[39m
+            [36m>[39m
+              [0mMy Bookings[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33maria-current[39m=[32m"page"[39m
+              [33mclass[39m=[32m"active"[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/admin"[39m
+            [36m>[39m
+              [0mAdmin[0m
+            [36m</a>[39m
+          [36m</nav>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"header-actions"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"role-badge"[39m
+            [36m>[39m
+              [0mAdmin[0m
+            [36m</span>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"text-button"[39m
+            [36m>[39m
+              [0mLog out[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33maria-expanded[39m=[32m"false"[39m
+              [33maria-label[39m=[32m"Toggle menu"[39m
+              [33mclass[39m=[32m"menu-button"[39m
+            [36m>[39m
+              [0m☰[0m
+            [36m</button>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</header>[39m
+      [36m<main[39m
+        [33mclass[39m=[32m"app-content"[39m
+      [36m>[39m
+        [36m<section[39m
+          [33mclass[39m=[32m"admin-page"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33maria-live[39m=[32m"polite"[39m
+          [36m/>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"admin-heading"[39m
+          [36m>[39m
+            [36m<div>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"overline"[39m
+              [36m>[39m
+                [0mADMIN WORKSPACE[0m
+              [36m</span>[39m
+              [36m<h1>[39m
+                [0mEvent management[0m
+              [36m</h1>[39m
+              [36m<p>[39m
+                [0mCreate and maintain the upcoming events customers can book.[0m
+              [36m</p>[39m
+            [36m</div>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"event-book-button"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mNew event[0m
+            [36m</button>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"admin-list"[39m
+          [36m>[39m
+            [36m<article[39m
+              [33maria-label[39m=[32m"JAZZ-2027 Jazz Nights"[39m
+              [33mclass[39m=[32m"admin-event"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"admin-event-main"[39m
+              [36m>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"event-category"[39m
+                [36m>[39m
+                  [0mJAZZ-2027[0m
+                [36m</span>[39m
+                [36m<h2>[39m
+                  [0mJazz Nights[0m
+                [36m</h2>[39m
+                [36m<p[39m
+                  [33mclass[39m=[32m"event-meta"[39m
+                [36m>[39m
+                  [0mCity Hall[0m
+                  [0m · [0m
+                  [0m15 Jan 2027, 18:30 UTC[0m
+                [36m</p>[39m
+              [36m</div>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"admin-event-facts"[39m
+              [36m>[39m
+                [36m<strong>[39m
+                  [0m₹1,499.00[0m
+                [36m</strong>[39m
+                [36m<span>[39m
+                  [0m12[0m
+                  [0m of [0m
+                  [0m100[0m
+                  [0m seats available[0m
+                [36m</span>[39m
+                [36m<button[39m
+                  [33maria-label[39m=[32m"Edit JAZZ-2027"[39m
+                  [33mclass[39m=[32m"catalog-control"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [0mEdit[0m
+                [36m</button>[39m
+                [36m<button[39m
+                  [33maria-label[39m=[32m"Add seats to JAZZ-2027"[39m
+                  [33mclass[39m=[32m"catalog-control"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [0mAdd seats[0m
+                [36m</button>[39m
+              [36m</div>[39m
+            [36m</article>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"catalog-pagination"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"catalog-control"[39m
+              [33mdisabled[39m=[32m""[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mPrevious page[0m
+            [36m</button>[39m
+            [36m<span>[39m
+              [0mPage [0m
+              [0m1[0m
+              [0m of [0m
+              [0m1[0m
+            [36m</span>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"catalog-control"[39m
+              [33mdisabled[39m=[32m""[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mNext page[0m
+            [36m</button>[39m
+          [36m</div>[39m
+        [36m</section>[39m
+      [36m</main>[39m
+      [36m<footer[39m
+        [33mclass[39m=[32m"site-footer"[39m
+      [36m>[39m
+        [36m<span>[39m
+          [0m✦ EventBook[0m
+        [36m</span>[39m
+        [36m<span>[39m
+          [0mFind your next moment.[0m
+        [36m</span>[39m
+      [36m</footer>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"app-shell"[39m
+    [36m>[39m
+      [36m<header[39m
+        [33mclass[39m=[32m"site-header"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"header-inner"[39m
+        [36m>[39m
+          [36m<a[39m
+            [33mclass[39m=[32m"brand"[39m
+            [33mdata-discover[39m=[32m"true"[39m
+            [33mhref[39m=[32m"/app"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"brand-mark"[39m
+            [36m>[39m
+              [0m✦[0m
+            [36m</span>[39m
+            [0m EventBook[0m
+          [36m</a>[39m
+          [36m<nav[39m
+            [33maria-label[39m=[32m"Main navigation"[39m
+            [33mclass[39m=[32m"desktop-nav"[39m
+          [36m>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/app"[39m
+            [36m>[39m
+              [0mHome[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/events"[39m
+            [36m>[39m
+              [0mDiscover[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/bookings"[39m
+            [36m>[39m
+              [0mMy Bookings[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33maria-current[39m=[32m"page"[39m
+              [33mclass[39m=[32m"active"[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/admin"[39m
+            [36m>[39m
+              [0mAdmin[0m
+            [36m</a>[39m
+          [36m</nav>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"header-actions"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"role-badge"[39m
+            [36m>[39m
+              [0mAdmin[0m
+            [36m</span>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"text-button"[39m
+            [36m>[39m
+              [0mLog out[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33maria-expanded[39m=[32m"false"[39m
+              [33maria-label[39m=[32m"Toggle menu"[39m
+              [33mclass[39m=[32m"menu-button"[39m
+            [36m>[39m
+              [0m☰[0m
+            [36m</button>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</header>[39m
+      [36m<main[39m
+        [33mclass[39m=[32m"app-content"[39m
+      [36m>[39m
+        [36m<section[39m
+          [33mclass[39m=[32m"admin-page"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33maria-live[39m=[32m"polite"[39m
+          [36m/>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"admin-heading"[39m
+          [36m>[39m
+            [36m<div>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"overline"[39m
+              [36m>[39m
+                [0mADMIN WORKSPACE[0m
+              [36m</span>[39m
+              [36m<h1>[39m
+                [0mEvent management[0m
+              [36m</h1>[39m
+              [36m<p>[39m
+                [0mCreate and maintain the upcoming events customers can book.[0m
+              [36m</p>[39m
+            [36m</div>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"event-book-button"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mNew event[0m
+            [36m</button>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"admin-list"[39m
+          [36m>[39m
+            [36m<article[39m
+              [33maria-label[39m=[32m"JAZZ-2027 Jazz Nights"[39m
+              [33mclass[39m=[32m"admin-event"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"admin-event-main"[39m
+              [36m>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"event-category"[39m
+                [36m>[39m
+                  [0mJAZZ-2027[0m
+                [36m</span>[39m
+                [36m<h2>[39m
+                  [0mJazz Nights[0m
+                [36m</h2>[39m
+                [36m<p[39m
+                  [33mclass[39m=[32m"event-meta"[39m
+                [36m>[39m
+                  [0mCity Hall[0m
+                  [0m · [0m
+                  [0m15 Jan 2027, 18:30 UTC[0m
+                [36m</p>[39m
+              [36m</div>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"admin-event-facts"[39m
+              [36m>[39m
+                [36m<strong>[39m
+                  [0m₹1,499.00[0m
+                [36m</strong>[39m
+                [36m<span>[39m
+                  [0m12[0m
+                  [0m of [0m
+                  [0m100[0m
+                  [0m seats available[0m
+                [36m</span>[39m
+                [36m<button[39m
+                  [33maria-label[39m=[32m"Edit JAZZ-2027"[39m
+                  [33mclass[39m=[32m"catalog-control"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [0mEdit[0m
+                [36m</button>[39m
+                [36m<button[39m
+                  [33maria-label[39m=[32m"Add seats to JAZZ-2027"[39m
+                  [33mclass[39m=[32m"catalog-control"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [0mAdd seats[0m
+                [36m</button>[39m
+              [36m</div>[39m
+            [36m</article>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"catalog-pagination"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"catalog-control"[39m
+              [33mdisabled[39m=[32m""[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mPrevious page[0m
+            [36m</button>[39m
+            [36m<span>[39m
+              [0mPage [0m
+              [0m1[0m
+              [0m of [0m
+              [0m1[0m
+            [36m</span>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"catalog-control"[39m
+              [33mdisabled[39m=[32m""[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mNext page[0m
+            [36m</button>[39m
+          [36m</div>[39m
+        [36m</section>[39m
+      [36m</main>[39m
+      [36m<footer[39m
+        [33mclass[39m=[32m"site-footer"[39m
+      [36m>[39m
+        [36m<span>[39m
+          [0m✦ EventBook[0m
+        [36m</span>[39m
+        [36m<span>[39m
+          [0mFind your next moment.[0m
+        [36m</span>[39m
+      [36m</footer>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ openDeletion src/AdminEventDeletion.test.tsx:35:32
+     33|   await user.type(screen.getByLabelText(/^password$/i), 'correctPasswo…
+     34|   await user.click(screen.getByRole('button', { name: /^sign in/i }))
+     35|   const trigger = await screen.findByRole('button', { name: 'Delete JA…
+       |                                ^
+     36|   await user.click(trigger)
+     37|   const dialog = await screen.findByRole('dialog', { name: 'Delete eve…
+ ❯ src/AdminEventDeletion.test.tsx:115:30
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+
+ FAIL  src/AdminEventDeletion.test.tsx > administrative event deletion > shows a not-found error without removing the event from the interface
+TestingLibraryElementError: Unable to find role="button" and name "Delete JAZZ-2027"
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"app-shell"[39m
+    [36m>[39m
+      [36m<header[39m
+        [33mclass[39m=[32m"site-header"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"header-inner"[39m
+        [36m>[39m
+          [36m<a[39m
+            [33mclass[39m=[32m"brand"[39m
+            [33mdata-discover[39m=[32m"true"[39m
+            [33mhref[39m=[32m"/app"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"brand-mark"[39m
+            [36m>[39m
+              [0m✦[0m
+            [36m</span>[39m
+            [0m EventBook[0m
+          [36m</a>[39m
+          [36m<nav[39m
+            [33maria-label[39m=[32m"Main navigation"[39m
+            [33mclass[39m=[32m"desktop-nav"[39m
+          [36m>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/app"[39m
+            [36m>[39m
+              [0mHome[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/events"[39m
+            [36m>[39m
+              [0mDiscover[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/bookings"[39m
+            [36m>[39m
+              [0mMy Bookings[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33maria-current[39m=[32m"page"[39m
+              [33mclass[39m=[32m"active"[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/admin"[39m
+            [36m>[39m
+              [0mAdmin[0m
+            [36m</a>[39m
+          [36m</nav>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"header-actions"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"role-badge"[39m
+            [36m>[39m
+              [0mAdmin[0m
+            [36m</span>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"text-button"[39m
+            [36m>[39m
+              [0mLog out[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33maria-expanded[39m=[32m"false"[39m
+              [33maria-label[39m=[32m"Toggle menu"[39m
+              [33mclass[39m=[32m"menu-button"[39m
+            [36m>[39m
+              [0m☰[0m
+            [36m</button>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</header>[39m
+      [36m<main[39m
+        [33mclass[39m=[32m"app-content"[39m
+      [36m>[39m
+        [36m<section[39m
+          [33mclass[39m=[32m"admin-page"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33maria-live[39m=[32m"polite"[39m
+          [36m/>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"admin-heading"[39m
+          [36m>[39m
+            [36m<div>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"overline"[39m
+              [36m>[39m
+                [0mADMIN WORKSPACE[0m
+              [36m</span>[39m
+              [36m<h1>[39m
+                [0mEvent management[0m
+              [36m</h1>[39m
+              [36m<p>[39m
+                [0mCreate and maintain the upcoming events customers can book.[0m
+              [36m</p>[39m
+            [36m</div>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"event-book-button"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mNew event[0m
+            [36m</button>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"admin-list"[39m
+          [36m>[39m
+            [36m<article[39m
+              [33maria-label[39m=[32m"JAZZ-2027 Jazz Nights"[39m
+              [33mclass[39m=[32m"admin-event"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"admin-event-main"[39m
+              [36m>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"event-category"[39m
+                [36m>[39m
+                  [0mJAZZ-2027[0m
+                [36m</span>[39m
+                [36m<h2>[39m
+                  [0mJazz Nights[0m
+                [36m</h2>[39m
+                [36m<p[39m
+                  [33mclass[39m=[32m"event-meta"[39m
+                [36m>[39m
+                  [0mCity Hall[0m
+                  [0m · [0m
+                  [0m15 Jan 2027, 18:30 UTC[0m
+                [36m</p>[39m
+              [36m</div>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"admin-event-facts"[39m
+              [36m>[39m
+                [36m<strong>[39m
+                  [0m₹1,499.00[0m
+                [36m</strong>[39m
+                [36m<span>[39m
+                  [0m12[0m
+                  [0m of [0m
+                  [0m100[0m
+                  [0m seats available[0m
+                [36m</span>[39m
+                [36m<button[39m
+                  [33maria-label[39m=[32m"Edit JAZZ-2027"[39m
+                  [33mclass[39m=[32m"catalog-control"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [0mEdit[0m
+                [36m</button>[39m
+                [36m<button[39m
+                  [33maria-label[39m=[32m"Add seats to JAZZ-2027"[39m
+                  [33mclass[39m=[32m"catalog-control"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [0mAdd seats[0m
+                [36m</button>[39m
+              [36m</div>[39m
+            [36m</article>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"catalog-pagination"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"catalog-control"[39m
+              [33mdisabled[39m=[32m""[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mPrevious page[0m
+            [36m</button>[39m
+            [36m<span>[39m
+              [0mPage [0m
+              [0m1[0m
+              [0m of [0m
+              [0m1[0m
+            [36m</span>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"catalog-control"[39m
+              [33mdisabled[39m=[32m""[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mNext page[0m
+            [36m</button>[39m
+          [36m</div>[39m
+        [36m</section>[39m
+      [36m</main>[39m
+      [36m<footer[39m
+        [33mclass[39m=[32m"site-footer"[39m
+      [36m>[39m
+        [36m<span>[39m
+          [0m✦ EventBook[0m
+        [36m</span>[39m
+        [36m<span>[39m
+          [0mFind your next moment.[0m
+        [36m</span>[39m
+      [36m</footer>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"app-shell"[39m
+    [36m>[39m
+      [36m<header[39m
+        [33mclass[39m=[32m"site-header"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"header-inner"[39m
+        [36m>[39m
+          [36m<a[39m
+            [33mclass[39m=[32m"brand"[39m
+            [33mdata-discover[39m=[32m"true"[39m
+            [33mhref[39m=[32m"/app"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"brand-mark"[39m
+            [36m>[39m
+              [0m✦[0m
+            [36m</span>[39m
+            [0m EventBook[0m
+          [36m</a>[39m
+          [36m<nav[39m
+            [33maria-label[39m=[32m"Main navigation"[39m
+            [33mclass[39m=[32m"desktop-nav"[39m
+          [36m>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/app"[39m
+            [36m>[39m
+              [0mHome[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/events"[39m
+            [36m>[39m
+              [0mDiscover[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/bookings"[39m
+            [36m>[39m
+              [0mMy Bookings[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33maria-current[39m=[32m"page"[39m
+              [33mclass[39m=[32m"active"[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/admin"[39m
+            [36m>[39m
+              [0mAdmin[0m
+            [36m</a>[39m
+          [36m</nav>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"header-actions"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"role-badge"[39m
+            [36m>[39m
+              [0mAdmin[0m
+            [36m</span>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"text-button"[39m
+            [36m>[39m
+              [0mLog out[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33maria-expanded[39m=[32m"false"[39m
+              [33maria-label[39m=[32m"Toggle menu"[39m
+              [33mclass[39m=[32m"menu-button"[39m
+            [36m>[39m
+              [0m☰[0m
+            [36m</button>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</header>[39m
+      [36m<main[39m
+        [33mclass[39m=[32m"app-content"[39m
+      [36m>[39m
+        [36m<section[39m
+          [33mclass[39m=[32m"admin-page"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33maria-live[39m=[32m"polite"[39m
+          [36m/>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"admin-heading"[39m
+          [36m>[39m
+            [36m<div>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"overline"[39m
+              [36m>[39m
+                [0mADMIN WORKSPACE[0m
+              [36m</span>[39m
+              [36m<h1>[39m
+                [0mEvent management[0m
+              [36m</h1>[39m
+              [36m<p>[39m
+                [0mCreate and maintain the upcoming events customers can book.[0m
+              [36m</p>[39m
+            [36m</div>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"event-book-button"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mNew event[0m
+            [36m</button>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"admin-list"[39m
+          [36m>[39m
+            [36m<article[39m
+              [33maria-label[39m=[32m"JAZZ-2027 Jazz Nights"[39m
+              [33mclass[39m=[32m"admin-event"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"admin-event-main"[39m
+              [36m>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"event-category"[39m
+                [36m>[39m
+                  [0mJAZZ-2027[0m
+                [36m</span>[39m
+                [36m<h2>[39m
+                  [0mJazz Nights[0m
+                [36m</h2>[39m
+                [36m<p[39m
+                  [33mclass[39m=[32m"event-meta"[39m
+                [36m>[39m
+                  [0mCity Hall[0m
+                  [0m · [0m
+                  [0m15 Jan 2027, 18:30 UTC[0m
+                [36m</p>[39m
+              [36m</div>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"admin-event-facts"[39m
+              [36m>[39m
+                [36m<strong>[39m
+                  [0m₹1,499.00[0m
+                [36m</strong>[39m
+                [36m<span>[39m
+                  [0m12[0m
+                  [0m of [0m
+                  [0m100[0m
+                  [0m seats available[0m
+                [36m</span>[39m
+                [36m<button[39m
+                  [33maria-label[39m=[32m"Edit JAZZ-2027"[39m
+                  [33mclass[39m=[32m"catalog-control"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [0mEdit[0m
+                [36m</button>[39m
+                [36m<button[39m
+                  [33maria-label[39m=[32m"Add seats to JAZZ-2027"[39m
+                  [33mclass[39m=[32m"catalog-control"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [0mAdd seats[0m
+                [36m</button>[39m
+              [36m</div>[39m
+            [36m</article>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"catalog-pagination"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"catalog-control"[39m
+              [33mdisabled[39m=[32m""[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mPrevious page[0m
+            [36m</button>[39m
+            [36m<span>[39m
+              [0mPage [0m
+              [0m1[0m
+              [0m of [0m
+              [0m1[0m
+            [36m</span>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"catalog-control"[39m
+              [33mdisabled[39m=[32m""[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mNext page[0m
+            [36m</button>[39m
+          [36m</div>[39m
+        [36m</section>[39m
+      [36m</main>[39m
+      [36m<footer[39m
+        [33mclass[39m=[32m"site-footer"[39m
+      [36m>[39m
+        [36m<span>[39m
+          [0m✦ EventBook[0m
+        [36m</span>[39m
+        [36m<span>[39m
+          [0mFind your next moment.[0m
+        [36m</span>[39m
+      [36m</footer>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ openDeletion src/AdminEventDeletion.test.tsx:35:32
+     33|   await user.type(screen.getByLabelText(/^password$/i), 'correctPasswo…
+     34|   await user.click(screen.getByRole('button', { name: /^sign in/i }))
+     35|   const trigger = await screen.findByRole('button', { name: 'Delete JA…
+       |                                ^
+     36|   await user.click(trigger)
+     37|   const dialog = await screen.findByRole('dialog', { name: 'Delete eve…
+ ❯ src/AdminEventDeletion.test.tsx:129:30
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  6 failed | 1 passed (7)
+   Start at  00:42:47
+   Duration  6.12s (tests 92%, environment 5%, import 1%, transform 1%, setup 1%)
+

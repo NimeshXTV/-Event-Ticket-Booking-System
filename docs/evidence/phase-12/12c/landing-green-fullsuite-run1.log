@@ -1,0 +1,12 @@
+
+ RUN  v5.1.2 /home/nimesh/IncubyteAssessment/Event-Ticket-Booking-System/frontend
+
+
+ Test Files  15 passed (15)
+      Tests  131 passed (131)
+   Start at  00:53:25
+   Duration  7.76s (tests 67%, environment 22%, import 6%, setup 3%, transform 1%)
+
+    Isolate  15 workers spawned · ~1.19s startup each (spawn + environment, per file)
+             at least ~432ms faster with isolate: false — reuses workers across files instead of one per file
+

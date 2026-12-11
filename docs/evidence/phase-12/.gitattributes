@@ -1,0 +1,2 @@
+# Raw execution logs are kept byte for byte; exclude them from whitespace checks.
+*.log -whitespace

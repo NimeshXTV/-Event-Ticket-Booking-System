@@ -1,0 +1,27 @@
+
+ RUN  v5.1.2 /home/nimesh/IncubyteAssessment/Event-Ticket-Booking-System/frontend
+
+ ❯ src/AdminEventCreation.test.tsx (13 tests | 1 failed) 5970ms
+   ❯ administrative event dashboard (5)
+     × shows loading and then an empty state 318ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/AdminEventCreation.test.tsx > administrative event dashboard > shows loading and then an empty state
+TypeError: resolveList is not a function
+ ❯ src/AdminEventCreation.test.tsx:83:5
+     81|     await openAdmin(fetchMock)
+     82|     expect(screen.getByRole('status')).toHaveTextContent(/loading even…
+     83|     resolveList(json(200, page([])))
+       |     ^
+     84|     expect(await screen.findByText(/no upcoming events/i)).toBeInTheDo…
+     85|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 12 passed (13)
+      Tests  1 failed | 119 passed (120)
+   Start at  00:36:25
+   Duration  8.89s (tests 60%, environment 24%, import 8%, setup 5%, transform 2%)
+

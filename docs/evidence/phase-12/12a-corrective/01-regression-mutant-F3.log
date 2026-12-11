@@ -1,0 +1,352 @@
+
+ RUN  v5.1.2 /tmp/claude-1000/s/143952612205/scratchpad/replay/F3/frontend
+
+ ❯ src/BookingCancellation.test.tsx (10 tests | 1 failed) 1394ms
+   ❯ booking cancellation (10)
+     × ignores Escape while the cancellation request is pending 133ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/BookingCancellation.test.tsx > booking cancellation > ignores Escape while the cancellation request is pending
+TestingLibraryElementError: Unable to find an accessible element with the role "dialog" and name "Cancel booking"
+
+Here are the accessible roles:
+
+  banner:
+
+  Name "":
+  [36m<header[39m
+    [33mclass[39m=[32m"site-header"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  link:
+
+  Name "✦ EventBook":
+  [36m<a[39m
+    [33mclass[39m=[32m"brand"[39m
+    [33mdata-discover[39m=[32m"true"[39m
+    [33mhref[39m=[32m"/app"[39m
+  [36m/>[39m
+
+  Name "Home":
+  [36m<a[39m
+    [33mclass[39m=[32m""[39m
+    [33mdata-discover[39m=[32m"true"[39m
+    [33mhref[39m=[32m"/app"[39m
+  [36m/>[39m
+
+  Name "Discover":
+  [36m<a[39m
+    [33mclass[39m=[32m""[39m
+    [33mdata-discover[39m=[32m"true"[39m
+    [33mhref[39m=[32m"/events"[39m
+  [36m/>[39m
+
+  Name "My Bookings":
+  [36m<a[39m
+    [33maria-current[39m=[32m"page"[39m
+    [33mclass[39m=[32m"active"[39m
+    [33mdata-discover[39m=[32m"true"[39m
+    [33mhref[39m=[32m"/bookings"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  navigation:
+
+  Name "Main navigation":
+  [36m<nav[39m
+    [33maria-label[39m=[32m"Main navigation"[39m
+    [33mclass[39m=[32m"desktop-nav"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  button:
+
+  Name "Log out":
+  [36m<button[39m
+    [33mclass[39m=[32m"text-button"[39m
+  [36m/>[39m
+
+  Name "Toggle menu":
+  [36m<button[39m
+    [33maria-expanded[39m=[32m"false"[39m
+    [33maria-label[39m=[32m"Toggle menu"[39m
+    [33mclass[39m=[32m"menu-button"[39m
+  [36m/>[39m
+
+  Name "Cancel booking #501":
+  [36m<button[39m
+    [33maria-label[39m=[32m"Cancel booking #501"[39m
+    [33mclass[39m=[32m"history-cancel"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  main:
+
+  Name "":
+  [36m<main[39m
+    [33mclass[39m=[32m"app-content"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  heading:
+
+  Name "My Bookings":
+  [36m<h1 />[39m
+
+  Name "Jazz Nights":
+  [36m<h2 />[39m
+
+  --------------------------------------------------
+  paragraph:
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"event-meta"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"history-date"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  article:
+
+  Name "":
+  [36m<article[39m
+    [33mclass[39m=[32m"history-card"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  strong:
+
+  Name "":
+  [36m<strong />[39m
+
+  --------------------------------------------------
+  contentinfo:
+
+  Name "":
+  [36m<footer[39m
+    [33mclass[39m=[32m"site-footer"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"app-shell"[39m
+    [36m>[39m
+      [36m<header[39m
+        [33mclass[39m=[32m"site-header"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"header-inner"[39m
+        [36m>[39m
+          [36m<a[39m
+            [33mclass[39m=[32m"brand"[39m
+            [33mdata-discover[39m=[32m"true"[39m
+            [33mhref[39m=[32m"/app"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"brand-mark"[39m
+            [36m>[39m
+              [0m✦[0m
+            [36m</span>[39m
+            [0m EventBook[0m
+          [36m</a>[39m
+          [36m<nav[39m
+            [33maria-label[39m=[32m"Main navigation"[39m
+            [33mclass[39m=[32m"desktop-nav"[39m
+          [36m>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/app"[39m
+            [36m>[39m
+              [0mHome[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/events"[39m
+            [36m>[39m
+              [0mDiscover[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33maria-current[39m=[32m"page"[39m
+              [33mclass[39m=[32m"active"[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/bookings"[39m
+            [36m>[39m
+              [0mMy Bookings[0m
+            [36m</a>[39m
+          [36m</nav>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"header-actions"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"role-badge"[39m
+            [36m>[39m
+              [0mMember[0m
+            [36m</span>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"text-button"[39m
+            [36m>[39m
+              [0mLog out[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33maria-expanded[39m=[32m"false"[39m
+              [33maria-label[39m=[32m"Toggle menu"[39m
+              [33mclass[39m=[32m"menu-button"[39m
+            [36m>[39m
+              [0m☰[0m
+            [36m</button>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</header>[39m
+      [36m<main[39m
+        [33mclass[39m=[32m"app-content"[39m
+      [36m>[39m
+        [36m<section[39m
+          [33mclass[39m=[32m"history-page"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"history-heading"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"overline"[39m
+            [36m>[39m
+              [0mYOUR EVENTBOOK JOURNEY[0m
+            [36m</span>[39m
+            [36m<h1>[39m
+              [0mMy Bookings[0m
+            [36m</h1>[39m
+            [36m<p>[39m
+              [0mYour bookings and the moments behind them.[0m
+            [36m</p>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"history-list"[39m
+          [36m>[39m
+            [36m<article[39m
+              [33mclass[39m=[32m"history-card"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"history-cover"[39m
+              [36m>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"event-cover-fallback"[39m
+                [36m>[39m
+                  [0mNo image available[0m
+                [36m</span>[39m
+              [36m</div>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"history-content"[39m
+              [36m>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"history-title-row"[39m
+                [36m>[39m
+                  [36m<div>[39m
+                    [36m<span[39m
+                      [33mclass[39m=[32m"event-category"[39m
+                    [36m>[39m
+                      [0mMusic[0m
+                    [36m</span>[39m
+                    [36m<h2>[39m
+                      [0mJazz Nights[0m
+                    [36m</h2>[39m
+                  [36m</div>[39m
+                  [36m<span[39m
+                    [33mclass[39m=[32m"history-status "[39m
+                  [36m>[39m
+                    [0mConfirmed[0m
+                  [36m</span>[39m
+                [36m</div>[39m
+                [36m<p[39m
+                  [33mclass[39m=[32m"event-meta"[39m
+                [36m>[39m
+                  [0mCity Hall[0m
+                  [0m · [0m
+                  [0m1 Mar 2027, 18:30 UTC[0m
+                [36m</p>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"history-facts"[39m
+                [36m>[39m
+                  [36m<span>[39m
+                    [0mReference #[0m
+                    [0m501[0m
+                  [36m</span>[39m
+                  [36m<span>[39m
+                    [0m2[0m
+                    [0m [0m
+                    [0mtickets[0m
+                  [36m</span>[39m
+                  [36m<span>[39m
+                    [0mUnit price [0m
+                    [0m₹1,499.00[0m
+                  [36m</span>[39m
+                  [36m<strong>[39m
+                    [0mTotal [0m
+                    [0m₹2,998.00[0m
+                  [36m</strong>[39m
+                [36m</div>[39m
+                [36m<p[39m
+                  [33mclass[39m=[32m"history-date"[39m
+                [36m>[39m
+                  [0mBooked [0m
+                  [0m11 Dec 2026, 12:00 UTC[0m
+                [36m</p>[39m
+                [36m<button[39m
+                  [33maria-label[39m=[32m"Cancel booking #501"[39m
+                  [33mclass[39m=[32m"history-cancel"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [0mCancel booking[0m
+                [36m</button>[39m
+              [36m</div>[39m
+            [36m</article>[39m
+          [36m</div>[39m
+        [36m</section>[39m
+      [36m</main>[39m
+      [36m<footer[39m
+        [33mclass[39m=[32m"site-footer"[39m
+      [36m>[39m
+        [36m<span>[39m
+          [0m✦ EventBook[0m
+        [36m</span>[39m
+        [36m<span>[39m
+          [0mFind your next moment.[0m
+        [36m</span>[39m
+      [36m</footer>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ Object.getElementError ../../../../../../../../home/nimesh/IncubyteAssessment/Event-Ticket-Booking-System/frontend/node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ ../../../../../../../../home/nimesh/IncubyteAssessment/Event-Ticket-Booking-System/frontend/node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ ../../../../../../../../home/nimesh/IncubyteAssessment/Event-Ticket-Booking-System/frontend/node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ ../../../../../../../../home/nimesh/IncubyteAssessment/Event-Ticket-Booking-System/frontend/node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/BookingCancellation.test.tsx:160:19
+    158|     expect(within(dialog).getByRole('button', { name: /cancelling/i })…
+    159|     await user.keyboard('{Escape}')
+    160|     expect(screen.getByRole('dialog', { name: 'Cancel booking' })).toB…
+       |                   ^
+    161|     resolveCancel(json(200, cancelledResponse()))
+    162|     await waitFor(() => expect(screen.getByText('Cancelled')).toBeInTh…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 9 passed (10)
+   Start at  00:16:07
+   Duration  2.01s (tests 72%, environment 17%, import 4%, transform 4%, setup 2%)
+

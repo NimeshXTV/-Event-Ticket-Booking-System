@@ -1,0 +1,3 @@
+customer history 200 [{"id": 12, "event": {"id": 33, "eventCode": "P12C-E2E-005357", "name": "P12C Integration Concert", "venue": "Integration Arena", "category": "Music", "startsAt": "2027-03-15T20:00:00Z", "coverImageUrl": null}, "tickets": 3, "unitPrice": 800.0, "totalPrice": 2400.0, "currency": "INR", "status": "CANCELLED", "bookedAt": "2026-12-11T19:25:07.615744Z", "cancelledAt": "2026-12-11T19:25:43.159638Z"}]
+GET /api/events/33 as customer -> 404 | as admin -> 404
+catalog search P12C -> 200 []
