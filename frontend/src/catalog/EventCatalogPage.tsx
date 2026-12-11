@@ -1,6 +1,6 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import type { FormEvent } from 'react'
-import { useQuery } from '@tanstack/react-query'
+import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { Link, useParams } from 'react-router-dom'
 import { useAuth } from '../auth/auth-state'
 import { ApiError } from '../api/client'
@@ -63,7 +63,110 @@ const formatPrice = (price: number) => new Intl.NumberFormat('en-IN', {
   style: 'currency', currency: 'INR',
 }).format(price)
 
-function EventCard({ event, observedAt }: { event: EventSummary; observedAt: number }) {
+type BookingResponse = {
+  id: number
+  eventId: number
+  tickets: number
+  totalPrice: number
+  currency: 'INR'
+  status: 'CONFIRMED'
+}
+
+function newBookingKey() {
+  const bytes = crypto.getRandomValues(new Uint8Array(16))
+  return Array.from(bytes, byte => byte.toString(16).padStart(2, '0')).join('')
+}
+
+function BookingReview({ event, onClose, onConfirmed }: {
+  event: EventSummary
+  onClose: () => void
+  onConfirmed: (booking: BookingResponse) => void
+}) {
+  const { request } = useAuth()
+  const queryClient = useQueryClient()
+  const [quantity, setQuantity] = useState('1')
+  const [error, setError] = useState('')
+  const [ambiguous, setAmbiguous] = useState(false)
+  const [pending, setPending] = useState(false)
+  const inFlight = useRef(false)
+  const key = useRef(newBookingKey())
+  const intent = useRef<number | null>(null)
+  const count = Number(quantity)
+  const valid = Number.isSafeInteger(count) && count >= 1 && count <= event.availableSeats
+
+  const changeQuantity = (value: string) => {
+    setQuantity(value)
+    setError('')
+    if (intent.current !== null) {
+      key.current = newBookingKey()
+      intent.current = null
+    }
+  }
+  const submit = async () => {
+    if (inFlight.current) return
+    if (!valid) {
+      setError(`Ticket quantity must be a whole number between 1 and ${event.availableSeats}.`)
+      return
+    }
+    if (intent.current !== count) {
+      key.current = newBookingKey()
+      intent.current = count
+    }
+    inFlight.current = true
+    setPending(true)
+    setError('')
+    try {
+      const booking = await request<BookingResponse>(`/api/events/${event.id}/book`, {
+        method: 'POST',
+        headers: { 'Idempotency-Key': key.current },
+        body: JSON.stringify({ tickets: count }),
+      })
+      onConfirmed(booking)
+      void Promise.allSettled([
+        queryClient.invalidateQueries({ queryKey: ['events'] }),
+        queryClient.invalidateQueries({ queryKey: ['bookings'] }),
+      ])
+    } catch (cause) {
+      setAmbiguous(cause instanceof ApiError && cause.status === 0)
+      setError(cause instanceof Error ? cause.message : 'Could not complete booking.')
+    } finally {
+      inFlight.current = false
+      setPending(false)
+    }
+  }
+
+  return <div className="booking-backdrop" role="presentation">
+    <div className="booking-dialog" role="dialog" aria-modal="true" aria-labelledby="booking-review-title"
+      onKeyDown={keyEvent => { if (keyEvent.key === 'Escape' && !pending) onClose() }}>
+      <span className="overline">YOUR TICKETS</span>
+      <h2 id="booking-review-title">Review booking</h2>
+      <p className="booking-event-name">{event.name}</p>
+      <label className="booking-quantity">Ticket quantity
+        <input autoFocus type="number" min="1" max={event.availableSeats} step="1" value={quantity}
+          disabled={pending || ambiguous} onChange={changeEvent => changeQuantity(changeEvent.target.value)} />
+      </label>
+      <div className="booking-total"><span>Estimated total</span><strong>{valid ? formatPrice(event.ticketPrice * count) : '—'}</strong></div>
+      <p className="booking-note">Final price and availability are confirmed by the server.</p>
+      {error && <p className="catalog-validation" role="alert">{error}</p>}
+      {ambiguous && <p className="booking-note">The server may have completed this booking. Retry this request with the same key to check its result.</p>}
+      <div className="booking-actions">
+        <button type="button" className="catalog-clear" disabled={pending} onClick={onClose}>Cancel</button>
+        <button type="button" className="event-book-button" disabled={pending} onClick={() => void submit()}>
+          {pending ? 'Confirming booking…' : ambiguous ? 'Retry booking' : 'Confirm booking'}
+        </button>
+      </div>
+    </div>
+  </div>
+}
+
+function BookingConfirmation({ booking }: { booking: BookingResponse }) {
+  return <div className="booking-confirmation" role="status">
+    <strong>Booking confirmed</strong>
+    <span>Reference #{booking.id} · {booking.tickets} tickets · {formatPrice(booking.totalPrice)}</span>
+  </div>
+}
+
+function EventCard({ event, observedAt, onBook }: { event: EventSummary; observedAt: number; onBook: (event: EventSummary) => void }) {
   const soldOut = event.availableSeats === 0
   const started = Date.parse(event.startsAt) <= observedAt
   return <article className="event-card">
@@ -80,8 +183,8 @@ function EventCard({ event, observedAt }: { event: EventSummary; observedAt: num
       <div className="event-card-footer">
         <div><strong>{formatPrice(event.ticketPrice)}</strong>
           <span className="event-seats">{soldOut ? 'Sold out' : `${event.availableSeats} seats available`}</span></div>
-        <button type="button" className="event-book-button" disabled aria-label={`Book tickets for ${event.name}`}
-          title={soldOut ? 'Sold out' : started ? 'Event has started' : 'Booking opens in a later phase'}>
+        <button type="button" className="event-book-button" disabled={soldOut || started} onClick={() => onBook(event)} aria-label={`Book tickets for ${event.name}`}
+          title={soldOut ? 'Sold out' : started ? 'Event has started' : 'Book tickets'}>
           Book tickets
         </button>
       </div>
@@ -91,6 +194,8 @@ function EventCard({ event, observedAt }: { event: EventSummary; observedAt: num
 
 export function EventCatalogPage() {
   const { request } = useAuth()
+  const [reviewEvent, setReviewEvent] = useState<EventSummary | null>(null)
+  const [confirmation, setConfirmation] = useState<BookingResponse | null>(null)
   const [page, setPage] = useState(0)
   const [sort, setSort] = useState('startsAt:asc')
   const [draft, setDraft] = useState<SearchFilters>(emptyFilters)
@@ -138,6 +243,9 @@ export function EventCatalogPage() {
   })
 
   return <section className="catalog-page">
+    {confirmation && <BookingConfirmation booking={confirmation} />}
+    {reviewEvent && <BookingReview event={reviewEvent} onClose={() => setReviewEvent(null)}
+      onConfirmed={booking => { setReviewEvent(null); setConfirmation(booking) }} />}
     <div className="catalog-heading">
       <div><span className="overline">EXPLORE EVENTBOOK</span><h1>Upcoming events</h1>
         <p>Find your next moment, all in one place.</p></div>
@@ -170,7 +278,7 @@ export function EventCatalogPage() {
     {catalog.isSuccess && <>
       {catalog.data.content.length === 0
         ? <p className="catalog-state">{searching ? 'No events match your filters.' : 'No upcoming events right now.'}</p>
-        : <div className="event-grid">{catalog.data.content.map(event => <EventCard key={event.id} event={event} observedAt={catalog.dataUpdatedAt} />)}</div>}
+        : <div className="event-grid">{catalog.data.content.map(event => <EventCard key={event.id} event={event} observedAt={catalog.dataUpdatedAt} onBook={selected => { setConfirmation(null); setReviewEvent(selected) }} />)}</div>}
       {catalog.data.totalPages > 1 && <nav className="catalog-pagination" aria-label="Event pages">
         <button type="button" className="catalog-control" disabled={!catalog.data.hasPrevious}
           onClick={() => setPage(current => current - 1)}>Previous</button>
@@ -185,11 +293,16 @@ export function EventCatalogPage() {
 export function EventDetailPage() {
   const { id } = useParams()
   const { request } = useAuth()
+  const [reviewEvent, setReviewEvent] = useState<EventSummary | null>(null)
+  const [confirmation, setConfirmation] = useState<BookingResponse | null>(null)
   const details = useQuery({
     queryKey: ['events', 'detail', id],
     queryFn: () => request<EventSummary>(`/api/events/${id}`),
   })
   return <section className="event-detail-page">
+    {confirmation && <BookingConfirmation booking={confirmation} />}
+    {reviewEvent && <BookingReview event={reviewEvent} onClose={() => setReviewEvent(null)}
+      onConfirmed={booking => { setReviewEvent(null); setConfirmation(booking) }} />}
     <Link className="event-back" to="/events">← Back to events</Link>
     {details.isPending && <p className="catalog-state" role="status">Loading event details…</p>}
     {details.isError && <div className="catalog-state" role="alert">
@@ -209,9 +322,10 @@ export function EventDetailPage() {
         <p className="event-meta">{details.data.venue}</p>
         <strong className="event-detail-price">{formatPrice(details.data.ticketPrice)}</strong>
         <p className="event-seats">{details.data.availableSeats === 0 ? 'Sold out' : `${details.data.availableSeats} seats available`}</p>
-        <button type="button" className="event-book-button" disabled
+        <button type="button" className="event-book-button" disabled={details.data.availableSeats === 0 || Date.parse(details.data.startsAt) <= details.dataUpdatedAt}
+          onClick={() => { setConfirmation(null); setReviewEvent(details.data) }}
           title={details.data.availableSeats === 0 ? 'Sold out'
-            : Date.parse(details.data.startsAt) <= details.dataUpdatedAt ? 'Event has started' : 'Booking opens in a later phase'}>
+            : Date.parse(details.data.startsAt) <= details.dataUpdatedAt ? 'Event has started' : 'Book tickets'}>
           Book tickets
         </button>
       </div>
