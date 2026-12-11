@@ -58,7 +58,7 @@ function validate(values: EventFormValues, withCapacity: boolean): EventFormErro
 }
 
 function Field({ id, label, value, error, onChange, ...input }: {
-  id: keyof EventFormValues; label: string; value: string; error?: string; onChange: (value: string) => void
+  id: string; label: string; value: string; error?: string; onChange: (value: string) => void
   type?: string; inputMode?: 'decimal' | 'numeric' | 'url'; autoFocus?: boolean
 }) {
   const inputId = `admin-event-${id}`
@@ -70,15 +70,16 @@ function Field({ id, label, value, error, onChange, ...input }: {
   </div>
 }
 
-type FormMode = { kind: 'create' } | { kind: 'edit'; event: AdminEvent }
+type FormMode = { kind: 'create' } | { kind: 'edit'; event: AdminEvent } | { kind: 'seats'; event: AdminEvent }
+type EventFormMode = Exclude<FormMode, { kind: 'seats' }>
 
-const initialValues = (mode: FormMode): EventFormValues => mode.kind === 'create' ? emptyForm : {
+const initialValues = (mode: EventFormMode): EventFormValues => mode.kind === 'create' ? emptyForm : {
   eventCode: mode.event.eventCode, name: mode.event.name, venue: mode.event.venue, category: mode.event.category,
   startsAt: toLocal(mode.event.startsAt), ticketPrice: mode.event.ticketPrice.toFixed(2), totalCapacity: '',
   coverImageUrl: mode.event.coverImageUrl ?? '',
 }
 
-function EventForm({ mode, onClose, onSaved }: { mode: FormMode; onClose: () => void; onSaved: (event: AdminEvent) => void }) {
+function EventForm({ mode, onClose, onSaved }: { mode: EventFormMode; onClose: () => void; onSaved: (event: AdminEvent) => void }) {
   const { request } = useAuth()
   const [initial] = useState(() => initialValues(mode))
   const [values, setValues] = useState(initial)
@@ -139,6 +140,53 @@ function EventForm({ mode, onClose, onSaved }: { mode: FormMode; onClose: () => 
   </form>
 }
 
+function AddSeatsForm({ event, onClose, onAdded }: {
+  event: AdminEvent; onClose: () => void; onAdded: (event: AdminEvent, seats: number) => void
+}) {
+  const { request } = useAuth()
+  const [seats, setSeats] = useState('')
+  const [error, setError] = useState('')
+  const [serverError, setServerError] = useState('')
+  const [pending, setPending] = useState(false)
+  const inFlight = useRef(false)
+
+  const submit = async (submitEvent: FormEvent) => {
+    submitEvent.preventDefault()
+    if (inFlight.current) return
+    const value = seats.trim()
+    if (!/^\d+$/.test(value) || Number(value) < 1 || Number(value) > MAX_CAPACITY) {
+      setError(`Enter a whole number of seats from 1 to ${MAX_CAPACITY}.`)
+      return
+    }
+    setError('')
+    inFlight.current = true
+    setPending(true)
+    setServerError('')
+    try {
+      const updated = await request<AdminEvent>(`/api/events/${event.id}/add-seats`, {
+        method: 'POST', body: JSON.stringify({ seats: Number(value) }),
+      })
+      onAdded(updated, Number(value))
+    } catch (cause) {
+      setServerError(cause instanceof Error ? cause.message : 'Could not add seats.')
+    } finally {
+      inFlight.current = false
+      setPending(false)
+    }
+  }
+
+  return <form className="admin-form" onSubmit={submit} noValidate aria-labelledby="admin-seats-title">
+    <h2 id="admin-seats-title">Add seats to {event.eventCode}</h2>
+    <p className="form-hint">Currently {event.availableSeats} of {event.totalCapacity} seats available.</p>
+    {serverError && <p className="form-alert" role="alert">{serverError}</p>}
+    <Field id="admin-seats" label="Seats to add" inputMode="numeric" value={seats} error={error} onChange={setSeats} autoFocus />
+    <div className="booking-actions">
+      <button type="button" className="catalog-clear" onClick={onClose}>Cancel</button>
+      <button type="submit" className="event-book-button" disabled={pending}>{pending ? 'Adding…' : 'Add seats'}</button>
+    </div>
+  </form>
+}
+
 export function AdminEventsPage() {
   const { request } = useAuth()
   const queryClient = useQueryClient()
@@ -158,6 +206,11 @@ export function AdminEventsPage() {
     setAnnouncement(`Event ${event.eventCode} ${verb}.`)
     void queryClient.invalidateQueries({ queryKey: ['events'] })
   }
+  const seatsAdded = (event: AdminEvent, seats: number) => {
+    closeForm()
+    setAnnouncement(`Added ${seats} ${seats === 1 ? 'seat' : 'seats'} to ${event.eventCode}. Now ${event.availableSeats} of ${event.totalCapacity} seats available.`)
+    void queryClient.invalidateQueries({ queryKey: ['events'] })
+  }
 
   return <section className="admin-page">
     <div aria-live="polite">{announcement && <p className="booking-confirmation">{announcement}</p>}</div>
@@ -166,7 +219,8 @@ export function AdminEventsPage() {
         <p>Create and maintain the upcoming events customers can book.</p></div>
       <button ref={newButton} type="button" className="event-book-button" onClick={click => openForm({ kind: 'create' }, click.currentTarget)}>New event</button>
     </div>
-    {form && <EventForm key={form.kind === 'edit' ? `edit-${form.event.id}` : 'create'} mode={form} onClose={closeForm} onSaved={saved} />}
+    {form?.kind === 'seats' && <AddSeatsForm key={`seats-${form.event.id}`} event={form.event} onClose={closeForm} onAdded={seatsAdded} />}
+    {form && form.kind !== 'seats' && <EventForm key={form.kind === 'edit' ? `edit-${form.event.id}` : 'create'} mode={form} onClose={closeForm} onSaved={saved} />}
     {events.isPending && <p className="catalog-state" role="status">Loading events…</p>}
     {events.isError && <div className="catalog-state" role="alert">
       <p>{events.error instanceof Error ? events.error.message : 'Could not load events.'}</p>
@@ -183,7 +237,9 @@ export function AdminEventsPage() {
             <div className="admin-event-facts"><strong>{price(event.ticketPrice)}</strong>
               <span>{event.availableSeats} of {event.totalCapacity} seats available</span>
               <button type="button" className="catalog-control" aria-label={`Edit ${event.eventCode}`}
-                onClick={click => openForm({ kind: 'edit', event }, click.currentTarget)}>Edit</button></div>
+                onClick={click => openForm({ kind: 'edit', event }, click.currentTarget)}>Edit</button>
+              <button type="button" className="catalog-control" aria-label={`Add seats to ${event.eventCode}`}
+                onClick={click => openForm({ kind: 'seats', event }, click.currentTarget)}>Add seats</button></div>
           </article>)}</div>
         <div className="catalog-pagination">
           <button type="button" className="catalog-control" disabled={!events.data.hasPrevious} onClick={() => setPage(page - 1)}>Previous page</button>
