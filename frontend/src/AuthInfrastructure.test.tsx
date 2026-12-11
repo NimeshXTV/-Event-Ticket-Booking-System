@@ -1,15 +1,16 @@
 import { afterEach, expect, test, vi } from 'vitest'
-import { render, screen, waitFor } from '@testing-library/react'
+import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
-import { AuthProvider, useAuth } from './auth/AuthContext'
+import { AuthProvider } from './auth/AuthContext'
+import { useAuth } from './auth/auth-state'
 
 const token = `${btoa('{}')}.${btoa(JSON.stringify({ sub: '42', role: 'USER', exp: Math.floor(Date.now() / 1000) + 1800 }))}.signature`
 const json = (status: number, body: unknown) => new Response(JSON.stringify(body), {
   status, headers: { 'Content-Type': status >= 400 ? 'application/problem+json' : 'application/json' },
 })
 
-afterEach(() => vi.unstubAllGlobals())
+afterEach(() => { cleanup(); vi.unstubAllGlobals(); vi.useRealTimers() })
 
 function Probe({ cache }: { cache: QueryClient }) {
   const auth = useAuth() as ReturnType<typeof useAuth> & { notice?: string }
@@ -42,5 +43,33 @@ test('attaches the bearer token, clears private cache, and explains an expired s
   expect((options.headers as Headers).get('Authorization')).toBe(`Bearer ${token}`)
   await waitFor(() => expect(screen.getByTestId('identity')).toHaveTextContent('guest'))
   expect(cache.getQueryData(['my-bookings'])).toBeUndefined()
+  expect(screen.getByTestId('notice')).toHaveTextContent(/session expired/i)
+})
+
+test('logout clears user-specific query data', async () => {
+  const user = userEvent.setup()
+  const cache = new QueryClient()
+  vi.stubGlobal('fetch', vi.fn().mockResolvedValue(json(200, { accessToken: token, tokenType: 'Bearer', expiresIn: 1800 })))
+  render(<QueryClientProvider client={cache}><AuthProvider><Probe cache={cache} /></AuthProvider></QueryClientProvider>)
+  await user.click(screen.getByRole('button', { name: 'Sign in' }))
+  await waitFor(() => expect(screen.getByTestId('identity')).toHaveTextContent('42'))
+  await user.click(screen.getByRole('button', { name: 'Seed cache' }))
+  await user.click(screen.getByRole('button', { name: 'Log out' }))
+  expect(cache.getQueryData(['my-bookings'])).toBeUndefined()
+  expect(screen.getByTestId('identity')).toHaveTextContent('guest')
+})
+
+test('token expiration ends the session at the JWT exp time', async () => {
+  const now = Date.now()
+  vi.useFakeTimers()
+  vi.setSystemTime(now)
+  const shortToken = `${btoa('{}')}.${btoa(JSON.stringify({ sub: '42', role: 'USER', exp: Math.floor(now / 1000) + 2 }))}.signature`
+  vi.stubGlobal('fetch', vi.fn().mockResolvedValue(json(200, { accessToken: shortToken, tokenType: 'Bearer', expiresIn: 2 })))
+  const cache = new QueryClient()
+  render(<QueryClientProvider client={cache}><AuthProvider><Probe cache={cache} /></AuthProvider></QueryClientProvider>)
+  await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Sign in' })) })
+  expect(screen.getByTestId('identity')).toHaveTextContent('42')
+  act(() => vi.advanceTimersByTime(2000))
+  expect(screen.getByTestId('identity')).toHaveTextContent('guest')
   expect(screen.getByTestId('notice')).toHaveTextContent(/session expired/i)
 })

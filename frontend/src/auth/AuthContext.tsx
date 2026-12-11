@@ -1,22 +1,11 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import type { ReactNode } from 'react'
 import { useQueryClient } from '@tanstack/react-query'
 import { apiRequest } from '../api/client'
+import { AuthContext } from './auth-state'
+import type { AuthState, Identity, RegistrationResponse } from './auth-state'
 
-export type Role = 'USER' | 'ADMIN'
-type Identity = { id: string; role: Role; expiresAt: number }
 type LoginResponse = { accessToken: string; tokenType: string; expiresIn: number }
-export type RegistrationRequest = { name: string; email: string; password: string }
-type RegistrationResponse = { id: number; name: string; email: string; role: Role; createdAt: string }
-type AuthState = {
-  identity: Identity | null
-  notice: string
-  login: (email: string, password: string) => Promise<Role>
-  register: (request: RegistrationRequest) => Promise<RegistrationResponse>
-  logout: () => void
-  request: <T>(path: string, init?: RequestInit) => Promise<T>
-}
-const AuthContext = createContext<AuthState | null>(null)
 
 function decodeIdentity(token: string): Identity {
   try {
@@ -66,10 +55,4 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     request: (path, init) => apiRequest(path, init, { token: () => session?.token ?? null, expired: expire }),
   }), [session, notice, logout, expire, queryClient])
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>
-}
-
-export function useAuth() {
-  const context = useContext(AuthContext)
-  if (!context) throw new Error('AuthProvider is required')
-  return context
 }

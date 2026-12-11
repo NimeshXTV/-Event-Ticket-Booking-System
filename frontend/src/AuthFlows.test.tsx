@@ -57,4 +57,40 @@ describe('registration', () => {
     expect(await screen.findByRole('alert')).toHaveTextContent('Email is already registered')
     expect(screen.getByLabelText(/^email$/i)).toHaveValue('nimesh@example.com')
   })
+
+  test('shows backend validation errors and rejects passwords beyond the BCrypt byte limit', async () => {
+    const user = userEvent.setup()
+    const fetchMock = vi.fn().mockResolvedValue(response(400, {
+      status: 400, title: 'Bad Request', detail: 'Registration input is invalid',
+    }))
+    vi.stubGlobal('fetch', fetchMock)
+    render(<App />)
+    await user.type(screen.getByLabelText(/^name$/i), 'Nimesh')
+    await user.type(screen.getByLabelText(/^email$/i), 'nimesh@example.com')
+    await user.type(screen.getByLabelText(/^password$/i), 'é'.repeat(40))
+    await user.click(screen.getByRole('button', { name: /create account/i }))
+    expect(await screen.findByText(/72 UTF-8 bytes/i)).toBeInTheDocument()
+    expect(fetchMock).not.toHaveBeenCalled()
+    await user.clear(screen.getByLabelText(/^password$/i))
+    await user.type(screen.getByLabelText(/^password$/i), 'securePass123')
+    await user.click(screen.getByRole('button', { name: /create account/i }))
+    expect(await screen.findByRole('alert')).toHaveTextContent('Registration input is invalid')
+  })
+
+  test('prevents a second registration submission while the first is pending', async () => {
+    const user = userEvent.setup()
+    let resolve!: (value: Response) => void
+    const fetchMock = vi.fn().mockImplementation(() => new Promise<Response>(done => { resolve = done }))
+    vi.stubGlobal('fetch', fetchMock)
+    render(<App />)
+    await user.type(screen.getByLabelText(/^name$/i), 'Nimesh')
+    await user.type(screen.getByLabelText(/^email$/i), 'nimesh@example.com')
+    await user.type(screen.getByLabelText(/^password$/i), 'securePass123')
+    await user.click(screen.getByRole('button', { name: /create account/i }))
+    expect(await screen.findByRole('button', { name: /creating account/i })).toBeDisabled()
+    await user.click(screen.getByRole('button', { name: /creating account/i }))
+    expect(fetchMock).toHaveBeenCalledTimes(1)
+    resolve(response(201, { id: 7, name: 'Nimesh', email: 'nimesh@example.com', role: 'USER', createdAt: '2026-12-11T00:00:00Z' }))
+    await screen.findByRole('heading', { name: /welcome back/i })
+  })
 })

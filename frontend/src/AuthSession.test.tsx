@@ -52,6 +52,14 @@ describe('authentication and routes', () => {
     expect(screen.getByRole('link', { name: 'Admin' })).toBeInTheDocument()
   })
 
+  test('redirects a USER who directly opens the admin route', async () => {
+    await signIn('USER')
+    window.history.pushState({}, '', '/admin')
+    window.dispatchEvent(new PopStateEvent('popstate'))
+    await waitFor(() => expect(window.location.pathname).toBe('/app'))
+    expect(screen.queryByRole('link', { name: 'Admin' })).not.toBeInTheDocument()
+  })
+
   test('shows invalid credentials from ProblemDetail', async () => {
     const user = userEvent.setup()
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue(json(401, {

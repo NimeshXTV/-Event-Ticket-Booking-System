@@ -5,8 +5,8 @@ import { useForm } from 'react-hook-form'
 import { ApiError } from '../api/client'
 import { Button } from '../components/Button'
 import { FormField } from '../components/FormField'
-import { useAuth } from './AuthContext'
-import type { RegistrationRequest } from './AuthContext'
+import { useAuth } from './auth-state'
+import type { RegistrationRequest } from './auth-state'
 
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 const passwordBytes = (value: string) => new TextEncoder().encode(value).length
