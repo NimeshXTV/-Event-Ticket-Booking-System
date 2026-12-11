@@ -6,6 +6,7 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.context.annotation.Import;
 import org.springframework.http.MediaType;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.security.oauth2.jose.jws.MacAlgorithm;
 import org.springframework.security.oauth2.jwt.JwsHeader;
@@ -26,6 +27,7 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.TimeUnit;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
@@ -47,7 +49,7 @@ class BookingAcceptanceTest {
 
         mvc.perform(post("/api/events/{id}/book", event).header("Authorization", bearer(owner))
                         .contentType(MediaType.APPLICATION_JSON)
-                        .content("{\"tickets\":2,\"userId\":" + other + "}"))
+                        .content("{\"tickets\":2,\"userId\":" + other + ",\"unitPrice\":0}"))
                 .andExpect(status().isCreated())
                 .andExpect(jsonPath("$.id").isNumber())
                 .andExpect(jsonPath("$.userId").value(owner))
@@ -67,8 +69,18 @@ class BookingAcceptanceTest {
                 .isEqualByComparingTo("251.00");
         assertThat(jdbc.queryForObject("select count(*) from notification_outbox where booking_id = "
                 + "(select id from bookings where event_id = ?) and notification_type = 'BOOKING_CONFIRMED' "
-                + "and status = 'PENDING' and attempt_count = 0 and payload->>'tickets' = '2'", Long.class, event))
+                + "and status = 'PENDING' and attempt_count = 0 and payload->>'tickets' = '2' "
+                + "and next_attempt_at is not null and created_at is not null and lease_owner is null "
+                + "and lease_expires_at is null and claim_token is null and sent_at is null", Long.class, event))
                 .isEqualTo(1L);
+        long bookingId = jdbc.queryForObject("select id from bookings where event_id = ?", Long.class, event);
+        OffsetDateTime now = OffsetDateTime.now(ZoneOffset.UTC);
+        assertThatThrownBy(() -> jdbc.update("""
+                insert into notification_outbox
+                    (booking_id, notification_type, payload, status, attempt_count, next_attempt_at, created_at)
+                values (?, 'BOOKING_CONFIRMED', '{}'::jsonb, 'PENDING', 0, ?, ?)
+                """, bookingId, now, now))
+                .isInstanceOf(DataIntegrityViolationException.class);
 
         mvc.perform(post("/api/events/{id}/book", event).header("Authorization", bearer(owner))
                         .contentType(MediaType.APPLICATION_JSON).content("{\"tickets\":1}"))
@@ -101,6 +113,7 @@ class BookingAcceptanceTest {
         assertThat(count("notification_outbox", event)).isZero();
 
         for (long unavailable : new long[]{
+                event(Instant.now(), "50.00", 2, false),
                 event(Instant.now().minusSeconds(1), "50.00", 2, false),
                 event(Instant.now().plusSeconds(86400), "50.00", 2, true),
                 Long.MAX_VALUE}) {
@@ -241,6 +254,59 @@ class BookingAcceptanceTest {
         assertThat(seats(event)).isEqualTo(5);
         assertThat(count("bookings", event)).isZero();
         assertThat(count("notification_outbox", event)).isZero();
+    }
+
+    @Test
+    void outboxDatabaseFailureRollsBackBookingAndSeatDeduction() {
+        long owner = user();
+        long event = event(Instant.now().plusSeconds(86400), "10.00", 4, false);
+        jdbc.execute("alter table notification_outbox add constraint reject_pending_for_test "
+                + "check (status <> 'PENDING') not valid");
+        try {
+            assertThatThrownBy(() -> mvc.perform(post("/api/events/{id}/book", event)
+                            .header("Authorization", bearer(owner))
+                            .contentType(MediaType.APPLICATION_JSON).content("{\"tickets\":2}")))
+                    .hasCauseInstanceOf(DataIntegrityViolationException.class);
+        } finally {
+            jdbc.execute("alter table notification_outbox drop constraint reject_pending_for_test");
+        }
+        assertThat(seats(event)).isEqualTo(4);
+        assertThat(count("bookings", event)).isZero();
+        assertThat(count("notification_outbox", event)).isZero();
+    }
+
+    @Test
+    void bookingPriceSnapshotSurvivesLaterEventPriceChange() throws Exception {
+        long owner = user();
+        long admin = user();
+        long event = event(Instant.now().plusSeconds(86400), "125.50", 4, false);
+        assertThat(bookStatus(event, owner, 2)).isEqualTo(201);
+        Instant startsAt = jdbc.queryForObject("select starts_at from events where id = ?",
+                OffsetDateTime.class, event).toInstant();
+        mvc.perform(put("/api/events/{id}", event)
+                        .header("Authorization", bearer(admin, "ADMIN"))
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(update(event, "City Hall", startsAt, "200.00")))
+                .andExpect(status().isOk());
+        assertThat(bookStatus(event, owner, 1)).isEqualTo(201);
+        var prices = jdbc.queryForList("select unit_price from bookings where event_id = ? order by id",
+                BigDecimal.class, event);
+        assertThat(prices).containsExactly(new BigDecimal("125.50"), new BigDecimal("200.00"));
+        assertThat(jdbc.queryForList("select total_price from bookings where event_id = ? order by id",
+                BigDecimal.class, event))
+                .containsExactly(new BigDecimal("251.00"), new BigDecimal("200.00"));
+    }
+
+    @Test
+    void maximumSupportedPriceAndQuantityFitBookingMonetaryPrecision() throws Exception {
+        long owner = user();
+        long event = event(Instant.now().plusSeconds(86400), "9999999999.99", Integer.MAX_VALUE, false);
+        assertThat(bookStatus(event, owner, Integer.MAX_VALUE)).isEqualTo(201);
+        assertThat(seats(event)).isZero();
+        BigDecimal expected = new BigDecimal("9999999999.99")
+                .multiply(BigDecimal.valueOf(Integer.MAX_VALUE));
+        assertThat(jdbc.queryForObject("select total_price from bookings where event_id = ?",
+                BigDecimal.class, event)).isEqualByComparingTo(expected);
     }
 
     private List<Integer> race(Callable<Integer> first, Callable<Integer> second) throws Exception {
