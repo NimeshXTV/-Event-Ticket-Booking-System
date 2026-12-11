@@ -74,6 +74,66 @@ async function submitReview(user: ReturnType<typeof userEvent.setup>, quantity =
 }
 
 describe('booking eligibility and review', () => {
+  test('keeps keyboard focus inside the review dialog in both directions and starts on quantity', async () => {
+    const fetchMock = vi.fn().mockResolvedValueOnce(login()).mockResolvedValueOnce(json(200, event()))
+    const user = await openDetails(fetchMock)
+    const dialog = await openReview(user)
+    const quantity = within(dialog).getByRole('spinbutton', { name: /ticket quantity/i })
+    const cancel = within(dialog).getByRole('button', { name: 'Cancel' })
+    const confirm = within(dialog).getByRole('button', { name: 'Confirm booking' })
+    expect(quantity).toHaveFocus()
+    await user.tab()
+    expect(cancel).toHaveFocus()
+    await user.tab()
+    expect(confirm).toHaveFocus()
+    await user.tab()
+    expect(quantity).toHaveFocus()
+    await user.tab({ shift: true })
+    expect(confirm).toHaveFocus()
+    await user.tab({ shift: true })
+    expect(cancel).toHaveFocus()
+    await user.tab({ shift: true })
+    expect(quantity).toHaveFocus()
+  })
+
+  test('returns focus to the detail booking button after Cancel or Escape', async () => {
+    const fetchMock = vi.fn().mockResolvedValueOnce(login()).mockResolvedValueOnce(json(200, event()))
+    const user = await openDetails(fetchMock)
+    const trigger = screen.getByRole('button', { name: 'Book tickets' })
+    let dialog = await openReview(user)
+    await user.click(within(dialog).getByRole('button', { name: 'Cancel' }))
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+    expect(trigger).toHaveFocus()
+    dialog = await openReview(user)
+    await user.keyboard('{Escape}')
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+    expect(trigger).toHaveFocus()
+  })
+
+  test('returns focus to the catalog card booking button after dismissal', async () => {
+    const fetchMock = vi.fn().mockResolvedValueOnce(login()).mockResolvedValueOnce(json(200, page([event()])))
+    const user = await signIn(fetchMock)
+    await user.click(screen.getByRole('link', { name: 'Discover' }))
+    const trigger = await screen.findByRole('button', { name: 'Book tickets for Jazz Nights' })
+    await user.click(trigger)
+    const dialog = await screen.findByRole('dialog', { name: 'Review booking' })
+    await user.click(within(dialog).getByRole('button', { name: 'Cancel' }))
+    expect(trigger).toHaveFocus()
+  })
+
+  test('keeps focus in the dialog while booking controls are disabled during submission', async () => {
+    let resolveBooking!: (value: Response) => void
+    const fetchMock = vi.fn().mockResolvedValueOnce(login()).mockResolvedValueOnce(json(200, event()))
+      .mockImplementationOnce(() => new Promise<Response>(resolve => { resolveBooking = resolve }))
+      .mockResolvedValue(json(200, event({ availableSeats: 10 })))
+    const user = await openDetails(fetchMock)
+    const dialog = await submitReview(user)
+    await user.tab()
+    expect(dialog.contains(document.activeElement)).toBe(true)
+    resolveBooking(json(201, booking()))
+    expect(await screen.findByText(/booking confirmed/i)).toBeInTheDocument()
+  })
+
   test('enables eligible upcoming catalog cards while sold-out and started cards stay disabled', async () => {
     const fetchMock = vi.fn().mockResolvedValueOnce(login()).mockResolvedValueOnce(json(200, page([
       event(), event({ id: 18, name: 'Sold Out Show', availableSeats: 0 }),
