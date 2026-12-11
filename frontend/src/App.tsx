@@ -44,13 +44,13 @@ function Landing() {
   return <>
     <section className="landing-hero"><div className="landing-copy"><span className="eyebrow">WELCOME TO EVENTBOOK</span>
       <h1>The best moments start here.</h1>
-      <p>A home for experiences worth showing up for. Event discovery opens in the next phase.</p>
-      <Link className="hero-link" to="/events">Explore what is next <span aria-hidden="true">↗</span></Link>
+      <p>A home for experiences worth showing up for. Discover upcoming events, book seats and manage your bookings.</p>
+      <Link className="hero-link" to="/events">Browse upcoming events <span aria-hidden="true">↗</span></Link>
     </div><div className="hero-art" aria-hidden="true"><div className="art-circle art-one"/><div className="art-circle art-two"/><span>✳</span></div></section>
-    <section className="roadmap"><div><span className="overline">A LOOK AHEAD</span><h2>More to experience</h2></div>
-      <div className="roadmap-grid"><article><span className="card-icon">✦</span><h3>Discover events</h3><p>Find experiences that make the calendar feel exciting.</p><span className="coming-label">COMING NEXT</span></article>
-        <article><span className="card-icon">◇</span><h3>My Bookings</h3><p>All your memorable moments, together in one place.</p><span className="coming-label">COMING LATER</span></article>
-        <article><span className="card-icon">✳</span><h3>Seamless booking</h3><p>From discovery to confirmed seat in a few steps.</p><span className="coming-label">COMING LATER</span></article></div>
+    <section className="roadmap"><div><span className="overline">WHAT YOU CAN DO</span><h2>More to experience</h2></div>
+      <div className="roadmap-grid"><article><span className="card-icon">✦</span><h3>Discover events</h3><p>Find experiences that make the calendar feel exciting.</p><Link className="coming-label" to="/events">Find an event</Link></article>
+        <article><span className="card-icon">◇</span><h3>My Bookings</h3><p>All your memorable moments, together in one place.</p><Link className="coming-label" to="/bookings">View my bookings</Link></article>
+        <article><span className="card-icon">✳</span><h3>Seamless booking</h3><p>From discovery to confirmed seat in a few steps.</p></article></div>
     </section>
   </>
 }
