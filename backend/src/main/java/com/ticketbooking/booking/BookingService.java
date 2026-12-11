@@ -46,6 +46,10 @@ class BookingService {
     @Transactional
     BookingResponse book(long eventId, int tickets, String principalSubject) {
         long userId = userId(principalSubject);
+        return createBooking(eventId, tickets, userId);
+    }
+
+    private BookingResponse createBooking(long eventId, int tickets, long userId) {
         EventBookingSnapshot snapshot = events.reserve(eventId, tickets);
         Booking booking = bookings.saveAndFlush(new Booking(userId, snapshot.eventId(), tickets,
                 snapshot.unitPrice(), snapshot.currency(), clock.instant()));
@@ -74,7 +78,7 @@ class BookingService {
             return previous.get();
         }
 
-        BookingResponse booking = book(eventId, tickets, principalSubject);
+        BookingResponse booking = createBooking(eventId, tickets, userId);
         String payload = json.writeValueAsString(booking);
         var response = new BookingIdempotencyStore.SavedResponse(fingerprint, HttpStatus.CREATED.value(), payload);
         idempotency.save(userId, key, fingerprint, response, now, now.plus(expiration));
