@@ -144,7 +144,9 @@ class EventService {
                 request.category().trim(), request.startsAt(), request.ticketPrice(),
                 request.totalCapacity(), request.coverImageUrl(), now);
         try {
-            return EventResponse.from(events.saveAndFlush(event));
+            EventResponse response = EventResponse.from(events.saveAndFlush(event));
+            catalogCache.invalidateAfterCommit();
+            return response;
         } catch (DataIntegrityViolationException conflict) {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "Event code already exists");
         }
@@ -164,7 +166,9 @@ class EventService {
                 request.category().trim(), request.startsAt(), request.ticketPrice(),
                 request.coverImageUrl(), now);
         try {
-            return EventResponse.from(events.saveAndFlush(event));
+            EventResponse response = EventResponse.from(events.saveAndFlush(event));
+            catalogCache.invalidateAfterCommit();
+            return response;
         } catch (DataIntegrityViolationException conflict) {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "Event code already exists");
         }
@@ -178,7 +182,9 @@ class EventService {
         } catch (ArithmeticException overflow) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Seat capacity exceeds supported limit");
         }
-        return EventResponse.from(events.saveAndFlush(event));
+        EventResponse response = EventResponse.from(events.saveAndFlush(event));
+        catalogCache.invalidateAfterCommit();
+        return response;
     }
 
     @Transactional
@@ -190,6 +196,7 @@ class EventService {
         }
         event.softDelete(clock.instant());
         events.saveAndFlush(event);
+        catalogCache.invalidateAfterCommit();
     }
 
     private Event active(long id) {

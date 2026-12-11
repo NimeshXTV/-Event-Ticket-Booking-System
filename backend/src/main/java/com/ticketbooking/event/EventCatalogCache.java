@@ -5,6 +5,8 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.stereotype.Component;
+import org.springframework.transaction.support.TransactionSynchronization;
+import org.springframework.transaction.support.TransactionSynchronizationManager;
 import tools.jackson.databind.ObjectMapper;
 
 import java.time.Clock;
@@ -65,6 +67,23 @@ class EventCatalogCache {
             }
         }
         return loaded.page();
+    }
+
+    void invalidateAfterCommit() {
+        if (!TransactionSynchronizationManager.isActualTransactionActive()
+                || !TransactionSynchronizationManager.isSynchronizationActive()) {
+            throw new IllegalStateException("Catalog invalidation requires an active transaction");
+        }
+        TransactionSynchronizationManager.registerSynchronization(new TransactionSynchronization() {
+            @Override
+            public void afterCommit() {
+                try {
+                    redis.opsForValue().increment(GENERATION_KEY);
+                } catch (RuntimeException cacheFailure) {
+                    log.warn("Catalog invalidation failed; cached pages remain bounded by their TTL", cacheFailure);
+                }
+            }
+        });
     }
 
     private String readGeneration() {

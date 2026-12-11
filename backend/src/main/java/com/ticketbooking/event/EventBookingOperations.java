@@ -15,10 +15,12 @@ import java.util.stream.Collectors;
 public class EventBookingOperations {
     private final EventRepository events;
     private final Clock clock;
+    private final EventCatalogCache catalogCache;
 
-    EventBookingOperations(EventRepository events, Clock clock) {
+    EventBookingOperations(EventRepository events, Clock clock, EventCatalogCache catalogCache) {
         this.events = events;
         this.clock = clock;
+        this.catalogCache = catalogCache;
     }
 
     @Transactional(propagation = Propagation.MANDATORY)
@@ -32,6 +34,7 @@ public class EventBookingOperations {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "Not enough seats available");
         }
         event.reserveSeats(tickets, clock.instant());
+        catalogCache.invalidateAfterCommit();
         return new EventBookingSnapshot(event.id(), event.ticketPrice(), event.currency());
     }
 
@@ -59,5 +62,6 @@ public class EventBookingOperations {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "Event has started");
         }
         event.restoreSeats(tickets, clock.instant());
+        catalogCache.invalidateAfterCommit();
     }
 }
