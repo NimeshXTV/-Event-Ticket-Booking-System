@@ -1,0 +1,9 @@
+
+ RUN  v5.1.2 /home/nimesh/IncubyteAssessment/Event-Ticket-Booking-System/frontend
+
+
+ Test Files  10 passed (10)
+      Tests  85 passed (85)
+   Start at  00:18:51
+   Duration  5.77s (tests 54%, environment 29%, import 8%, setup 5%, transform 3%)
+

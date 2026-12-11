@@ -30,5 +30,6 @@ export async function apiRequest<T>(path: string, init: RequestInit = {}, sessio
     if (response.status === 401 && token) session?.expired()
     throw new ApiError(response.status, problem)
   }
+  if (response.status === 204) return undefined as T
   return response.json() as Promise<T>
 }
