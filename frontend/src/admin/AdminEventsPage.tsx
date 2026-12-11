@@ -33,23 +33,23 @@ const toInstant = (local: string) => `${local}:00Z`
 
 function validate(values: EventFormValues): EventFormErrors {
   const errors: EventFormErrors = {}
-  const text = (key: keyof EventFormValues, label: string, max?: number) => {
+  const text = (key: keyof EventFormValues, label: string, max: number) => {
     const value = values[key].trim()
     if (!value) errors[key] = `${label} is required.`
-    else if (max && value.length > max) errors[key] = `${label} must be at most ${max} characters.`
+    else if (value.length > max) errors[key] = `${label} must be at most ${max} characters.`
   }
   text('eventCode', 'Event code', 64)
-  text('name', 'Event name')
-  text('venue', 'Venue')
-  text('category', 'Category')
+  text('name', 'Event name', 200)
+  text('venue', 'Venue', 200)
+  text('category', 'Category', 80)
   if (!values.startsAt) errors.startsAt = 'Start time is required.'
   else if (!(Date.parse(toInstant(values.startsAt)) > Date.now())) errors.startsAt = 'Start time must be in the future.'
   const ticketPrice = values.ticketPrice.trim()
   if (!ticketPrice) errors.ticketPrice = 'Ticket price is required.'
-  else if (!/^\d+(\.\d{1,2})?$/.test(ticketPrice)) errors.ticketPrice = 'Enter a non-negative price with at most two decimal places.'
+  else if (!/^\d{1,10}(\.\d{1,2})?$/.test(ticketPrice)) errors.ticketPrice = 'Enter a non-negative price with at most two decimal places.'
   const capacity = values.totalCapacity.trim()
   if (!capacity) errors.totalCapacity = 'Capacity is required.'
-  else if (!/^\d+$/.test(capacity) || Number(capacity) < 1) {
+  else if (!/^\d+$/.test(capacity) || Number(capacity) < 1 || Number(capacity) > MAX_CAPACITY) {
     errors.totalCapacity = `Capacity must be a whole number from 1 to ${MAX_CAPACITY}.`
   }
   if (values.coverImageUrl.trim().length > 2048) errors.coverImageUrl = 'Cover image URL must be at most 2048 characters.'
@@ -164,7 +164,7 @@ export function AdminEventsPage() {
               <span>{event.availableSeats} of {event.totalCapacity} seats available</span></div>
           </article>)}</div>
         <div className="catalog-pagination">
-          <button type="button" className="catalog-control" disabled={!events.data.hasPrevious}>Previous page</button>
+          <button type="button" className="catalog-control" disabled={!events.data.hasPrevious} onClick={() => setPage(page - 1)}>Previous page</button>
           <span>Page {events.data.page + 1} of {Math.max(events.data.totalPages, 1)}</span>
           <button type="button" className="catalog-control" disabled={!events.data.hasNext} onClick={() => setPage(page + 1)}>Next page</button>
         </div>
