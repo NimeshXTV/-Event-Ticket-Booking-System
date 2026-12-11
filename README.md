@@ -1,6 +1,6 @@
 # Event Ticket Booking System
 
-Event Ticket Booking System for the Incubyte TDD Kata. The backend currently supports registration, login, JWT authorization, and administrator event management. Features are added on feature branches using Red-Green-Refactor.
+Event Ticket Booking System for the Incubyte TDD Kata. The backend currently supports authentication, event management and discovery, booking, and booking idempotency. Features are added on feature branches using Red-Green-Refactor.
 
 ## Local setup
 
@@ -50,7 +50,9 @@ List and search accept zero-based `page` (default `0`), `size` (default `20`, ma
 
 `POST /api/events/{id}/book` requires a USER or ADMIN bearer token and a JSON body such as `{ "tickets": 2 }`. Tickets must be a positive JSON integer. The server takes the booking owner from the token, the unit price from the persisted event, and calculates the total in INR. Success returns `201` with the confirmed booking ID, owner ID, event ID, quantity, unit and total prices, status, and timestamp. Repeated bookings by one user are allowed. Invalid quantities return `400`; missing or deleted events return `404`; started events and insufficient seats return `409`; missing authentication returns `401`. Errors use ProblemDetail.
 
-Booking, seat deduction, and a `BOOKING_CONFIRMED` notification outbox row commit in one transaction. The outbox stores a JSON payload for future delivery and no email is sent yet. Booking idempotency, cancellation, booking history, and email delivery belong to later phases.
+Pass an optional `Idempotency-Key` header to make a booking request safe to retry. The key must be nonblank and at most 128 characters. A successful first request returns `201`. A retry by the same user with the same key, event ID, and ticket quantity returns the original `201` response body without another booking, seat deduction, or outbox row. Reusing an active key for a different event or quantity returns `409` ProblemDetail. Keys are scoped to the authenticated user; omitting the header preserves ordinary repeat-booking behavior. Failed attempts do not consume keys.
+
+Keys expire after 24 hours by default. Set `BOOKING_IDEMPOTENCY_EXPIRATION` to a positive ISO-8601 duration, such as `PT12H`, to change this period. After expiry, the key can be used for a new booking. The original response is stored in PostgreSQL and replayed as it was returned, even if event metadata or price changes. Booking, seat deduction, the `BOOKING_CONFIRMED` outbox row, and the idempotency record commit in one transaction. Requests with the same user and key are serialized by a PostgreSQL transaction advisory lock acquired before the event row lock. Expired records are replaced on reuse; a separate cleanup process for untouched expired records is not yet implemented. No email is sent yet. Cancellation, booking history, and email delivery belong to later phases.
 
 ## Verification
 
@@ -65,7 +67,7 @@ JaCoCo writes backend coverage to `backend/target/site/jacoco/index.html` after 
 
 The backend reads database, Redis, and SMTP settings from the environment variables in `.env.example`; `application.properties` provides matching local defaults. Do not use the sample database password outside local development. Mailpit is for local email inspection only. The frontend has no API client or business functionality yet.
 
-Set `JWT_SECRET` to a fresh base64-encoded 32-byte value before starting the backend (for example, generate one with `openssl rand -base64 32`). `JWT_ACCESS_TOKEN_LIFETIME` accepts an ISO-8601 duration such as `PT30M` and defaults to 30 minutes.
+Set `JWT_SECRET` to a fresh base64-encoded 32-byte value before starting the backend (for example, generate one with `openssl rand -base64 32`). `JWT_ACCESS_TOKEN_LIFETIME` accepts an ISO-8601 duration such as `PT30M` and defaults to 30 minutes. `BOOKING_IDEMPOTENCY_EXPIRATION` accepts a positive ISO-8601 duration and defaults to 24 hours.
 
 To provision the first administrator, set `ADMIN_PROVISIONING_ENABLED=true` and provide `ADMIN_NAME`, `ADMIN_EMAIL`, and a strong `ADMIN_PASSWORD` in the environment before starting the backend. Provisioning creates the admin once and does not change an existing account or reset its password on later starts. Keep these values out of Git and disable provisioning after bootstrap.
 
