@@ -99,6 +99,7 @@ class SecurityConfiguration {
                         .requestMatchers(HttpMethod.POST, "/api/auth/register", "/api/auth/login").permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/events", "/api/events/*/add-seats").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.POST, "/api/events/*/book").authenticated()
+                        .requestMatchers(HttpMethod.GET, "/api/bookings/me").authenticated()
                         .requestMatchers(HttpMethod.PUT, "/api/events/*").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.DELETE, "/api/events/*").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.GET, "/api/events", "/api/events/search", "/api/events/*").authenticated()

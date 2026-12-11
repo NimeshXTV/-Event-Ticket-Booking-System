@@ -7,6 +7,9 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.time.Clock;
+import java.util.Map;
+import java.util.Set;
+import java.util.stream.Collectors;
 
 @Service
 public class EventBookingOperations {
@@ -30,5 +33,12 @@ public class EventBookingOperations {
         }
         event.reserveSeats(tickets, clock.instant());
         return new EventBookingSnapshot(event.id(), event.ticketPrice(), event.currency());
+    }
+
+    @Transactional(propagation = Propagation.MANDATORY, readOnly = true)
+    public Map<Long, EventBookingDetails> detailsForHistory(Set<Long> eventIds) {
+        if (eventIds.isEmpty()) return Map.of();
+        return events.findAllById(eventIds).stream().map(EventBookingDetails::from)
+                .collect(Collectors.toMap(EventBookingDetails::id, details -> details));
     }
 }

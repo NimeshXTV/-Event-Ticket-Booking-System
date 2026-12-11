@@ -2,6 +2,7 @@ package com.ticketbooking.booking;
 
 import com.ticketbooking.event.EventBookingOperations;
 import com.ticketbooking.event.EventBookingSnapshot;
+import com.ticketbooking.event.EventBookingDetails;
 import com.ticketbooking.notification.NotificationOutboxWriter;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
@@ -16,6 +17,9 @@ import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.util.HexFormat;
+import java.util.List;
+import java.util.Set;
+import java.util.stream.Collectors;
 import tools.jackson.databind.ObjectMapper;
 
 @Service
@@ -47,6 +51,16 @@ class BookingService {
     BookingResponse book(long eventId, int tickets, String principalSubject) {
         long userId = userId(principalSubject);
         return createBooking(eventId, tickets, userId);
+    }
+
+    @Transactional(readOnly = true)
+    List<BookingHistoryResponse> history(String principalSubject) {
+        long userId = userId(principalSubject);
+        List<Booking> owned = bookings.findByUserIdOrderByBookedAtDescIdDesc(userId);
+        Set<Long> eventIds = owned.stream().map(Booking::eventId).collect(Collectors.toSet());
+        var details = events.detailsForHistory(eventIds);
+        return owned.stream().map(booking -> BookingHistoryResponse.from(
+                booking, details.get(booking.eventId()))).toList();
     }
 
     private BookingResponse createBooking(long eventId, int tickets, long userId) {
