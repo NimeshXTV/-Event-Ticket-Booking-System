@@ -20,6 +20,6 @@ class BookingController {
     @ResponseStatus(HttpStatus.CREATED)
     BookingResponse book(@PathVariable long id, @Valid @RequestBody BookingRequest request,
                          @AuthenticationPrincipal Jwt principal) {
-        return bookings.book(id, request.tickets(), principal.getSubject());
+        return bookings.book(id, request.quantity(), principal.getSubject());
     }
 }
