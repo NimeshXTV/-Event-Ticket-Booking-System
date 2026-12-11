@@ -5,6 +5,7 @@ import { AuthProvider } from './auth/AuthContext'
 import { useAuth } from './auth/auth-state'
 import { LoginPage, RegisterPage } from './auth/AuthPages'
 import { EventCatalogPage, EventDetailPage } from './catalog/EventCatalogPage'
+import { BookingHistoryPage } from './bookings/BookingHistoryPage'
 
 function Protected({ admin = false }: { admin?: boolean }) {
   const { identity } = useAuth()
@@ -53,11 +54,6 @@ function Landing({ admin = false }: { admin?: boolean }) {
   </>
 }
 
-function FuturePage({ title, phase }: { title: string; phase: string }) {
-  return <section className="future-page"><span className="overline">UPCOMING FEATURE · {phase}</span><h1>{title}</h1>
-    <p>This area is planned for a later phase. Your account and secure navigation are ready.</p><Link to="/app">Back to home →</Link></section>
-}
-
 function AppRoutes() {
   return <Routes>
     <Route path="/login" element={<LoginPage />} />
@@ -66,7 +62,7 @@ function AppRoutes() {
       <Route path="/app" element={<Landing />} />
       <Route path="/events" element={<EventCatalogPage />} />
       <Route path="/events/:id" element={<EventDetailPage />} />
-      <Route path="/bookings" element={<FuturePage title="My Bookings" phase="later" />} />
+      <Route path="/bookings" element={<BookingHistoryPage />} />
       <Route element={<Protected admin />}><Route path="/admin" element={<Landing admin />} /></Route>
     </Route></Route>
     <Route path="*" element={<Navigate to="/app" replace />} />
