@@ -63,6 +63,9 @@ const formatPrice = (price: number) => new Intl.NumberFormat('en-IN', {
   style: 'currency', currency: 'INR',
 }).format(price)
 
+const availableSeatsLabel = (seats: number) => seats === 0
+  ? 'Sold out' : `${seats} ${seats === 1 ? 'seat' : 'seats'} available`
+
 type BookingResponse = {
   id: number
   eventId: number
@@ -184,7 +187,7 @@ function BookingReview({ event, onClose, onConfirmed }: {
 function BookingConfirmation({ booking }: { booking: BookingResponse }) {
   return <div className="booking-confirmation" role="status">
     <strong>Booking confirmed</strong>
-    <span>Reference #{booking.id} · {booking.tickets} tickets · {formatPrice(booking.totalPrice)}</span>
+    <span>Reference #{booking.id} · {booking.tickets} {booking.tickets === 1 ? 'ticket' : 'tickets'} · {formatPrice(booking.totalPrice)}</span>
   </div>
 }
 
@@ -204,7 +207,7 @@ function EventCard({ event, observedAt, onBook }: { event: EventSummary; observe
       <p className="event-meta">{event.venue}</p>
       <div className="event-card-footer">
         <div><strong>{formatPrice(event.ticketPrice)}</strong>
-          <span className="event-seats">{soldOut ? 'Sold out' : `${event.availableSeats} seats available`}</span></div>
+          <span className="event-seats">{availableSeatsLabel(event.availableSeats)}</span></div>
         <button type="button" className="event-book-button" disabled={soldOut || started} onClick={clickEvent => onBook(event, clickEvent.currentTarget)} aria-label={`Book tickets for ${event.name}`}
           title={soldOut ? 'Sold out' : started ? 'Event has started' : 'Book tickets'}>
           Book tickets
@@ -345,7 +348,7 @@ export function EventDetailPage() {
         <p className="event-meta"><time dateTime={details.data.startsAt}>{formatDate(details.data.startsAt)} UTC</time></p>
         <p className="event-meta">{details.data.venue}</p>
         <strong className="event-detail-price">{formatPrice(details.data.ticketPrice)}</strong>
-        <p className="event-seats">{details.data.availableSeats === 0 ? 'Sold out' : `${details.data.availableSeats} seats available`}</p>
+        <p className="event-seats">{availableSeatsLabel(details.data.availableSeats)}</p>
         <button type="button" className="event-book-button" disabled={details.data.availableSeats === 0 || Date.parse(details.data.startsAt) <= details.dataUpdatedAt}
           onClick={clickEvent => { reviewTrigger.current = clickEvent.currentTarget; setConfirmation(null); setReviewEvent(details.data) }}
           title={details.data.availableSeats === 0 ? 'Sold out'
