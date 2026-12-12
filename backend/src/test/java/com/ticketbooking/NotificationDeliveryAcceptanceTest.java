@@ -114,6 +114,59 @@ class NotificationDeliveryAcceptanceTest {
     }
 
     @Test
+    void confirmationAndCancellationEmailsShowTheEventStartInIstWhateverTheServerZone() throws Exception {
+        java.util.TimeZone serverZone = java.util.TimeZone.getDefault();
+        java.util.TimeZone.setDefault(java.util.TimeZone.getTimeZone("America/Los_Angeles"));
+        try {
+            long owner = user("ist-" + UUID.randomUUID() + "@example.com");
+            long event = event(Instant.parse("2099-12-31T18:30:00Z"));
+            mvc.perform(post("/api/events/{id}/book", event).header("Authorization", bearer(owner))
+                    .contentType(MediaType.APPLICATION_JSON).content("{\"tickets\":1}"))
+                    .andExpect(status().isCreated());
+            long booking = jdbc.queryForObject("select id from bookings where event_id = ?", Long.class, event);
+            assertThat(worker.processBatch()).isEqualTo(1);
+            mvc.perform(post("/api/bookings/{id}/cancel", booking).header("Authorization", bearer(owner)))
+                    .andExpect(status().isOk());
+            assertThat(worker.processBatch()).isEqualTo(1);
+
+            for (MimeMessage message : smtp.getReceivedMessages()) {
+                assertThat(message.getContent().toString())
+                        .contains("Starts at: 1 Jan 2100, 12:00 AM IST")
+                        .doesNotContain("UTC", "2099-12-31T18:30");
+            }
+            assertThat(smtp.getReceivedMessages()).hasSize(2);
+            assertThat(jdbc.queryForObject("select payload->>'eventStartsAt' from notification_outbox "
+                    + "where booking_id = ? and notification_type = 'BOOKING_CONFIRMED'", String.class, booking))
+                    .isEqualTo("2099-12-31T18:30:00Z");
+        } finally {
+            java.util.TimeZone.setDefault(serverZone);
+        }
+    }
+
+    @Test
+    void existingOutboxRecordsStillFormatTheirStoredOrFallbackStartInIst() throws Exception {
+        long owner = user("outbox-" + UUID.randomUUID() + "@example.com");
+        long event = event(Instant.parse("2099-02-28T19:00:00Z"));
+        mvc.perform(post("/api/events/{id}/book", event).header("Authorization", bearer(owner))
+                .contentType(MediaType.APPLICATION_JSON).content("{\"tickets\":1}"))
+                .andExpect(status().isCreated());
+        long booking = jdbc.queryForObject("select id from bookings where event_id = ?", Long.class, event);
+        jdbc.update("update notification_outbox set payload = jsonb_set(payload, '{eventStartsAt}', "
+                + "'\"2099-02-28T19:00:00.123456Z\"') where booking_id = ?", booking);
+        assertThat(worker.processBatch()).isEqualTo(1);
+        assertThat(smtp.getReceivedMessages()[0].getContent().toString())
+                .contains("Starts at: 1 Mar 2099, 12:30 AM IST");
+
+        mvc.perform(post("/api/bookings/{id}/cancel", booking).header("Authorization", bearer(owner)))
+                .andExpect(status().isOk());
+        jdbc.update("update notification_outbox set payload = payload - 'eventStartsAt' "
+                + "where booking_id = ? and notification_type = 'BOOKING_CANCELLED'", booking);
+        assertThat(worker.processBatch()).isEqualTo(1);
+        assertThat(smtp.getReceivedMessages()[1].getContent().toString())
+                .contains("Starts at: 1 Mar 2099, 12:30 AM IST");
+    }
+
+    @Test
     void temporarySmtpFailureSchedulesPersistentRetryAndNextAttemptSucceeds() throws Exception {
         long owner = user("retry-" + UUID.randomUUID() + "@example.com");
         long event = event();
@@ -308,12 +361,16 @@ class NotificationDeliveryAcceptanceTest {
     }
 
     private long event() {
+        return event(Instant.now().plusSeconds(3600));
+    }
+
+    private long event(Instant startsAt) {
         return jdbc.queryForObject("""
                 insert into events (event_code,name,venue,category,starts_at,ticket_price,currency,
                     total_capacity,available_seats,created_at)
                 values (?, 'Test Concert','City Hall','CONCERT',?,100.00,'INR',10,10,?) returning id
-                """, Long.class, "EMAIL-" + UUID.randomUUID(), Instant.now().plusSeconds(3600)
-                .atOffset(ZoneOffset.UTC), Instant.now().atOffset(ZoneOffset.UTC));
+                """, Long.class, "EMAIL-" + UUID.randomUUID(), startsAt.atOffset(ZoneOffset.UTC),
+                Instant.now().atOffset(ZoneOffset.UTC));
     }
 
     private String bearer(long owner) {
