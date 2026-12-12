@@ -6,7 +6,7 @@ import { useAuth } from '../auth/auth-state'
 import { ApiError } from '../api/client'
 import { useModalFocus } from '../components/useModalFocus'
 import { EVENT_CATEGORIES } from '../events/categories'
-import { formatIst } from '../time/ist'
+import { APP_TIME_ZONE, formatIst } from '../time/ist'
 
 type EventSummary = {
   id: number
@@ -260,6 +260,8 @@ export function EventCatalogPage() {
     queryFn: () => {
       const params = new URLSearchParams({ page: String(page), size: '20', sortBy, direction })
       if (searching) Object.entries(applied).forEach(([key, value]) => { if (value) params.set(key, value) })
+      // Date filters mean Indian calendar days; without timeZone the API would use UTC days.
+      if (searching && (applied.dateFrom || applied.dateTo)) params.set('timeZone', APP_TIME_ZONE)
       return request<EventPage>(`/api/events${searching ? '/search' : ''}?${params}`)
     },
   })
@@ -287,8 +289,8 @@ export function EventCatalogPage() {
         </select></label>
         {draft.category === CUSTOM_CATEGORY && <label>Custom category<input value={customCategory}
           onChange={event => { setCustomCategory(event.target.value); setValidation('') }} /></label>}
-        <label>From date<input type="date" value={draft.dateFrom} onChange={event => change('dateFrom', event.target.value)} /></label>
-        <label>To date<input type="date" value={draft.dateTo} onChange={event => change('dateTo', event.target.value)} /></label>
+        <label>From date (IST)<input type="date" value={draft.dateFrom} onChange={event => change('dateFrom', event.target.value)} /></label>
+        <label>To date (IST)<input type="date" value={draft.dateTo} onChange={event => change('dateTo', event.target.value)} /></label>
         <label>Minimum price<input type="number" min="0" step="0.01" value={draft.priceMin} onChange={event => change('priceMin', event.target.value)} /></label>
         <label>Maximum price<input type="number" min="0" step="0.01" value={draft.priceMax} onChange={event => change('priceMax', event.target.value)} /></label>
       </div>
