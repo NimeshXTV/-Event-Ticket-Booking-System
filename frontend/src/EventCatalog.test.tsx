@@ -55,7 +55,9 @@ describe('upcoming event catalog', () => {
     expect(await screen.findByText('Jazz Nights')).toBeInTheDocument()
     expect(screen.getByRole('img', { name: 'Jazz Nights' })).toHaveAttribute('src', 'https://images.example.test/jazz.jpg')
     expect(screen.getByText('Art Fair')).toBeInTheDocument()
-    expect(screen.getByText('No image available')).toBeInTheDocument()
+    const artFair = screen.getByText('Art Fair').closest('article') as HTMLElement
+    expect(artFair.querySelector('.event-cover img')).toHaveAttribute('src', expect.stringMatching(/covers\/music\.webp$/))
+    expect(screen.queryByText('No image available')).not.toBeInTheDocument()
     expect(screen.getAllByText('City Hall')).toHaveLength(2)
     expect(screen.getAllByText('Music', { selector: '.event-category' })).toHaveLength(2)
     expect(screen.getAllByText(/₹\s?1,499/)).toHaveLength(2)

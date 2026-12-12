@@ -4,6 +4,7 @@ import { useAuth } from '../auth/auth-state'
 import { ApiError } from '../api/client'
 import { useModalFocus } from '../components/useModalFocus'
 import { formatIst } from '../time/ist'
+import { EventCover } from '../components/EventCover'
 
 export type BookingHistoryItem = {
   id: number
@@ -124,9 +125,8 @@ export function BookingHistoryPage() {
     {history.isSuccess && (history.data.length === 0
       ? <p className="catalog-state">No bookings yet. Explore upcoming events to find your next experience.</p>
       : <div className="history-list">{history.data.map(item => <article className="history-card" key={item.id}>
-        <div className="history-cover">{item.event.coverImageUrl
-          ? <img src={item.event.coverImageUrl} alt={item.event.name} loading="lazy" />
-          : <span className="event-cover-fallback">No image available</span>}</div>
+        <div className="history-cover"><EventCover imageUrl={item.event.coverImageUrl} category={item.event.category}
+          eventName={item.event.name} lazy /></div>
         <div className="history-content">
           <div className="history-title-row"><div><span className="event-category">{item.event.category}</span>
             <h2 id={bookingTitleId(item.id)} tabIndex={-1}>{item.event.name}</h2></div>

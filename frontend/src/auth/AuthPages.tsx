@@ -5,6 +5,7 @@ import { useForm } from 'react-hook-form'
 import { ApiError } from '../api/client'
 import { Button } from '../components/Button'
 import { FormField } from '../components/FormField'
+import { ThemeToggle } from '../components/ThemeToggle'
 import { useAuth } from './auth-state'
 import type { RegistrationRequest } from './auth-state'
 
@@ -21,9 +22,9 @@ function AuthFrame({ children, title, subtitle }: { children: ReactNode; title: 
       </div>
       <div className="story-footer"><span className="story-orbit">✺</span><span>Curated experiences, made effortless.</span></div>
     </section>
-    <main className="auth-main"><div className="auth-mobile-brand"><Link to="/login" className="brand"><span className="brand-mark">✦</span> EventBook</Link></div>
+    <main className="auth-main"><div className="auth-theme"><ThemeToggle /></div><div className="auth-mobile-brand"><Link to="/login" className="brand"><span className="brand-mark">✦</span> EventBook</Link></div>
       <div className="auth-card"><div className="auth-card-top"><span className="overline">EVENTBOOK ACCOUNT</span><h2>{title}</h2><p>{subtitle}</p></div>{children}</div>
-      <div className="auth-footnote">A little less planning. A lot more living.</div>
+      <div className="auth-footnote">A little less planning. A lot more living. <Link className="credits-link" to="/credits">Image credits</Link></div>
     </main>
   </div>
 }

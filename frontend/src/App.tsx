@@ -7,6 +7,9 @@ import { LoginPage, RegisterPage } from './auth/AuthPages'
 import { EventCatalogPage, EventDetailPage } from './catalog/EventCatalogPage'
 import { BookingHistoryPage } from './bookings/BookingHistoryPage'
 import { AdminEventsPage } from './admin/AdminEventsPage'
+import { ThemeProvider } from './theme/ThemeContext'
+import { ThemeToggle } from './components/ThemeToggle'
+import { ImageCreditsPage } from './credits/ImageCreditsPage'
 
 function Protected({ admin = false }: { admin?: boolean }) {
   const { identity } = useAuth()
@@ -30,13 +33,13 @@ function AppShell() {
     <header className="site-header"><div className="header-inner">
       <Link to="/app" className="brand"><span className="brand-mark">✦</span> EventBook</Link>
       <nav aria-label="Main navigation" className="desktop-nav">{nav}</nav>
-      <div className="header-actions"><span className="role-badge">{identity?.role === 'ADMIN' ? 'Admin' : 'Member'}</span>
+      <div className="header-actions"><ThemeToggle /><span className="role-badge">{identity?.role === 'ADMIN' ? 'Admin' : 'Member'}</span>
         <button className="text-button" onClick={signOut}>Log out</button>
         <button className="menu-button" aria-label="Toggle menu" aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>☰</button>
       </div>
     </div>{menuOpen && <nav aria-label="Mobile navigation" className="mobile-nav">{nav}</nav>}</header>
     <main className="app-content"><Outlet /></main>
-    <footer className="site-footer"><span>✦ EventBook</span><span>Find your next moment.</span></footer>
+    <footer className="site-footer"><span>✦ EventBook</span><span>Find your next moment. <Link className="credits-link" to="/credits">Image credits</Link></span></footer>
   </div>
 }
 
@@ -59,6 +62,7 @@ function AppRoutes() {
   return <Routes>
     <Route path="/login" element={<LoginPage />} />
     <Route path="/register" element={<RegisterPage />} />
+    <Route path="/credits" element={<ImageCreditsPage />} />
     <Route element={<Protected />}><Route element={<AppShell />}>
       <Route path="/app" element={<Landing />} />
       <Route path="/events" element={<EventCatalogPage />} />
@@ -72,7 +76,7 @@ function AppRoutes() {
 
 function App() {
   const [queryClient] = useState(() => new QueryClient({ defaultOptions: { queries: { retry: false } } }))
-  return <QueryClientProvider client={queryClient}><AuthProvider><BrowserRouter><AppRoutes /></BrowserRouter></AuthProvider></QueryClientProvider>
+  return <ThemeProvider><QueryClientProvider client={queryClient}><AuthProvider><BrowserRouter><AppRoutes /></BrowserRouter></AuthProvider></QueryClientProvider></ThemeProvider>
 }
 
 export default App

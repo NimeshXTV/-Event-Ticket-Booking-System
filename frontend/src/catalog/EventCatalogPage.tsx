@@ -7,6 +7,7 @@ import { ApiError } from '../api/client'
 import { useModalFocus } from '../components/useModalFocus'
 import { EVENT_CATEGORIES } from '../events/categories'
 import { APP_TIME_ZONE, formatIst } from '../time/ist'
+import { EventCover } from '../components/EventCover'
 
 type EventSummary = {
   id: number
@@ -183,9 +184,7 @@ function EventCard({ event, observedAt, onBook }: { event: EventSummary; observe
   const started = Date.parse(event.startsAt) <= observedAt
   return <article className="event-card">
     <div className="event-cover">
-      {event.coverImageUrl
-        ? <img src={event.coverImageUrl} alt={event.name} loading="lazy" />
-        : <span className="event-cover-fallback">No image available</span>}
+      <EventCover imageUrl={event.coverImageUrl} category={event.category} eventName={event.name} lazy />
     </div>
     <div className="event-card-body">
       <span className="event-category">{event.category}</span>
@@ -343,9 +342,8 @@ export function EventDetailPage() {
         <button type="button" className="catalog-control" onClick={() => void details.refetch()}>Retry</button>}
     </div>}
     {details.isSuccess && <article className="event-detail-card">
-      <div className="event-detail-cover">{details.data.coverImageUrl
-        ? <img src={details.data.coverImageUrl} alt={details.data.name} />
-        : <span className="event-cover-fallback">No image available</span>}</div>
+      <div className="event-detail-cover"><EventCover imageUrl={details.data.coverImageUrl}
+        category={details.data.category} eventName={details.data.name} /></div>
       <div className="event-detail-content">
         <span className="event-category">{details.data.category}</span>
         <h1>{details.data.name}</h1>
