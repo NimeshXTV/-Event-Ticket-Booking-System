@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
-import { cleanup, render, screen, waitFor, within } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import App from './App'
 
@@ -105,5 +105,27 @@ describe('my booking history', () => {
     await user.click(screen.getByRole('button', { name: 'Retry' }))
     await waitFor(() => expect(screen.getByText('Jazz Nights')).toBeInTheDocument())
     expect(fetchMock.mock.calls.filter(args => String(args[0]).endsWith('/api/bookings/me'))).toHaveLength(2)
+  })
+
+  test('uses the shared cover selection: category photograph, custom precedence and fallbacks', async () => {
+    const fetchMock = vi.fn().mockResolvedValueOnce(login()).mockResolvedValueOnce(json(200, [
+      booking({ id: 601, event: { ...booking().event, id: 31, name: 'Comedy Default', category: 'Comedy', coverImageUrl: null } }),
+      booking({ id: 602, event: { ...booking().event, id: 32, name: 'Broken Own Cover', category: 'Sports',
+        coverImageUrl: 'https://images.example.test/missing.jpg' } }),
+    ]))
+    await openHistory(fetchMock)
+    const defaultCard = (await screen.findByText('Comedy Default')).closest('article') as HTMLElement
+    const defaultImage = defaultCard.querySelector('.history-cover img')
+    expect(defaultImage).toHaveAttribute('src', expect.stringMatching(/covers\/comedy\.webp$/))
+    expect(defaultImage).toHaveAttribute('alt', '')
+    expect(defaultImage).toHaveAttribute('loading', 'lazy')
+    const brokenCard = screen.getByText('Broken Own Cover').closest('article') as HTMLElement
+    fireEvent.error(within(brokenCard).getByRole('img', { name: 'Broken Own Cover' }))
+    expect(brokenCard.querySelector('.history-cover img')).toHaveAttribute('src', expect.stringMatching(/covers\/sports\.webp$/))
+    fireEvent.error(brokenCard.querySelector('.history-cover img') as HTMLElement)
+    expect(brokenCard.querySelector('.history-cover img')).toHaveAttribute('src', expect.stringMatching(/covers\/other\.webp$/))
+    fireEvent.error(brokenCard.querySelector('.history-cover img') as HTMLElement)
+    expect(within(brokenCard).getByText('No image available')).toBeInTheDocument()
+    expect(within(brokenCard).getByRole('button', { name: /cancel booking/i })).toBeEnabled()
   })
 })
