@@ -1,5 +1,6 @@
 package com.ticketbooking.notification;
 
+import com.ticketbooking.time.IndianTime;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.mail.SimpleMailMessage;
 import org.springframework.mail.javamail.JavaMailSender;
@@ -9,6 +10,7 @@ import tools.jackson.databind.ObjectMapper;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
+import java.time.Instant;
 
 @Component
 class NotificationEmailSender {
@@ -47,7 +49,7 @@ class NotificationEmailSender {
                 + "\n\nBooking reference: #" + booking
                 + "\nEvent: " + eventName + " (" + eventCode + ")"
                 + "\nVenue: " + venue
-                + "\nStarts at (UTC): " + startsAt
+                + "\nStarts at: " + IndianTime.format(Instant.parse(startsAt))
                 + "\nTickets: " + value(payload, "tickets", "")
                 + "\nUnit price: " + value(payload, "currency", "INR") + " "
                 + price(payload, "unitPrice")
