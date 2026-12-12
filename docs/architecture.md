@@ -39,7 +39,7 @@ The frontend is a React 19 and TypeScript single-page application built with Vit
 - **Routing:** React Router handles navigation. Customer pages are `/app`, `/events`, `/events/:id` and `/bookings`; the admin page is `/admin`, behind an ADMIN-only route guard.
 - **Data:** TanStack Query handles server state and invalidates the catalog, search, detail, history and admin queries after every successful change.
 - **API client:** one typed client sends requests and turns ProblemDetail errors into readable messages.
-- **Session:** the access token is kept only in memory. A reload, logout, a 401 response or token expiry clears the session and the query cache.
+- **Session:** the access token is kept in memory and in the tab's `sessionStorage`, so a reload restores it. On restore, the role and expiry are decoded from the token's own claims, so a reload never extends the session; an expired or malformed token is discarded. Logout, a 401 response or token expiry clears the session, the stored token and the query cache. If storage is unavailable, the session lasts only until a reload. Storing the token where scripts can read it is a trade-off; see the README's design decisions.
   - *Trade-off:* the token never touches persistent browser storage, but users must sign in again after a reload.
 - **Booking dialogs:** booking, cancellation and deletion use accessible modal dialogs. Focus is kept inside them by a shared `useModalFocus` hook, and they guard against duplicate submission while a request is pending.
 
@@ -120,7 +120,7 @@ A client may send an `Idempotency-Key` header with a booking.
 
 - **Registration:** always creates a `USER`. A `role` field in the request is ignored.
 - **Passwords:** hashed with BCrypt and limited to 8–72 characters and 72 UTF-8 bytes (BCrypt's input limit).
-- **Login:** returns an HS256-signed JWT whose claims are `sub` (user ID), `role`, `iat` and `exp`. Lifetime is 30 minutes by default.
+- **Login:** returns an HS256-signed JWT whose claims are `sub` (user ID), `role`, `iat` and `exp`. Lifetime is 60 minutes by default and configurable with `JWT_ACCESS_TOKEN_LIFETIME`.
   - Unknown emails and wrong passwords produce the same response, and a dummy hash keeps their timing similar.
 - **Signing secret:** `JWT_SECRET`, which must decode to at least 32 bytes. There is no default, so the backend refuses to start without it.
 - **Request checks:** Spring Security's OAuth2 resource server validates every request: tokens with a wrong key, `alg=none`, or no expiry are rejected. Rules are matched by HTTP method and path.

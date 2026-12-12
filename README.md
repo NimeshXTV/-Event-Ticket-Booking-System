@@ -26,7 +26,7 @@ The backend is Java 21 and Spring Boot; Incubyte Careers approved this choice of
 ## Features
 
 **Customers**
-- **Accounts:** register and sign in. Sessions use a 30-minute JWT held only in memory.
+- **Accounts:** register and sign in. Sessions use a 60-minute JWT that survives a page reload in the same browser tab.
 - **Discovery:** browse upcoming events with cover images. Search by name, venue, category, date range and price range, and sort and page through the results.
 - **Event pages:** see details, price and live seat availability. Sold-out and started events cannot be booked.
 - **Booking:** book tickets through a review dialog. The server takes the price from the event and checks inventory under a row lock. Retries are safe because each booking carries an idempotency key.
@@ -195,7 +195,7 @@ The Vite server proxies `/api` to `localhost:8080`.
 
 Booking and cancellation emails appear in Mailpit at <http://localhost:8025>.
 
-The session is held only in memory, so reloading the page signs you out.
+The session is kept in the tab's `sessionStorage`, so reloading the page keeps you signed in until the token expires. Logging out clears it.
 
 **Stopping:** `docker compose down` stops the services and keeps the database volume.
 
@@ -212,7 +212,7 @@ Every variable is listed in [`.env.example`](.env.example) and mapped in `backen
 | `NOTIFICATION_FROM` | Sender address | `no-reply@ticketbooking.local` |
 | `NOTIFICATION_WORKER_ENABLED`, `NOTIFICATION_POLL_INTERVAL_MS`, `NOTIFICATION_BATCH_SIZE`, `NOTIFICATION_LEASE`, `NOTIFICATION_MAX_ATTEMPTS`, `NOTIFICATION_RETRY_DELAYS` | Email worker: polling, leases and retries | see `.env.example` (5 attempts; retry delays 1, 5, 15 and 60 minutes) |
 | `JWT_SECRET` | HS256 signing key, base64, at least 32 bytes | **none: required** |
-| `JWT_ACCESS_TOKEN_LIFETIME` | Token lifetime | `PT30M` |
+| `JWT_ACCESS_TOKEN_LIFETIME` | Token lifetime | `PT60M` |
 | `BOOKING_IDEMPOTENCY_EXPIRATION` | How long idempotency keys are kept | `PT24H` |
 | `ADMIN_PROVISIONING_ENABLED`, `ADMIN_NAME`, `ADMIN_EMAIL`, `ADMIN_PASSWORD` | First administrator | provisioning off |
 
@@ -266,7 +266,7 @@ Reports are written to `backend/target/site/jacoco/index.html` and `frontend/cov
 - **Transactional outbox and polling worker:** a failing SMTP server cannot fail or roll back bookings, and no message broker is needed. The costs are delivery delayed by up to one poll interval, at-least-once delivery (duplicates are possible), and no tool to replay failed emails.
 - **Redis catalog cache:** uses generation keys and a short TTL, and falls back to the database. A failed invalidation can show a page up to 60 seconds old. Booking always checks live inventory.
 - **Stateless JWT:** no server-side sessions. There are no refresh tokens or revocation, so a token stays valid until it expires.
-- **Token in memory only:** the token is never written to browser storage. The cost is that a reload signs the user out.
+- **Token in `sessionStorage`:** a reload keeps the user signed in. Only the token is stored; role and expiry are read from its claims on every load, so a reload never extends the session, and an expired or malformed token is discarded. The cost is that any script running on the page can read the token, so a cross-site scripting flaw could steal it until it expires. React escapes rendered text and the app does not inject raw HTML, but no Content Security Policy is configured. An HttpOnly cookie would avoid this exposure, but it needs CSRF protection and backend changes, which are out of scope. Storage is per tab and is normally cleared when the tab closes, but a browser that restores sessions can bring it back, so closing a tab is not a guaranteed logout. Use **Log out** on shared computers.
 
 ## Known limitations
 

@@ -55,7 +55,7 @@ Request body: `{ "name": "...", "email": "...", "password": "..." }`.
 
 Request body: `{ "email": "...", "password": "..." }`.
 - **Response:** `200` with `{ "accessToken", "tokenType": "Bearer", "expiresIn" }`, where `expiresIn` is in seconds.
-- **Token:** an HS256 JWT with claims `sub` (user ID), `role` (`USER` or `ADMIN`), `iat` and `exp`. It lasts 30 minutes by default (`JWT_ACCESS_TOKEN_LIFETIME`).
+- **Token:** an HS256 JWT with claims `sub` (user ID), `role` (`USER` or `ADMIN`), `iat` and `exp`. It lasts 60 minutes by default (`JWT_ACCESS_TOKEN_LIFETIME`, an ISO-8601 duration such as `PT60M`).
 - **Errors:** invalid input `400`. A wrong email or wrong password returns the same `401`.
 
 ## Event management (ADMIN)

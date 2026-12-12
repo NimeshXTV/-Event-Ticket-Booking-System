@@ -18,7 +18,7 @@ class TokenService {
     private final Duration lifetime;
 
     TokenService(JwtEncoder encoder,
-                 @Value("${security.jwt.access-token-lifetime:PT30M}") String configuredLifetime) {
+                 @Value("${security.jwt.access-token-lifetime:PT60M}") String configuredLifetime) {
         this.encoder = encoder;
         this.lifetime = Duration.parse(configuredLifetime);
         if (lifetime.compareTo(Duration.ofSeconds(1)) < 0) {

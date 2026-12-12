@@ -89,7 +89,7 @@ describe('authentication and routes', () => {
     await screen.findByRole('navigation', { name: 'Main navigation' })
   })
 
-  test('logs out and returns to login; reload cannot recover the memory-only token', async () => {
+  test('logs out and returns to login; a reload stays signed out with no stored token', async () => {
     const { user } = await signIn('USER')
     await user.click(screen.getByRole('button', { name: /log out/i }))
     expect(screen.getByRole('heading', { name: 'Welcome back' })).toBeInTheDocument()

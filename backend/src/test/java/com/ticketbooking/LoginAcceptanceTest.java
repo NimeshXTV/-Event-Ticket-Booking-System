@@ -28,7 +28,7 @@ class LoginAcceptanceTest {
     @Autowired JwtDecoder jwtDecoder;
 
     @Test
-    void loginWithNormalizedEmailAndPasswordReturnsSignedThirtyMinuteJwt() throws Exception {
+    void loginWithNormalizedEmailAndPasswordReturnsSignedSixtyMinuteJwt() throws Exception {
         String email = "login-" + UUID.randomUUID() + "@example.com";
         String password = "CorrectPassword42!";
         String registration = mockMvc.perform(post("/api/auth/register")
@@ -43,7 +43,7 @@ class LoginAcceptanceTest {
                         .content(loginJson(email.toUpperCase(), password)))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.tokenType").value("Bearer"))
-                .andExpect(jsonPath("$.expiresIn").value(1800))
+                .andExpect(jsonPath("$.expiresIn").value(3600))
                 .andExpect(jsonPath("$.password").doesNotExist())
                 .andExpect(jsonPath("$.passwordHash").doesNotExist())
                 .andReturn().getResponse().getContentAsString();
@@ -55,8 +55,9 @@ class LoginAcceptanceTest {
         assertThat(jwt.getClaimAsString("role")).isEqualTo("USER");
         assertThat(jwt.getIssuedAt()).isBetween(before.minusSeconds(1), after.plusSeconds(1));
         assertThat(jwt.getExpiresAt()).isBetween(
-                before.plus(30, ChronoUnit.MINUTES).minusSeconds(1),
-                after.plus(30, ChronoUnit.MINUTES).plusSeconds(1));
+                before.plus(60, ChronoUnit.MINUTES).minusSeconds(1),
+                after.plus(60, ChronoUnit.MINUTES).plusSeconds(1));
+        assertThat(jwt.getExpiresAt().getEpochSecond() - jwt.getIssuedAt().getEpochSecond()).isEqualTo(3600);
     }
 
     @Test
