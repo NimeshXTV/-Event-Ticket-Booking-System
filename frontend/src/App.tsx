@@ -9,6 +9,7 @@ import { BookingHistoryPage } from './bookings/BookingHistoryPage'
 import { AdminEventsPage } from './admin/AdminEventsPage'
 import { ThemeProvider } from './theme/ThemeContext'
 import { ThemeToggle } from './components/ThemeToggle'
+import { ImageCreditsPage } from './credits/ImageCreditsPage'
 
 function Protected({ admin = false }: { admin?: boolean }) {
   const { identity } = useAuth()
@@ -38,7 +39,7 @@ function AppShell() {
       </div>
     </div>{menuOpen && <nav aria-label="Mobile navigation" className="mobile-nav">{nav}</nav>}</header>
     <main className="app-content"><Outlet /></main>
-    <footer className="site-footer"><span>✦ EventBook</span><span>Find your next moment.</span></footer>
+    <footer className="site-footer"><span>✦ EventBook</span><span>Find your next moment. <Link className="credits-link" to="/credits">Image credits</Link></span></footer>
   </div>
 }
 
@@ -61,6 +62,7 @@ function AppRoutes() {
   return <Routes>
     <Route path="/login" element={<LoginPage />} />
     <Route path="/register" element={<RegisterPage />} />
+    <Route path="/credits" element={<ImageCreditsPage />} />
     <Route element={<Protected />}><Route element={<AppShell />}>
       <Route path="/app" element={<Landing />} />
       <Route path="/events" element={<EventCatalogPage />} />

@@ -24,7 +24,7 @@ function AuthFrame({ children, title, subtitle }: { children: ReactNode; title: 
     </section>
     <main className="auth-main"><div className="auth-theme"><ThemeToggle /></div><div className="auth-mobile-brand"><Link to="/login" className="brand"><span className="brand-mark">✦</span> EventBook</Link></div>
       <div className="auth-card"><div className="auth-card-top"><span className="overline">EVENTBOOK ACCOUNT</span><h2>{title}</h2><p>{subtitle}</p></div>{children}</div>
-      <div className="auth-footnote">A little less planning. A lot more living.</div>
+      <div className="auth-footnote">A little less planning. A lot more living. <Link className="credits-link" to="/credits">Image credits</Link></div>
     </main>
   </div>
 }
