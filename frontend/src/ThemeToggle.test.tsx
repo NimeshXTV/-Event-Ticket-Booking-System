@@ -21,7 +21,8 @@ function renderAt(path: string) {
 
 async function signIn(role: 'USER' | 'ADMIN') {
   vi.stubGlobal('fetch', vi.fn().mockResolvedValueOnce(json(200, { accessToken: tokenFor(role), tokenType: 'Bearer', expiresIn: 3600 }))
-    .mockResolvedValue(json(200, emptyPage)))
+    .mockImplementation((input: RequestInfo | URL) =>
+      Promise.resolve(json(200, String(input).includes('/api/bookings/me') ? [] : emptyPage))))
   const user = userEvent.setup()
   if (!screen.queryByLabelText(/^email$/i)) renderAt('/login')
   await user.type(screen.getByLabelText(/^email$/i), 'person@example.com')
