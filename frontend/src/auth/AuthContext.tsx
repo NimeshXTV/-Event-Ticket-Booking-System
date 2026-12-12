@@ -6,6 +6,37 @@ import { AuthContext } from './auth-state'
 import type { AuthState, Identity, RegistrationResponse } from './auth-state'
 
 type LoginResponse = { accessToken: string; tokenType: string; expiresIn: number }
+type Session = { token: string; identity: Identity }
+
+// The token is kept in sessionStorage so a reload stays signed in within this tab.
+// Only the token is stored; the identity and expiry are re-read from its own claims,
+// so a reload never extends the session.
+const STORAGE_KEY = 'eventbook.accessToken'
+
+function storeToken(token: string | null) {
+  try {
+    if (token) sessionStorage.setItem(STORAGE_KEY, token)
+    else sessionStorage.removeItem(STORAGE_KEY)
+  } catch {
+    // Storage can be disabled or full; the session then lasts only until reload.
+  }
+}
+
+function restoreSession(): Session | null {
+  let token: string | null
+  try {
+    token = sessionStorage.getItem(STORAGE_KEY)
+  } catch {
+    return null
+  }
+  if (!token) return null
+  try {
+    return { token, identity: decodeIdentity(token) }
+  } catch {
+    storeToken(null)
+    return null
+  }
+}
 
 function decodeIdentity(token: string): Identity {
   try {
@@ -23,10 +54,11 @@ function decodeIdentity(token: string): Identity {
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const queryClient = useQueryClient()
-  const [session, setSession] = useState<{ token: string; identity: Identity } | null>(null)
+  const [session, setSession] = useState<Session | null>(restoreSession)
   const [notice, setNotice] = useState('')
-  const logout = useCallback(() => { setSession(null); setNotice(''); queryClient.clear() }, [queryClient])
+  const logout = useCallback(() => { storeToken(null); setSession(null); setNotice(''); queryClient.clear() }, [queryClient])
   const expire = useCallback(() => {
+    storeToken(null)
     setSession(null)
     setNotice('Your session expired. Please sign in again.')
     queryClient.clear()
@@ -46,6 +78,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       const identity = decodeIdentity(result.accessToken)
       queryClient.clear()
       setNotice('')
+      storeToken(result.accessToken)
       setSession({ token: result.accessToken, identity })
       return identity.role
     },
