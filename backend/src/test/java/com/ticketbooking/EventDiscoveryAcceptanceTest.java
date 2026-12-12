@@ -168,6 +168,84 @@ class EventDiscoveryAcceptanceTest {
     }
 
     @Test
+    void istDateFilterCoversTheIndianCalendarDayWithAnExclusiveNextDayBoundary() throws Exception {
+        long[] ids = istBoundaryEvents();
+        mvc.perform(get("/api/events/search").header("Authorization", bearer("USER"))
+                        .param("dateFrom", "2030-01-25").param("dateTo", "2030-01-25")
+                        .param("timeZone", "Asia/Kolkata"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.totalElements").value(2))
+                .andExpect(jsonPath("$.content[0].id").value(ids[1]))
+                .andExpect(jsonPath("$.content[1].id").value(ids[2]));
+    }
+
+    @Test
+    void singleSidedIstDateFiltersUseIstBoundaries() throws Exception {
+        long[] ids = istBoundaryEvents();
+        mvc.perform(get("/api/events/search").header("Authorization", bearer("USER"))
+                        .param("dateFrom", "2030-01-25").param("timeZone", "Asia/Kolkata"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.totalElements").value(3))
+                .andExpect(jsonPath("$.content[0].id").value(ids[1]));
+        mvc.perform(get("/api/events/search").header("Authorization", bearer("USER"))
+                        .param("dateTo", "2030-01-25").param("timeZone", "Asia/Kolkata"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.totalElements").value(3))
+                .andExpect(jsonPath("$.content[2].id").value(ids[2]));
+    }
+
+    @Test
+    void omittedOrUtcTimeZoneKeepsUtcCalendarDaySemantics() throws Exception {
+        long[] ids = istBoundaryEvents();
+        for (String zone : new String[]{null, "UTC"}) {
+            var request = get("/api/events/search").header("Authorization", bearer("USER"))
+                    .param("dateFrom", "2030-01-25").param("dateTo", "2030-01-25");
+            if (zone != null) request.param("timeZone", zone);
+            mvc.perform(request)
+                    .andExpect(status().isOk())
+                    .andExpect(jsonPath("$.totalElements").value(2))
+                    .andExpect(jsonPath("$.content[0].id").value(ids[2]))
+                    .andExpect(jsonPath("$.content[1].id").value(ids[3]));
+        }
+    }
+
+    @Test
+    void istDateFilterCombinesWithOtherFiltersSortingAndPagination() throws Exception {
+        insert("Raga Late", "City Hall", "CONCERT", Instant.parse("2030-01-24T18:00:00Z"), "500.00", 10, false);
+        long cheap = insert("Raga Dawn", "City Hall", "CONCERT", Instant.parse("2030-01-24T19:00:00Z"), "100.00", 10, false);
+        long mid = insert("Raga Noon", "City Hall", "CONCERT", Instant.parse("2030-01-25T06:30:00Z"), "300.00", 10, false);
+        insert("Raga Pricey", "City Hall", "CONCERT", Instant.parse("2030-01-25T10:00:00Z"), "900.00", 10, false);
+        insert("Other Noon", "City Hall", "CONCERT", Instant.parse("2030-01-25T06:30:00Z"), "200.00", 10, false);
+        insert("Raga Next Day", "City Hall", "CONCERT", Instant.parse("2030-01-25T18:30:00Z"), "200.00", 10, false);
+
+        mvc.perform(get("/api/events/search").header("Authorization", bearer("USER"))
+                        .param("name", "raga").param("priceMax", "500.00")
+                        .param("dateFrom", "2030-01-25").param("dateTo", "2030-01-25").param("timeZone", "Asia/Kolkata")
+                        .param("sortBy", "ticketPrice").param("direction", "desc").param("size", "1").param("page", "1"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.totalElements").value(2))
+                .andExpect(jsonPath("$.totalPages").value(2))
+                .andExpect(jsonPath("$.content.length()").value(1))
+                .andExpect(jsonPath("$.content[0].id").value(cheap));
+        mvc.perform(get("/api/events/search").header("Authorization", bearer("USER"))
+                        .param("name", "raga").param("priceMax", "500.00")
+                        .param("dateFrom", "2030-01-25").param("dateTo", "2030-01-25").param("timeZone", "Asia/Kolkata")
+                        .param("sortBy", "ticketPrice").param("direction", "desc").param("size", "1").param("page", "0"))
+                .andExpect(jsonPath("$.content[0].id").value(mid));
+    }
+
+    @Test
+    void unsupportedOrMalformedTimeZoneReturnsProblemDetail() throws Exception {
+        for (String zone : new String[]{"Mars/Phobos", "not a zone", "", "Asia/Kolkata;drop"}) {
+            mvc.perform(get("/api/events/search").header("Authorization", bearer("USER"))
+                            .param("dateFrom", "2030-01-25").param("timeZone", zone))
+                    .andExpect(status().isBadRequest())
+                    .andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_PROBLEM_JSON))
+                    .andExpect(jsonPath("$.status").value(400));
+        }
+    }
+
+    @Test
     void invalidSearchAndPaginationParametersReturnProblemDetail() throws Exception {
         String[][] invalid = {
                 {"dateFrom", "2030-02-01", "dateTo", "2030-01-01"},
@@ -202,6 +280,15 @@ class EventDiscoveryAcceptanceTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.totalElements").value(1))
                 .andExpect(jsonPath("$.content[0].id").value(match));
+    }
+
+    /** Events on both sides of the IST day 2030-01-25, which is [2030-01-24T18:30Z, 2030-01-25T18:30Z). */
+    private long[] istBoundaryEvents() {
+        return new long[]{
+                insert("Before IST day", "Hall", "CONCERT", Instant.parse("2030-01-24T18:29:59Z"), "100.00", 10, false),
+                insert("IST day start", "Hall", "CONCERT", Instant.parse("2030-01-24T18:30:00Z"), "100.00", 10, false),
+                insert("IST day end", "Hall", "CONCERT", Instant.parse("2030-01-25T18:29:59Z"), "100.00", 10, false),
+                insert("Next IST day", "Hall", "CONCERT", Instant.parse("2030-01-25T18:30:00Z"), "100.00", 10, false)};
     }
 
     private long insert(String name, String venue, String category, Instant startsAt,

@@ -5,6 +5,7 @@ import { useAuth } from '../auth/auth-state'
 import { ApiError } from '../api/client'
 import { useModalFocus } from '../components/useModalFocus'
 import { EVENT_CATEGORIES, isEventCategory } from '../events/categories'
+import { formatIst, instantToIstInput, istInputToEpochMs, istInputToInstant } from '../time/ist'
 
 type AdminEvent = {
   id: number; eventCode: string; name: string; venue: string; category: string; startsAt: string
@@ -29,11 +30,7 @@ const emptyForm: EventFormValues = {
 const MAX_CAPACITY = 2147483647
 
 const price = (amount: number) => new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR' }).format(amount)
-const date = (value: string) => `${new Intl.DateTimeFormat('en-GB', {
-  timeZone: 'UTC', day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
-}).format(new Date(value))} UTC`
-const toInstant = (local: string) => `${local}:00Z`
-const toLocal = (instant: string) => new Date(instant).toISOString().slice(0, 16)
+const date = formatIst
 
 function validate(values: EventFormValues, withCapacity: boolean): EventFormErrors {
   const errors: EventFormErrors = {}
@@ -46,7 +43,7 @@ function validate(values: EventFormValues, withCapacity: boolean): EventFormErro
   text('venue', 'Venue', 200)
   text('category', 'Category', 80)
   if (!values.startsAt) errors.startsAt = 'Start time is required.'
-  else if (!(Date.parse(toInstant(values.startsAt)) > Date.now())) errors.startsAt = 'Start time must be in the future.'
+  else if (!(istInputToEpochMs(values.startsAt) > Date.now())) errors.startsAt = 'Start time must be in the future.'
   const ticketPrice = values.ticketPrice.trim()
   if (!ticketPrice) errors.ticketPrice = 'Ticket price is required.'
   else if (!/^\d{1,10}(\.\d{1,2})?$/.test(ticketPrice)) errors.ticketPrice = 'Enter a non-negative price with at most two decimal places.'
@@ -93,7 +90,7 @@ type EventFormMode = Exclude<FormMode, { kind: 'seats' }>
 
 const initialValues = (mode: EventFormMode): EventFormValues => mode.kind === 'create' ? emptyForm : {
   name: mode.event.name, venue: mode.event.venue, category: mode.event.category,
-  startsAt: toLocal(mode.event.startsAt), ticketPrice: mode.event.ticketPrice.toFixed(2), totalCapacity: '',
+  startsAt: instantToIstInput(mode.event.startsAt), ticketPrice: mode.event.ticketPrice.toFixed(2), totalCapacity: '',
   coverImageUrl: mode.event.coverImageUrl ?? '',
 }
 
@@ -121,7 +118,7 @@ function EventForm({ mode, onClose, onSaved }: { mode: EventFormMode; onClose: (
     try {
       const details = {
         name: values.name.trim(), venue: values.venue.trim(), category: values.category.trim(),
-        startsAt: mode.kind === 'edit' && values.startsAt === initial.startsAt ? mode.event.startsAt : toInstant(values.startsAt),
+        startsAt: mode.kind === 'edit' && values.startsAt === initial.startsAt ? mode.event.startsAt : istInputToInstant(values.startsAt),
         ticketPrice: Number(values.ticketPrice.trim()),
       }
       const saved = mode.kind === 'create'
@@ -151,7 +148,7 @@ function EventForm({ mode, onClose, onSaved }: { mode: EventFormMode; onClose: (
       <Field id="name" label="Event name" value={values.name} error={errors.name} onChange={set('name')} autoFocus />
       <Field id="venue" label="Venue" value={values.venue} error={errors.venue} onChange={set('venue')} />
       <CategoryField value={values.category} legacy={legacyCategory} error={errors.category} onChange={set('category')} />
-      <Field id="startsAt" label="Starts at (UTC)" type="datetime-local" value={values.startsAt} error={errors.startsAt} onChange={set('startsAt')} />
+      <Field id="startsAt" label="Starts at (IST)" type="datetime-local" value={values.startsAt} error={errors.startsAt} onChange={set('startsAt')} />
       <Field id="ticketPrice" label="Ticket price (INR)" inputMode="decimal" value={values.ticketPrice} error={errors.ticketPrice} onChange={set('ticketPrice')} />
       {mode.kind === 'create' && <Field id="totalCapacity" label="Initial capacity" inputMode="numeric" value={values.totalCapacity} error={errors.totalCapacity} onChange={set('totalCapacity')} />}
       <Field id="coverImageUrl" label="Cover image URL (optional)" inputMode="url" value={values.coverImageUrl} error={errors.coverImageUrl} onChange={set('coverImageUrl')} />

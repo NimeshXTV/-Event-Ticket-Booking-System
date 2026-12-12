@@ -108,8 +108,11 @@ Both list **upcoming**, non-deleted events. Started and past events are excluded
 |---|---|
 | `name`, `venue` | Case-insensitive partial match |
 | `category` | Case-insensitive exact match |
-| `dateFrom`, `dateTo` | `YYYY-MM-DD`, UTC dates, inclusive |
+| `dateFrom`, `dateTo` | `YYYY-MM-DD` calendar days in `timeZone`, inclusive |
+| `timeZone` | Optional IANA zone ID for the date filters, such as `Asia/Kolkata`; default `UTC` |
 | `priceMin`, `priceMax` | INR, inclusive |
+
+**Date boundaries:** a range runs from the start of `dateFrom` (inclusive) to the start of the day after `dateTo` (exclusive), both in `timeZone`. With `timeZone=Asia/Kolkata`, `dateFrom=dateTo=2026-12-25` matches `2026-12-24T18:30:00Z` up to, but not including, `2026-12-25T18:30:00Z`. Without `timeZone`, the days are UTC days, as before. The web app sends `timeZone=Asia/Kolkata` whenever a date filter is set.
 
 **Paging and sorting** apply to both endpoints:
 - `page`: zero-based, default `0`
@@ -120,7 +123,7 @@ Both list **upcoming**, non-deleted events. Started and past events are excluded
 
 **Response fields:** `content`, `page`, `size`, `totalElements`, `totalPages`, `hasNext` and `hasPrevious`.
 
-Invalid ranges, dates, prices, paging or sorting return `400`.
+Invalid ranges, dates, prices, time zones, paging or sorting return `400`.
 
 **Caching:**
 - `GET /api/events` pages are cached in Redis, for 60 seconds by default (`CATALOG_CACHE_TTL`) or until the next event starts, whichever is sooner.
@@ -176,6 +179,6 @@ Only the booking's owner may cancel, including when the caller is an ADMIN. Allo
 
 ## Email notifications
 
-A successful booking sends a "Booking confirmed" email, and a cancellation sends a "Booking cancelled" email. These are written to an outbox in the same transaction and sent by a background worker, so API responses never wait for SMTP. Delivery is retried up to five times and is at least once. See [architecture.md](architecture.md#transactional-notification-outbox).
+A successful booking sends a "Booking confirmed" email, and a cancellation sends a "Booking cancelled" email. The event start is shown in Indian Standard Time, for example `Starts at: 25 Dec 2026, 6:00 PM IST`; the outbox payload keeps the UTC ISO-8601 instant. These are written to an outbox in the same transaction and sent by a background worker, so API responses never wait for SMTP. Delivery is retried up to five times and is at least once. See [architecture.md](architecture.md#transactional-notification-outbox).
 
 Locally, the emails can be read in Mailpit at <http://localhost:8025>.

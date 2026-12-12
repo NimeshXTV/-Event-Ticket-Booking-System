@@ -59,7 +59,7 @@ describe('upcoming event catalog', () => {
     expect(screen.getAllByText('City Hall')).toHaveLength(2)
     expect(screen.getAllByText('Music', { selector: '.event-category' })).toHaveLength(2)
     expect(screen.getAllByText(/₹\s?1,499/)).toHaveLength(2)
-    expect(screen.getAllByText(/15.*Jan.*2027|Jan.*15.*2027/)).toHaveLength(2)
+    expect(screen.getAllByText('16 Jan 2027, 12:00 AM IST')).toHaveLength(2)
     const times = document.querySelectorAll('time[datetime="2027-01-15T18:30:00Z"]')
     expect(times).toHaveLength(2)
     expect(times[0]).toHaveTextContent(/\d{1,2}:\d{2}/)

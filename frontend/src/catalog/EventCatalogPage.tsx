@@ -6,6 +6,7 @@ import { useAuth } from '../auth/auth-state'
 import { ApiError } from '../api/client'
 import { useModalFocus } from '../components/useModalFocus'
 import { EVENT_CATEGORIES } from '../events/categories'
+import { APP_TIME_ZONE, formatIst } from '../time/ist'
 
 type EventSummary = {
   id: number
@@ -60,11 +61,6 @@ const sortOptions = [
   { value: 'name:asc', label: 'Name: A to Z' },
   { value: 'name:desc', label: 'Name: Z to A' },
 ]
-
-const formatDate = (startsAt: string) => new Intl.DateTimeFormat('en-GB', {
-  timeZone: 'UTC', day: 'numeric', month: 'short', year: 'numeric',
-  hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
-}).format(new Date(startsAt))
 
 const formatPrice = (price: number) => new Intl.NumberFormat('en-IN', {
   style: 'currency', currency: 'INR',
@@ -194,7 +190,7 @@ function EventCard({ event, observedAt, onBook }: { event: EventSummary; observe
     <div className="event-card-body">
       <span className="event-category">{event.category}</span>
       <h2><Link to={`/events/${event.id}`} aria-label={`View details for ${event.name}`}>{event.name}</Link></h2>
-      <p className="event-meta"><time dateTime={event.startsAt}>{formatDate(event.startsAt)} UTC</time></p>
+      <p className="event-meta"><time dateTime={event.startsAt}>{formatIst(event.startsAt)}</time></p>
       <p className="event-meta">{event.venue}</p>
       <div className="event-card-footer">
         <div><strong>{formatPrice(event.ticketPrice)}</strong>
@@ -264,6 +260,8 @@ export function EventCatalogPage() {
     queryFn: () => {
       const params = new URLSearchParams({ page: String(page), size: '20', sortBy, direction })
       if (searching) Object.entries(applied).forEach(([key, value]) => { if (value) params.set(key, value) })
+      // Date filters mean Indian calendar days; without timeZone the API would use UTC days.
+      if (searching && (applied.dateFrom || applied.dateTo)) params.set('timeZone', APP_TIME_ZONE)
       return request<EventPage>(`/api/events${searching ? '/search' : ''}?${params}`)
     },
   })
@@ -291,8 +289,8 @@ export function EventCatalogPage() {
         </select></label>
         {draft.category === CUSTOM_CATEGORY && <label>Custom category<input value={customCategory}
           onChange={event => { setCustomCategory(event.target.value); setValidation('') }} /></label>}
-        <label>From date<input type="date" value={draft.dateFrom} onChange={event => change('dateFrom', event.target.value)} /></label>
-        <label>To date<input type="date" value={draft.dateTo} onChange={event => change('dateTo', event.target.value)} /></label>
+        <label>From date (IST)<input type="date" value={draft.dateFrom} onChange={event => change('dateFrom', event.target.value)} /></label>
+        <label>To date (IST)<input type="date" value={draft.dateTo} onChange={event => change('dateTo', event.target.value)} /></label>
         <label>Minimum price<input type="number" min="0" step="0.01" value={draft.priceMin} onChange={event => change('priceMin', event.target.value)} /></label>
         <label>Maximum price<input type="number" min="0" step="0.01" value={draft.priceMax} onChange={event => change('priceMax', event.target.value)} /></label>
       </div>
@@ -351,7 +349,7 @@ export function EventDetailPage() {
       <div className="event-detail-content">
         <span className="event-category">{details.data.category}</span>
         <h1>{details.data.name}</h1>
-        <p className="event-meta"><time dateTime={details.data.startsAt}>{formatDate(details.data.startsAt)} UTC</time></p>
+        <p className="event-meta"><time dateTime={details.data.startsAt}>{formatIst(details.data.startsAt)}</time></p>
         <p className="event-meta">{details.data.venue}</p>
         <strong className="event-detail-price">{formatPrice(details.data.ticketPrice)}</strong>
         <p className="event-seats">{availableSeatsLabel(details.data.availableSeats)}</p>

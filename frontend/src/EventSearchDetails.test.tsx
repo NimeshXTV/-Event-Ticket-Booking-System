@@ -172,8 +172,8 @@ describe('event search', () => {
     expect(screen.queryByRole('textbox', { name: /^custom category$/i })).not.toBeInTheDocument()
   })
 
-  test('sends UTC calendar dates without a timezone shift and retains the inclusive end day', async () => {
-    const boundary = event({ id: 18, name: 'Late Show', startsAt: '2027-03-01T23:59:59Z' })
+  test('asks for IST calendar days when filtering by date, without shifting the chosen dates', async () => {
+    const boundary = event({ id: 18, name: 'Late Show', startsAt: '2027-03-01T18:29:59Z' })
     const fetchMock = vi.fn().mockResolvedValueOnce(login())
       .mockResolvedValueOnce(json(200, page([event()])))
       .mockResolvedValueOnce(json(200, page([boundary])))
@@ -185,7 +185,30 @@ describe('event search', () => {
     const url = requestUrl(fetchMock.mock.calls[2])
     expect(url.searchParams.get('dateFrom')).toBe('2027-03-01')
     expect(url.searchParams.get('dateTo')).toBe('2027-03-01')
-    expect(document.querySelector('time[datetime="2027-03-01T23:59:59Z"]')).toBeInTheDocument()
+    expect(url.searchParams.get('timeZone')).toBe('Asia/Kolkata')
+    expect(screen.getByLabelText('From date (IST)')).toBeInTheDocument()
+    expect(screen.getByLabelText('To date (IST)')).toBeInTheDocument()
+    expect(document.querySelector('time[datetime="2027-03-01T18:29:59Z"]')).toHaveTextContent('1 Mar 2027, 11:59 PM IST')
+  })
+
+  test('asks for IST days with a single-sided date filter and not when no date is chosen', async () => {
+    const fetchMock = vi.fn().mockResolvedValueOnce(login())
+      .mockResolvedValueOnce(json(200, page([event()])))
+      .mockResolvedValueOnce(json(200, page([event()])))
+      .mockResolvedValueOnce(json(200, page([event()])))
+    const user = await openCatalog(fetchMock)
+    fireEvent.change(screen.getByLabelText(/to date/i), { target: { value: '2027-03-31' } })
+    await user.click(screen.getByRole('button', { name: /search events/i }))
+    await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(3))
+    const dated = requestUrl(fetchMock.mock.calls[2])
+    expect(dated.searchParams.get('dateTo')).toBe('2027-03-31')
+    expect(dated.searchParams.has('dateFrom')).toBe(false)
+    expect(dated.searchParams.get('timeZone')).toBe('Asia/Kolkata')
+    fireEvent.change(screen.getByLabelText(/to date/i), { target: { value: '' } })
+    await user.type(screen.getByRole('textbox', { name: /search by name/i }), 'jazz')
+    await user.click(screen.getByRole('button', { name: /search events/i }))
+    await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(4))
+    expect(requestUrl(fetchMock.mock.calls[3]).searchParams.has('timeZone')).toBe(false)
   })
 
   test('validates reversed date and price ranges without sending invalid requests', async () => {

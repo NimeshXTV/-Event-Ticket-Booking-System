@@ -55,7 +55,7 @@ describe('administrative event editing', () => {
     expect(within(form).getByLabelText('Event name')).toHaveValue('Jazz Nights')
     expect(within(form).getByLabelText('Venue')).toHaveValue('City Hall')
     expect(within(form).getByRole('combobox', { name: 'Category' })).toHaveValue('Music')
-    expect(within(form).getByLabelText('Starts at (UTC)')).toHaveValue('2027-01-15T18:30')
+    expect(within(form).getByLabelText('Starts at (IST)')).toHaveValue('2027-01-16T00:00')
     expect(within(form).getByLabelText('Ticket price (INR)')).toHaveValue('1499.00')
     expect(within(form).getByLabelText('Cover image URL (optional)')).toHaveValue('https://images.example.com/jazz.jpg')
     expect(within(form).queryByLabelText(/capacity/i)).not.toBeInTheDocument()
@@ -101,15 +101,15 @@ describe('administrative event editing', () => {
     expect(JSON.parse(String((init as RequestInit).body))).toMatchObject({ category: 'Showcase', name: 'Jazz Showcase' })
   })
 
-  test('sends a changed start time in UTC and a changed venue', async () => {
+  test('sends a changed IST start time as a UTC instant and a changed venue', async () => {
     const fetchMock = vi.fn().mockResolvedValueOnce(login()).mockResolvedValueOnce(json(200, page([event()])))
       .mockResolvedValueOnce(json(200, event())).mockResolvedValue(json(200, page([event()])))
     const { user } = await openEditor(fetchMock)
-    fireEvent.change(screen.getByLabelText('Starts at (UTC)'), { target: { value: '2027-02-01T20:00' } })
+    fireEvent.change(screen.getByLabelText('Starts at (IST)'), { target: { value: '2027-02-01T20:00' } })
     await replace(user, 'Venue', 'Opera House')
     await user.click(screen.getByRole('button', { name: 'Save changes' }))
     const [, init] = (await waitFor(() => { const calls = updateCalls(fetchMock); expect(calls).toHaveLength(1); return calls }))[0]
-    expect(JSON.parse(String((init as RequestInit).body))).toMatchObject({ startsAt: '2027-02-01T20:00:00Z', venue: 'Opera House' })
+    expect(JSON.parse(String((init as RequestInit).body))).toMatchObject({ startsAt: '2027-02-01T14:30:00Z', venue: 'Opera House' })
   })
 
   test('announces a successful update, refreshes event queries and returns focus to the edit button', async () => {
@@ -132,7 +132,7 @@ describe('administrative event editing', () => {
     const fetchMock = vi.fn().mockResolvedValueOnce(login()).mockResolvedValueOnce(json(200, page([event()])))
     const { user } = await openEditor(fetchMock)
     await user.clear(screen.getByLabelText('Event name'))
-    fireEvent.change(screen.getByLabelText('Starts at (UTC)'), { target: { value: '2020-01-01T10:00' } })
+    fireEvent.change(screen.getByLabelText('Starts at (IST)'), { target: { value: '2020-01-01T10:00' } })
     await user.click(screen.getByRole('button', { name: 'Save changes' }))
     expect(screen.getByText('Event name is required.')).toBeInTheDocument()
     expect(screen.getByText('Start time must be in the future.')).toBeInTheDocument()
