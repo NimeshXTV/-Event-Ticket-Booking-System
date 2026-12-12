@@ -46,7 +46,8 @@ class LoginLifetimeConfigurationTest {
         Instant after = Instant.now();
 
         String token = JsonPath.read(body, "$.accessToken");
-        assertThat(jwtDecoder.decode(token).getExpiresAt())
-                .isBetween(before.plusSeconds(299), after.plusSeconds(301));
+        var jwt = jwtDecoder.decode(token);
+        assertThat(jwt.getExpiresAt()).isBetween(before.plusSeconds(299), after.plusSeconds(301));
+        assertThat(jwt.getExpiresAt().getEpochSecond() - jwt.getIssuedAt().getEpochSecond()).isEqualTo(300);
     }
 }
