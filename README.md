@@ -27,7 +27,7 @@ The backend is Java 21 and Spring Boot; Incubyte Careers approved this choice of
 
 **Customers**
 - **Accounts:** register and sign in. Sessions use a 60-minute JWT that survives a page reload in the same browser tab.
-- **Discovery:** browse upcoming events with cover images. Events without their own image show a bundled photograph for their category, and a broken image falls back to it. Search by name, venue, category, date range and price range, and sort and page through the results. Categories are chosen from a predefined list; **Custom category…** lets you type any other category, such as one assigned before the list existed.
+- **Discovery:** browse upcoming events with cover images. Events without their own image show a bundled photograph for their category, on cards, event pages and My Bookings, and a broken image falls back to it. A public **Image credits** page, linked from the sign-in page and the footer, credits each photograph. Search by name, venue, category, date range and price range, and sort and page through the results. Categories are chosen from a predefined list; **Custom category…** lets you type any other category, such as one assigned before the list existed.
 - **Event pages:** see details, price and live seat availability. Sold-out and started events cannot be booked.
 - **Booking:** book tickets through a review dialog. The server takes the price from the event and checks inventory under a row lock. Retries are safe because each booking carries an idempotency key.
 - **My Bookings:** list confirmed and cancelled bookings, and cancel a booking before the event starts, which restores its seats.
@@ -63,7 +63,7 @@ The backend is Java 21 and Spring Boot; Incubyte Careers approved this choice of
   <img src="docs/screenshots/27-dark-mobile-catalog.png" alt="Mobile catalog in the dark theme" width="200">
 </p>
 
-All 27 screenshots, including registration, search, confirmation, the sold-out state, cancellation and the dark theme, are in [docs/screenshots](docs/screenshots/README.md).
+All 29 screenshots, including registration, search, confirmation, the sold-out state, cancellation, the dark theme and the image credits page, are in [docs/screenshots](docs/screenshots/README.md).
 
 ## Tech stack
 
@@ -252,13 +252,13 @@ Run each command from the repository root:
 ```sh
 cd backend && ./mvnw verify                   # 97 tests + JaCoCo report (Docker must be running)
 cd frontend && npm ci && npm run lint && npm test && npm run build
-cd frontend && npm run test:coverage          # 218 tests + V8 coverage report
+cd frontend && npm run test:coverage          # 224 tests + V8 coverage report
 ```
 
 | | Tests | Lines | Branches | Statements / instructions | Functions / methods |
 |---|---|---|---|---|---|
 | Backend (JaCoCo) | 97 | 96.0% | 81.3% | 96.5% | 97.3% |
-| Frontend (Vitest V8) | 218 | 98.05% | 92.84% | 96.39% | 95.67% |
+| Frontend (Vitest V8) | 224 | 98.07% | 92.90% | 96.42% | 95.73% |
 
 The backend tests run the full application against real PostgreSQL and Redis containers, including concurrency tests for overselling, cancellation, idempotency and outbox claims. Coverage is reported, not enforced.
 
@@ -275,7 +275,7 @@ Reports are written to `backend/target/site/jacoco/index.html` and `frontend/cov
 - **Redis catalog cache:** uses generation keys and a short TTL, and falls back to the database. A failed invalidation can show a page up to 60 seconds old. Booking always checks live inventory.
 - **Fixed Indian Standard Time:** the server stores and the API exchanges UTC ISO-8601 instants. The web app shows every date and time in IST (`Asia/Kolkata`, for example `25 Dec 2026, 6:00 PM IST`), reads admin start times as IST, and searches dates as IST calendar days through the optional `timeZone` parameter. Emails show IST too. The zone is fixed, so output does not depend on the browser or server zone; there are no per-user time zones.
 - **Theme as CSS tokens:** the dark theme is one block of semantic colour tokens and overrides keyed on `data-theme="dark"`, so the light styles stay unchanged and no styling library was added. An inline script in `index.html` applies the saved theme before the bundle loads to avoid a light flash. The trade-off is that new components need a matching dark rule.
-- **Bundled cover photographs:** ten WebP photographs from Wikimedia Commons (about 1 MB in total) ship with the frontend rather than being fetched from a third party at runtime. Their sources, authors and licences are in [frontend/src/assets/covers/ATTRIBUTION.md](frontend/src/assets/covers/ATTRIBUTION.md).
+- **Bundled cover photographs:** ten WebP photographs from Wikimedia Commons (about 1 MB in total) ship with the frontend rather than being fetched from a third party at runtime. Their sources, authors and licences are in [frontend/src/assets/covers/ATTRIBUTION.md](frontend/src/assets/covers/ATTRIBUTION.md) and on the public `/credits` page, whose data a test keeps in step with that file.
 - **Stateless JWT:** no server-side sessions. There are no refresh tokens or revocation, so a token stays valid until it expires.
 - **Token in `sessionStorage`:** a reload keeps the user signed in. Only the token is stored; role and expiry are read from its claims on every load, so a reload never extends the session, and an expired or malformed token is discarded. The cost is that any script running on the page can read the token, so a cross-site scripting flaw could steal it until it expires. React escapes rendered text and the app does not inject raw HTML, but no Content Security Policy is configured. An HttpOnly cookie would avoid this exposure, but it needs CSRF protection and backend changes, which are out of scope. Storage is per tab and is normally cleared when the tab closes, but a browser that restores sessions can bring it back, so closing a tab is not a guaranteed logout. Use **Log out** on shared computers.
 
