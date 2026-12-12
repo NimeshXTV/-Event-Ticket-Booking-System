@@ -1,0 +1,127 @@
+# EventBook test report
+
+| | |
+|---|---|
+| Date | 2026-12-12 |
+| Branch | `chore/final-qa-documentation` |
+| Tested commit | `8e53cd5`. Its application code and tests are the same as the Phase 13A approval commit `ef21a85`; the commits since then only add documentation and screenshots. |
+| Environment | Linux; Java 21.0.6; Node.js 22.23.1; Docker 29.1.3 (Testcontainers). CI uses Temurin Java 21 and Node.js 22 on `ubuntu-latest`. |
+| Evidence | [evidence/phase-13b](evidence/phase-13b). The logs are copied unedited, and each run has its own file name. |
+
+## Summary
+
+| Check | Command | Result |
+|---|---|---|
+| Backend build, tests and coverage | `cd backend && ./mvnw -B verify` | **84 tests**: 0 failures, 0 errors, 0 skipped. BUILD SUCCESS, exit 0 |
+| Frontend tests and coverage | `cd frontend && npm run test:coverage` | **137 tests** in 15 files, all passed, exit 0 |
+| Frontend lint | `cd frontend && npm run lint` | exit 0 |
+| Frontend type check and production build | `cd frontend && npm run build` (runs `tsc -b` then `vite build`) | exit 0 |
+| **Total** | | **221 automated tests, all passing** |
+
+GitHub Actions ([`.github/workflows/ci.yml`](../.github/workflows/ci.yml)) runs the same checks on pushes and pull requests:
+- backend job: `./mvnw -B verify`, uploading the JaCoCo report
+- frontend job: `npm ci`, lint, tests and build
+
+## Coverage
+
+| Area | Tool | Lines | Branches | Statements / instructions | Functions / methods |
+|---|---|---|---|---|---|
+| Backend | JaCoCo (from `mvnw verify`) | **95.8%** (682/712) | **81.0%** (171/211) | **96.4%** instructions (3805/3946) | **97.1%** (204/210) |
+| Frontend | Vitest V8 | **97.71%** | **92.76%** | **96.16%** statements | **94.96%** |
+
+These figures match the Phase 13A baseline exactly.
+
+**Scope:**
+- **Backend:** all production classes under `backend/src/main/java`, measured during the full `verify` run, including the integration tests against real PostgreSQL and Redis. JaCoCo only reports; no minimum is enforced, so the build does not fail on coverage.
+- **Frontend:** `src/**/*.{ts,tsx}`, excluding test files and `src/test/**`. No threshold is enforced.
+
+**Reports:**
+- [frontend HTML report](evidence/phase-13a/coverage-reports/frontend/index.html)
+- [backend HTML report](evidence/phase-13a/coverage-reports/backend/index.html)
+
+They were generated at `ef21a85` and still apply, because the application code has not changed since. Open them from a local checkout, since GitHub shows HTML files as source.
+
+**What coverage doesn't show:** high line coverage does not prove every behaviour is tested. Lower backend branch coverage (81%) mostly reflects defensive and error branches, such as configuration validation and SMTP failure classification.
+
+## Backend tests
+
+The backend suite is mostly end-to-end HTTP tests. Each test starts the full Spring Boot application against **real PostgreSQL 17 and Redis 7 containers** (Testcontainers, `TestcontainersConfiguration`). SMTP is simulated with GreenMail. Flyway runs every migration before the tests, and Hibernate validates the schema.
+
+| Area | Test classes |
+|---|---|
+| Registration, login, JWT and roles | `RegistrationAcceptanceTest`, `RegistrationErrorsTest`, `LoginAcceptanceTest`, `LoginValidationTest`, `LoginLifetimeConfigurationTest`, `AuthorizationTest`, `AdminProvisioningTest`, the `auth` package tests |
+| Event management and discovery | `EventManagementAcceptanceTest`, `EventDiscoveryAcceptanceTest` |
+| Booking and idempotency | `BookingAcceptanceTest`, `BookingIdempotencyAcceptanceTest` |
+| History and cancellation | `BookingHistoryCancellationAcceptanceTest` |
+| Catalog cache | `EventCatalogCacheAcceptanceTest`, plus `EventCatalogCacheFailureTest` for falling back when Redis is unavailable |
+| Email outbox and delivery | `NotificationDeliveryAcceptanceTest` |
+| Public health endpoint | `HealthEndpointTest` |
+
+**Concurrency tests against real PostgreSQL:** these start competing requests at the same moment and then check the database state, not just the responses.
+- **No overselling:** competing bookings for the last seats never oversell, and exactly one booking wins.
+- **Bookings and admin changes:**
+  - A booking racing a deletion, or a start-time or venue change, ends in one valid outcome, because both take the event lock in order.
+  - So does a cancellation racing a deletion or a restricted update.
+- **Seat additions:** concurrent seat additions lose no updates.
+- **Cancellation:** concurrent cancellations of one booking restore seats and create the outbox row exactly once.
+- **Idempotency:**
+  - Concurrent identical requests produce one booking and one outbox row.
+  - Concurrent requests with the same key but different contents produce one winner and one `409`.
+  - An expired key can be reused safely by concurrent requests.
+- **Registration:** concurrent duplicate registrations create only one user.
+- **Cache:** filling the cache while seats change concurrently leaves the new generation fresh.
+- **Rollback:** a failure writing the outbox or the idempotency record rolls back the booking, the seat change and the outbox completely; the same holds for cancellation.
+- **Outbox claims:** concurrent workers claim a row only once, and a worker holding a stale claim token cannot complete a recovered claim. Further tests cover retries and terminal failures.
+
+## Frontend tests
+
+The frontend uses Vitest and Testing Library in jsdom: 15 files and 137 tests. They render real components with a mocked `fetch`, and query the page by role, label and accessible name. They cover:
+- **Sign-in:** sign-in and registration validation and errors, the in-memory session, logout, and expiry when a request returns 401.
+- **Routing:** route guards, including the ADMIN-only `/admin` route.
+- **Catalog:** search filters, sorting and pagination.
+- **Booking:** the booking dialog, including idempotency-key reuse on retry, confirmation, and sold-out or started events.
+- **My Bookings:** history and cancellation.
+- **Admin:** create, edit, add seats and delete, including the 409 conflict.
+- **Dialogs:** focus containment (Phase 13A).
+- **Cache refresh:** query invalidation after every successful change.
+
+## End-to-end verification
+
+The repository has no automated browser end-to-end tests (no Playwright or Cypress). End-to-end behaviour was checked manually or with scripted browser runs against the real stack: Spring Boot, PostgreSQL, Redis, Mailpit and Vite.
+
+| When | What | Evidence |
+|---|---|---|
+| Phase 11 | Customer catalog, details and booking flow, at desktop, tablet and mobile sizes | [phase-11-screenshots](evidence/phases-01-11/phase-11-screenshots) |
+| Phase 12C | Two-tab admin and customer workflow: create, search, book, view history, refused delete (409), cancel, delete. Mailpit received the confirmation and cancellation emails. | [phase-12-checkpoint.md](phase-12-checkpoint.md), [evidence/phase-12/12c](evidence/phase-12/12c) |
+| Phase 13A | Chrome checks of focus containment in the booking, cancellation and admin deletion dialogs: backdrop, Tab and Shift+Tab, Escape, focus return, and a refused deletion | [evidence/phase-13a](evidence/phase-13a/README.md) |
+| Phase 13B | Setup followed from the README in a fresh clone, on a new database. Then a scripted headless-Chrome run: the provisioned admin created 8 events through the admin form; a customer booked, reached a sold-out state, cancelled, and viewed My Bookings; desktop and mobile screenshots were taken | [screenshots](screenshots/README.md), [evidence/phase-13b](evidence/phase-13b) |
+
+## Accessibility and responsive checks
+
+- **Covered:**
+  - Automated tests query by role and accessible name, so missing labels or roles make them fail.
+  - Dialogs have `role="dialog"`, `aria-modal` and a labelled heading. They contain focus and return it when closed; tests and Chrome checks both cover this.
+  - Status messages use live regions.
+- **Responsive layouts:**
+  - Phase 11: checked at tablet and mobile sizes.
+  - Phase 13B: captured at 390×844, covering the catalog, event card, navigation menu and My Bookings.
+- **Not covered:**
+  - No screen reader was tested.
+  - No automated accessibility scanner (such as axe or Lighthouse) was run.
+  - No contrast audit was done.
+  - Browser checks used Chromium-based browsers only.
+  - The page behind an open dialog is not made inert and its scroll is not locked (see [evidence/phase-13a](evidence/phase-13a/README.md)).
+  - Native `datetime-local` and `date` fields were filled programmatically during automation; manual keyboard checks of them are still needed.
+
+## Known gaps
+
+- **No automated browser tests:** end-to-end checks are manual or scripted runs, not part of CI.
+- **No load or performance testing:** concurrency tests prove correctness under contention, not throughput or latency.
+- **No coverage thresholds:** the build does not fail on coverage.
+- **Health status with a dependency down:** there is no automated test of `/actuator/health` while Redis or SMTP is unavailable.
+- **Swagger UI not open to browsers:** `/swagger-ui` and `/v3/api-docs` require a bearer token, so the interactive docs page cannot be opened in a plain browser.
+- **Scope limitations from Phase 12:**
+  - the admin listing shows only upcoming events
+  - there are no field-level validation messages from the server
+  - changes are not pushed between open sessions
+- **Accessibility gaps:** listed above.

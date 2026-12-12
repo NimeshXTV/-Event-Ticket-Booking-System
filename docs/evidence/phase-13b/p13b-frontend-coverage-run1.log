@@ -1,0 +1,45 @@
+
+> frontend@0.0.0 test:coverage
+> vitest run --coverage
+
+
+ RUN  v5.1.2 /home/nimesh/IncubyteAssessment/Event-Ticket-Booking-System/frontend
+      Coverage enabled with v8
+
+
+ Test Files  15 passed (15)
+      Tests  137 passed (137)
+   Start at  14:40:51
+   Duration  19.23s (tests 66%, environment 20%, import 6%, setup 5%, transform 2%, worker 1%)
+
+[34m % [39m[2mCoverage report from [22m[33mv8[39m
+-------------------|---------|----------|---------|---------|-------------------
+File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+-------------------|---------|----------|---------|---------|-------------------
+All files          |   96.16 |    92.76 |   94.96 |   97.71 |                   
+ src               |      84 |     92.3 |      75 |      80 |                   
+  App.tsx          |    87.5 |     92.3 |      75 |   84.21 | 24,27,35          
+  main.tsx         |       0 |      100 |     100 |       0 | 6                 
+ src/admin         |   98.21 |    93.96 |     100 |     100 |                   
+  ...ventsPage.tsx |   98.21 |    93.96 |     100 |     100 | ...73,205,214,285 
+ src/api           |   95.65 |    88.88 |   66.66 |     100 |                   
+  client.ts        |   95.65 |    88.88 |   66.66 |     100 | 7                 
+ src/auth          |   97.29 |     87.5 |     100 |     100 |                   
+  AuthContext.tsx  |   97.29 |    88.88 |     100 |     100 | 45-55             
+  AuthPages.tsx    |     100 |    89.28 |     100 |     100 | 42-48,74          
+  auth-state.ts    |      80 |       50 |     100 |     100 | 20                
+ src/bookings      |   98.33 |     90.9 |     100 |     100 |                   
+  ...storyPage.tsx |   98.33 |     90.9 |     100 |     100 | 50,70-84,108,123  
+ src/catalog       |   93.66 |    94.11 |   93.33 |      95 |                   
+  ...talogPage.tsx |   93.66 |    94.11 |   93.33 |      95 | ...27-228,256,292 
+ src/components    |     100 |    96.87 |     100 |     100 |                   
+  FormField.tsx    |     100 |    85.71 |     100 |     100 | 4                 
+-------------------|---------|----------|---------|---------|-------------------
+
+=============================== Coverage summary ===============================
+Statements   : 96.16% ( 502/522 )
+Branches     : 92.76% ( 372/401 )
+Functions    : 94.96% ( 132/139 )
+Lines        : 97.71% ( 427/437 )
+================================================================================
+frontend exit=0
