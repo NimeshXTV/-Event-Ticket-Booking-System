@@ -5,6 +5,7 @@ import { Link, useParams } from 'react-router-dom'
 import { useAuth } from '../auth/auth-state'
 import { ApiError } from '../api/client'
 import { useModalFocus } from '../components/useModalFocus'
+import { EVENT_CATEGORIES } from '../events/categories'
 
 type EventSummary = {
   id: number
@@ -269,7 +270,10 @@ export function EventCatalogPage() {
       <div className="catalog-filter-grid">
         <label>Search by name<input type="text" value={draft.name} onChange={event => change('name', event.target.value)} /></label>
         <label>Venue<input value={draft.venue} onChange={event => change('venue', event.target.value)} /></label>
-        <label>Category<input value={draft.category} onChange={event => change('category', event.target.value)} /></label>
+        <label>Category<select value={draft.category} onChange={event => change('category', event.target.value)}>
+          <option value="">All categories</option>
+          {EVENT_CATEGORIES.map(category => <option key={category} value={category}>{category}</option>)}
+        </select></label>
         <label>From date<input type="date" value={draft.dateFrom} onChange={event => change('dateFrom', event.target.value)} /></label>
         <label>To date<input type="date" value={draft.dateTo} onChange={event => change('dateTo', event.target.value)} /></label>
         <label>Minimum price<input type="number" min="0" step="0.01" value={draft.priceMin} onChange={event => change('priceMin', event.target.value)} /></label>
