@@ -1,8 +1,9 @@
-import { useEffect, useRef, useState } from 'react'
-import type { FormEvent, KeyboardEvent } from 'react'
+import { useRef, useState } from 'react'
+import type { FormEvent } from 'react'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { useAuth } from '../auth/auth-state'
 import { ApiError } from '../api/client'
+import { useModalFocus } from '../components/useModalFocus'
 
 type AdminEvent = {
   id: number; eventCode: string; name: string; venue: string; category: string; startsAt: string
@@ -197,25 +198,8 @@ function DeleteEventDialog({ event, onClose, onDeleted }: {
   const [error, setError] = useState('')
   const inFlight = useRef(false)
   const dialogRef = useRef<HTMLDivElement>(null)
-  const keepRef = useRef<HTMLButtonElement>(null)
-  const confirmRef = useRef<HTMLButtonElement>(null)
 
-  useEffect(() => { if (pending) dialogRef.current?.focus() }, [pending])
-
-  const handleKeyDown = (keyEvent: KeyboardEvent<HTMLDivElement>) => {
-    if (keyEvent.key === 'Escape' && !pending) onClose()
-    if (keyEvent.key !== 'Tab') return
-    if (pending) {
-      keyEvent.preventDefault()
-      dialogRef.current?.focus()
-    } else if (keyEvent.shiftKey && document.activeElement === keepRef.current) {
-      keyEvent.preventDefault()
-      confirmRef.current?.focus()
-    } else if (!keyEvent.shiftKey && document.activeElement === confirmRef.current) {
-      keyEvent.preventDefault()
-      keepRef.current?.focus()
-    }
-  }
+  const { onDialogKeyDown, onBackdropMouseDown } = useModalFocus(dialogRef, pending, onClose)
 
   const confirm = async () => {
     if (inFlight.current || conflict) return
@@ -234,17 +218,17 @@ function DeleteEventDialog({ event, onClose, onDeleted }: {
     }
   }
 
-  return <div className="booking-backdrop" role="presentation">
+  return <div className="booking-backdrop" role="presentation" onMouseDown={onBackdropMouseDown}>
     <div className="booking-dialog" role="dialog" aria-modal="true" aria-labelledby="delete-event-title"
-      ref={dialogRef} tabIndex={-1} onKeyDown={handleKeyDown}>
+      ref={dialogRef} tabIndex={-1} onKeyDown={onDialogKeyDown}>
       <span className="overline">REVIEW YOUR DECISION</span>
       <h2 id="delete-event-title">Delete event</h2>
       <p className="booking-event-name">{event.name} · {event.eventCode}</p>
       <p>Customers will no longer see this event.</p>
       {error && <p className="catalog-validation" role="alert">{error}</p>}
       <div className="booking-actions">
-        <button ref={keepRef} autoFocus type="button" className="catalog-clear" disabled={pending} onClick={onClose}>Keep event</button>
-        <button ref={confirmRef} type="button" className="event-book-button" disabled={pending || conflict}
+        <button autoFocus type="button" className="catalog-clear" disabled={pending} onClick={onClose}>Keep event</button>
+        <button type="button" className="event-book-button" disabled={pending || conflict}
           onClick={() => void confirm()}>{pending ? 'Deleting…' : 'Confirm deletion'}</button>
       </div>
     </div>
