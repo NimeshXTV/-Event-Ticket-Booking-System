@@ -108,6 +108,16 @@ class EventManagementAcceptanceTest {
     }
 
     @Test
+    void explicitNullEventCodeIsTreatedAsOmittedAndGenerated() throws Exception {
+        var body = new java.util.HashMap<Object, Object>(json.readValue(event("IGNORED"), Map.class));
+        body.put("eventCode", null);
+        String response = mvc.perform(post("/api/events").header("Authorization", bearer("ADMIN"))
+                        .contentType(MediaType.APPLICATION_JSON).content(json.writeValueAsString(body)))
+                .andExpect(status().isCreated()).andReturn().getResponse().getContentAsString();
+        assertThat(json.readTree(response).get("eventCode").asString()).matches("EVT-[0-9A-Z]{10}");
+    }
+
+    @Test
     void explicitlyBlankOrOversizedEventCodesAreStillRejected() throws Exception {
         String valid = event("BLANK-" + UUID.randomUUID());
         for (String invalidCode : new String[]{"", "   ", "C".repeat(65)}) {
