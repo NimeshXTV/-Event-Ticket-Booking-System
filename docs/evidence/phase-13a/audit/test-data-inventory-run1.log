@@ -1,0 +1,15 @@
+BEGIN
+users by role | ADMIN | 2
+users by role | USER | 10
+user email domains | example.test | 12
+events by code prefix | P11 | 26 | 0 | 11
+events by code prefix | P12A | 4 | 0 | 2
+events by code prefix | P12B | 2 | 1 | 0
+events by code prefix | P12C | 1 | 1 | 0
+bookings by status | CONFIRMED | 8
+bookings by status | CANCELLED | 4
+outbox by status | SENT | 16
+idempotency rows | 5 | 0
+COMMIT
+mailpit messages total 16
+event-ticket-booking-system_postgres_data

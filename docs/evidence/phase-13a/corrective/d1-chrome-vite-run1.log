@@ -1,0 +1,23 @@
+
+  VITE v8.4.2  ready in 431 ms
+
+  ➜  Local:   http://localhost:5173/
+  ➜  Network: use --host to expose
+1:51:44 pm [vite] http proxy error: /api/events
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1638:16)
+1:51:45 pm [vite] http proxy error: /api/events
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1638:16)
+1:51:46 pm [vite] http proxy error: /api/events
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1638:16)
+1:51:47 pm [vite] http proxy error: /api/events
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1638:16)
+1:51:48 pm [vite] http proxy error: /api/events
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1638:16)
+1:51:49 pm [vite] http proxy error: /api/events
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1638:16)
