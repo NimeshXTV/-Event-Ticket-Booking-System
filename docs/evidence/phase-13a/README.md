@@ -54,7 +54,7 @@ These are the raw logs from the Phase 13A audit and corrective work, copied byte
 
 The reports come from the final verification run.
 
-- [coverage/frontend](coverage/frontend): Vitest V8 HTML report and `coverage-summary.json`.
+- [coverage-reports/frontend](coverage-reports/frontend): Vitest V8 HTML report and `coverage-summary.json`.
 
   | Metric | Coverage | Covered / total |
   |---|---|---|
@@ -65,7 +65,7 @@ The reports come from the final verification run.
 
   Every application file under `src` is measured, including `main.tsx` (0%). Only tests and test setup are excluded.
 
-- [coverage/backend](coverage/backend): JaCoCo CSV and XML.
+- [coverage-reports/backend](coverage-reports/backend): JaCoCo CSV and XML.
 
   | Metric | Coverage | Covered / total |
   |---|---|---|
