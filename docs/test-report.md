@@ -2,9 +2,9 @@
 
 | | |
 |---|---|
-| Date | 2026-12-12 |
-| Branch | `feature/dark-mode` |
-| Tested commit | `0949949` (dark theme, category cover photographs in cards, details and My Bookings, and the image credits page). The figures below replace the Phase 13B results; the sections on earlier phases describe the evidence recorded then. |
+| Date | 2026-12-13 |
+| Branch | `feature/aws-deployment` |
+| Tested commit | `34d7086` (production deployment configuration and anonymous liveness and readiness probes). The figures below replace the earlier results; the sections on earlier phases describe the evidence recorded then. |
 | Environment | Linux; Java 21.0.6; Node.js 22.23.1; Docker 29.1.3 (Testcontainers). CI uses Temurin Java 21 and Node.js 22 on `ubuntu-latest`. |
 | Evidence | Raw logs for this run are kept in the developer's private evidence backup, not in the repository. Earlier phases: [evidence/phase-13b](evidence/phase-13b). |
 
@@ -12,12 +12,12 @@
 
 | Check | Command | Result |
 |---|---|---|
-| Backend build, tests and coverage | `cd backend && ./mvnw -B verify` | **97 tests**: 0 failures, 0 errors, 0 skipped. BUILD SUCCESS, exit 0 |
+| Backend build, tests and coverage | `cd backend && ./mvnw -B verify` | **99 tests**: 0 failures, 0 errors, 0 skipped. BUILD SUCCESS, exit 0 |
 | Frontend tests and coverage | `cd frontend && npm run test:coverage` | **224 tests** in 22 files, all passed, exit 0 |
 | Frontend lint | `cd frontend && npm run lint` | exit 0 |
 | Frontend type check and production build | `cd frontend && npx tsc -b --noEmit`, then `npm run build` (runs `tsc -b` then `vite build`) | exit 0 |
 | Whitespace | `git diff --check` over the branch | exit 0 |
-| **Total** | | **321 automated tests, all passing** |
+| **Total** | | **323 automated tests, all passing** |
 
 GitHub Actions ([`.github/workflows/ci.yml`](../.github/workflows/ci.yml)) runs the same checks on pushes and pull requests:
 - backend job: `./mvnw -B verify`, uploading the JaCoCo report
@@ -27,7 +27,7 @@ GitHub Actions ([`.github/workflows/ci.yml`](../.github/workflows/ci.yml)) runs 
 
 | Area | Tool | Lines | Branches | Statements / instructions | Functions / methods |
 |---|---|---|---|---|---|
-| Backend | JaCoCo (from `mvnw verify`) | **96.0%** (713/743) | **81.3%** (183/225) | **96.5%** instructions (3951/4095) | **97.3%** (213/219) |
+| Backend | JaCoCo (from `mvnw verify`) | **96.0%** (714/744) | **81.3%** (183/225) | **96.5%** instructions (3959/4103) | **97.3%** (213/219) |
 | Frontend | Vitest V8 | **98.07%** | **92.90%** | **96.42%** statements | **95.73%** |
 
 **Scope:**
@@ -55,6 +55,7 @@ The backend suite is mostly end-to-end HTTP tests. Each test starts the full Spr
 | Catalog cache | `EventCatalogCacheAcceptanceTest`, plus `EventCatalogCacheFailureTest` for falling back when Redis is unavailable |
 | Email outbox and delivery | `NotificationDeliveryAcceptanceTest` |
 | Public health endpoint | `HealthEndpointTest` |
+| Liveness and readiness probes stay UP while Redis and SMTP are down; overall health reports the outage | `HealthProbeTest` |
 
 **Concurrency tests against real PostgreSQL:** these start competing requests at the same moment and then check the database state, not just the responses.
 - **No overselling:** competing bookings for the last seats never oversell, and exactly one booking wins.
@@ -99,6 +100,7 @@ The repository has no automated browser end-to-end tests (no Playwright or Cypre
 | Phase 13A | Chrome checks of focus containment in the booking, cancellation and admin deletion dialogs: backdrop, Tab and Shift+Tab, Escape, focus return, and a refused deletion | [evidence/phase-13a](evidence/phase-13a/README.md) |
 | Phase 13B | Setup followed from the README in a fresh clone, on a new database. Then a scripted headless-Chrome run: the provisioned admin created 8 events through the admin form; a customer booked, reached a sold-out state, cancelled, and viewed My Bookings; desktop and mobile screenshots were taken | [screenshots](screenshots/README.md), [evidence/phase-13b](evidence/phase-13b) |
 | Dark theme | Scripted headless-Chrome run on an isolated stack (its own database and Redis index): 30 checks passed. They covered the first visit, the toggle by Tab and Enter, reload, sign-in and sign-out persistence, each category photograph, custom image precedence, the broken-image fallback, Escape on the booking and cancellation dialogs, and a sweep of 44 page states (seven routes, light and dark, at 1440, 768 and 390 px wide) with no horizontal overflow, no broken images and the toggle visible. | [screenshots 19–27](screenshots/README.md) |
+| Production deployment configuration | Local production-like stack built from the production images and `deploy/compose.prod.yaml`, with a TLS PostgreSQL 17, Mailpit and Pebble (Let's Encrypt's test CA). Checks: 33 end-to-end checks through Nginx over verified HTTPS; 20 outage and restart checks; Redis eviction; certificate issuance and renewal; and a browser Content-Security-Policy check with a negative control. Details are in [deployment.md](deployment.md#validation). Two restart checks first failed because `docker kill` counts as a manual stop; they passed when repeated with an in-container crash. | Private evidence backup |
 | My Bookings covers and image credits | The same scripted run, extended (run 3 at `0949949`): 37 checks passed and 52 page states swept. Added checks: category photographs and no fallback text in My Bookings, with cancellation still offered; a guest reaching `/credits` from the sign-in page; ten entries with source links, nine licence links and five share-alike notices; all new-tab links `noopener`; the signed-in footer link; no overflow at 390 px. | Private evidence backup |
 
 ## Accessibility and responsive checks
@@ -123,7 +125,6 @@ The repository has no automated browser end-to-end tests (no Playwright or Cypre
 - **No automated browser tests:** end-to-end checks are manual or scripted runs, not part of CI.
 - **No load or performance testing:** concurrency tests prove correctness under contention, not throughput or latency.
 - **No coverage thresholds:** the build does not fail on coverage.
-- **Health status with a dependency down:** there is no automated test of `/actuator/health` while Redis or SMTP is unavailable.
 - **Swagger UI not open to browsers:** `/swagger-ui` and `/v3/api-docs` require a bearer token, so the interactive docs page cannot be opened in a plain browser.
 - **Scope limitations from Phase 12:**
   - the admin listing shows only upcoming events
