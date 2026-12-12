@@ -98,6 +98,28 @@ class EventManagementAcceptanceTest {
     }
 
     @Test
+    void omittedEventCodeIsGeneratedAsAUniqueReadableCode() throws Exception {
+        String first = createWithoutCode();
+        String second = createWithoutCode();
+        assertThat(first).matches("EVT-[0-9A-Z]{10}");
+        assertThat(second).matches("EVT-[0-9A-Z]{10}").isNotEqualTo(first);
+        assertThat(jdbc.queryForObject("select count(*) from events where event_code in (?, ?)",
+                Integer.class, first, second)).isEqualTo(2);
+    }
+
+    @Test
+    void explicitlyBlankOrOversizedEventCodesAreStillRejected() throws Exception {
+        String valid = event("BLANK-" + UUID.randomUUID());
+        for (String invalidCode : new String[]{"", "   ", "C".repeat(65)}) {
+            mvc.perform(post("/api/events").header("Authorization", bearer("ADMIN"))
+                            .contentType(MediaType.APPLICATION_JSON)
+                            .content(json.writeValueAsString(withCode(valid, invalidCode))))
+                    .andExpect(status().isBadRequest())
+                    .andExpect(jsonPath("$.status").value(400));
+        }
+    }
+
+    @Test
     void addingSeatsAndSoftDeletionObserveInventoryLifecycle() throws Exception {
         long id = create("SEATS-" + UUID.randomUUID());
         mvc.perform(post("/api/events/{id}/add-seats", id).header("Authorization", bearer("ADMIN"))
@@ -227,6 +249,21 @@ class EventManagementAcceptanceTest {
                         .contentType(MediaType.APPLICATION_JSON).content(event(code)))
                 .andExpect(status().isCreated()).andReturn().getResponse().getContentAsString();
         return json.readTree(response).get("id").asLong();
+    }
+
+    private String createWithoutCode() throws Exception {
+        var body = new java.util.HashMap<>(json.readValue(event("IGNORED"), Map.class));
+        body.remove("eventCode");
+        String response = mvc.perform(post("/api/events").header("Authorization", bearer("ADMIN"))
+                        .contentType(MediaType.APPLICATION_JSON).content(json.writeValueAsString(body)))
+                .andExpect(status().isCreated()).andReturn().getResponse().getContentAsString();
+        return json.readTree(response).get("eventCode").asString();
+    }
+
+    private Map<?, ?> withCode(String body, String code) throws Exception {
+        var copy = new java.util.HashMap<Object, Object>(json.readValue(body, Map.class));
+        copy.put("eventCode", code);
+        return copy;
     }
 
     private String event(String code) throws Exception {
