@@ -1,0 +1,24 @@
+# Bootstrap mode, used until a trusted certificate exists: only the ACME HTTP-01 challenge and a
+# maintenance response are served. No application, sign-in or API route is reachable.
+server {
+    listen 80 default_server;
+    server_name ${PUBLIC_HOST};
+
+    location ^~ /.well-known/acme-challenge/ {
+        root /var/www/acme;
+        default_type text/plain;
+    }
+
+    location = /nginx-health {
+        access_log off;
+        allow 127.0.0.1;
+        deny all;
+        return 200 "bootstrap\n";
+    }
+
+    location / {
+        add_header Retry-After 600 always;
+        default_type text/plain;
+        return 503 "EventBook is being set up. Please try again shortly.\n";
+    }
+}

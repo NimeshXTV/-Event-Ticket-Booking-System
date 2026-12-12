@@ -1,0 +1,80 @@
+# Application mode, used once /etc/letsencrypt/live/eventbook/ holds a certificate.
+# Port 80 serves only the ACME challenge (for renewals) and a redirect to HTTPS.
+server {
+    listen 80 default_server;
+    server_name ${PUBLIC_HOST};
+
+    location ^~ /.well-known/acme-challenge/ {
+        root /var/www/acme;
+        default_type text/plain;
+    }
+
+    location = /nginx-health {
+        access_log off;
+        allow 127.0.0.1;
+        deny all;
+        return 200 "app\n";
+    }
+
+    location / {
+        return 301 https://${PUBLIC_HOST}$request_uri;
+    }
+}
+
+server {
+    listen 443 ssl default_server;
+    http2 on;
+    server_name ${PUBLIC_HOST};
+
+    ssl_certificate /etc/letsencrypt/live/eventbook/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/eventbook/privkey.pem;
+    ssl_protocols TLSv1.2 TLSv1.3;
+    ssl_prefer_server_ciphers off;
+    ssl_session_cache shared:TLS:5m;
+    ssl_session_timeout 1h;
+    ssl_session_tickets off;
+
+    root /usr/share/nginx/html;
+    include /etc/nginx/eventbook/security-headers.conf;
+
+    # Resolve the backend per request through Docker's DNS, so Nginx starts and keeps serving the
+    # frontend even while the backend container is restarting.
+    resolver 127.0.0.11 valid=10s ipv6=off;
+    set $backend http://backend:8080;
+
+    location /api/auth/ {
+        limit_req zone=auth burst=10 nodelay;
+        include /etc/nginx/eventbook/proxy.conf;
+        proxy_pass $backend;
+    }
+
+    location /api/ {
+        include /etc/nginx/eventbook/proxy.conf;
+        proxy_pass $backend;
+    }
+
+    # Management and API documentation paths are never proxied.
+    location ~ ^/(actuator|v3/api-docs|swagger-ui) {
+        return 404;
+    }
+
+    # Hashed build output: cache for a year, and a missing file is a real 404.
+    location /assets/ {
+        try_files $uri =404;
+        include /etc/nginx/eventbook/security-headers.conf;
+        add_header Cache-Control "public, max-age=31536000, immutable" always;
+    }
+
+    # There is no favicon; answer the browser's automatic request without an error.
+    location = /favicon.ico {
+        access_log off;
+        return 204;
+    }
+
+    # Single-page application: every other route loads index.html, which is never cached.
+    location / {
+        try_files $uri /index.html;
+        include /etc/nginx/eventbook/security-headers.conf;
+        add_header Cache-Control "no-cache" always;
+    }
+}
