@@ -1,0 +1,431 @@
+[INFO] Scanning for projects...
+[INFO] Loaded 24837 auto-discovered prefixes for remote repository central (prefixes-central.txt)
+[INFO] 
+[INFO] ---------------------< com.ticketbooking:backend >----------------------
+[INFO] Building  0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] Loaded 24837 auto-discovered prefixes for remote repository maven-central (prefixes-maven-central.txt)
+[WARNING] Could not transfer metadata /.meta/prefixes.txt from/to flyway-community-db-support (https://maven.pkg.github.com/flyway/flyway-community-db-support): HTTP Status: 401
+[INFO] 
+[INFO] --- jacoco:0.8.11:prepare-agent (default) @ backend ---
+[INFO] argLine set to -javaagent:/home/nimesh/.m2/repository/org/jacoco/org.jacoco.agent/0.8.11/org.jacoco.agent-0.8.11-runtime.jar=destfile=/home/nimesh/IncubyteAssessment/Event-Ticket-Booking-System/backend/target/jacoco.exec
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ backend ---
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] Copying 2 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.14.1:compile (default-compile) @ backend ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ backend ---
+[INFO] Copying 1 resource from src/test/resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.14.1:testCompile (default-testCompile) @ backend ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ backend ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.ticketbooking.BackendApplicationTests
+01:34:00.346 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.ticketbooking.BackendApplicationTests]: BackendApplicationTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+01:34:00.495 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.ticketbooking.BackendApplication for test class com.ticketbooking.BackendApplicationTests
+01:34:00.668 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.ticketbooking.BackendApplicationTests]: BackendApplicationTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+01:34:00.674 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.ticketbooking.BackendApplication for test class com.ticketbooking.BackendApplicationTests
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::               (v4.0.10)
+
+2026-12-11T01:34:01.164+05:30  INFO 2078614 --- [           main] c.ticketbooking.BackendApplicationTests  : Starting BackendApplicationTests using Java 21.0.6 with PID 2078614 (started by nimesh in /home/nimesh/IncubyteAssessment/Event-Ticket-Booking-System/backend)
+2026-12-11T01:34:01.166+05:30  INFO 2078614 --- [           main] c.ticketbooking.BackendApplicationTests  : No active profile set, falling back to 1 default profile: "default"
+2026-12-11T01:34:02.312+05:30  INFO 2078614 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Multiple Spring Data modules found, entering strict repository configuration mode
+2026-12-11T01:34:02.314+05:30  INFO 2078614 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-11T01:34:02.422+05:30  INFO 2078614 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 101 ms. Found 1 JPA repository interface.
+2026-12-11T01:34:02.484+05:30  INFO 2078614 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Multiple Spring Data modules found, entering strict repository configuration mode
+2026-12-11T01:34:02.486+05:30  INFO 2078614 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data Redis repositories in DEFAULT mode.
+2026-12-11T01:34:02.501+05:30  INFO 2078614 --- [           main] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.ticketbooking.auth.UserRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-12-11T01:34:02.502+05:30  INFO 2078614 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 4 ms. Found 0 Redis repository interfaces.
+2026-12-11T01:34:02.979+05:30  INFO 2078614 --- [           main] org.testcontainers.images.PullPolicy     : Image pull policy will be performed by: DefaultPullPolicy()
+2026-12-11T01:34:02.981+05:30  INFO 2078614 --- [           main] o.t.utility.ImageNameSubstitutor         : Image name substitution will be performed by: DefaultImageNameSubstitutor (composite of 'ConfigurationFileImageNameSubstitutor' and 'PrefixingImageNameSubstitutor')
+2026-12-11T01:34:03.011+05:30  INFO 2078614 --- [           main] org.testcontainers.DockerClientFactory   : Testcontainers version: 2.0.5
+2026-12-11T01:34:03.328+05:30  INFO 2078614 --- [           main] o.t.d.DockerClientProviderStrategy       : Loaded org.testcontainers.dockerclient.UnixSocketClientProviderStrategy from ~/.testcontainers.properties, will try it first
+2026-12-11T01:34:03.902+05:30  INFO 2078614 --- [           main] o.t.d.DockerClientProviderStrategy       : Found Docker environment with local Unix socket (unix:///var/run/docker.sock)
+2026-12-11T01:34:03.903+05:30  INFO 2078614 --- [           main] org.testcontainers.DockerClientFactory   : Docker host IP address is localhost
+2026-12-11T01:34:03.919+05:30  INFO 2078614 --- [           main] org.testcontainers.DockerClientFactory   : Connected to docker: 
+  Server Version: 29.1.3
+  API Version: 1.52
+  Operating System: Linux Mint 22.1
+  Total Memory: 7608 MB
+2026-12-11T01:34:04.068+05:30  INFO 2078614 --- [           main] tc.testcontainers/ryuk:0.14.0            : Creating container for image: testcontainers/ryuk:0.14.0
+2026-12-11T01:34:04.074+05:30  INFO 2078614 --- [           main] o.t.utility.RegistryAuthLocator          : Failure when attempting to lookup auth config. Please ignore if you don't have images in an authenticated registry. Details: (dockerImageName: testcontainers/ryuk:0.14.0, configFile: /home/nimesh/.docker/config.json, configEnv: DOCKER_AUTH_CONFIG). Falling back to docker-java default behaviour. Exception message: Status 404: No config supplied. Checked in order: /home/nimesh/.docker/config.json (file not found), DOCKER_AUTH_CONFIG (not set)
+2026-12-11T01:34:04.164+05:30  INFO 2078614 --- [           main] tc.testcontainers/ryuk:0.14.0            : Container testcontainers/ryuk:0.14.0 is starting: 0ac4a0fc28f7de5548c47bb8e91b9af296c25525b73a30edd2c096831ec4a612
+2026-12-11T01:34:04.413+05:30  INFO 2078614 --- [           main] tc.testcontainers/ryuk:0.14.0            : Container testcontainers/ryuk:0.14.0 started in PT0.344899687S
+2026-12-11T01:34:04.418+05:30  INFO 2078614 --- [           main] o.t.utility.RyukResourceReaper           : Ryuk started - will monitor and terminate Testcontainers containers on JVM exit
+2026-12-11T01:34:04.418+05:30  INFO 2078614 --- [           main] org.testcontainers.DockerClientFactory   : Checking the system...
+2026-12-11T01:34:04.418+05:30  INFO 2078614 --- [           main] org.testcontainers.DockerClientFactory   : ✔︎ Docker server version should be at least 1.6.0
+2026-12-11T01:34:04.419+05:30  INFO 2078614 --- [           main] tc.redis:7-alpine                        : Creating container for image: redis:7-alpine
+2026-12-11T01:34:04.455+05:30  INFO 2078614 --- [           main] tc.redis:7-alpine                        : Container redis:7-alpine is starting: 11b22cda7eebc346c2c84f65d11a2a7fc6eceed3a8f8db88ff768f9ce7e41556
+2026-12-11T01:34:04.642+05:30  INFO 2078614 --- [           main] tc.redis:7-alpine                        : Container redis:7-alpine started in PT0.222985912S
+2026-12-11T01:34:04.642+05:30  INFO 2078614 --- [           main] tc.postgres:17-alpine                    : Creating container for image: postgres:17-alpine
+2026-12-11T01:34:04.674+05:30  INFO 2078614 --- [           main] tc.postgres:17-alpine                    : Container postgres:17-alpine is starting: 77f659fe8b029dac89eb5cee3e6c4a48b84dbe3c84bc538824c6ee73d918cc8b
+2026-12-11T01:34:05.557+05:30  INFO 2078614 --- [           main] tc.postgres:17-alpine                    : Container postgres:17-alpine started in PT0.914531217S
+2026-12-11T01:34:05.557+05:30  INFO 2078614 --- [           main] tc.postgres:17-alpine                    : Container is started (JDBC URL: jdbc:postgresql://localhost:32877/test?loggerLevel=OFF)
+2026-12-11T01:34:05.900+05:30  INFO 2078614 --- [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://localhost:32877/test?loggerLevel=OFF (PostgreSQL 17.12)
+2026-12-11T01:34:05.939+05:30  INFO 2078614 --- [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table "public"."flyway_schema_history" does not exist yet
+2026-12-11T01:34:05.942+05:30  INFO 2078614 --- [           main] o.f.core.internal.command.DbValidate     : Successfully validated 2 migrations (execution time 00:00.015s)
+2026-12-11T01:34:05.956+05:30  INFO 2078614 --- [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "public"."flyway_schema_history" ...
+2026-12-11T01:34:06.016+05:30  INFO 2078614 --- [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "public": << Empty Schema >>
+2026-12-11T01:34:06.025+05:30  INFO 2078614 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "1 - create users"
+2026-12-11T01:34:06.048+05:30  INFO 2078614 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "2 - unique normalized user email"
+2026-12-11T01:34:06.059+05:30  INFO 2078614 --- [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 2 migrations to schema "public", now at version v2 (execution time 00:00.013s)
+2026-12-11T01:34:06.143+05:30  INFO 2078614 --- [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-11T01:34:06.199+05:30  INFO 2078614 --- [           main] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.2.25.Final
+2026-12-11T01:34:06.564+05:30  INFO 2078614 --- [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-11T01:34:06.598+05:30  INFO 2078614 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-11T01:34:06.617+05:30  INFO 2078614 --- [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@62dfa275
+2026-12-11T01:34:06.620+05:30  INFO 2078614 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-11T01:34:06.697+05:30  INFO 2078614 --- [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:postgresql://localhost:32877/test?loggerLevel=OFF]
+	Database driver: PostgreSQL JDBC Driver
+	Database dialect: PostgreSQLDialect
+	Database version: 17.12
+	Default catalog/schema: test/public
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-11T01:34:07.578+05:30  INFO 2078614 --- [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-11T01:34:07.632+05:30  INFO 2078614 --- [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-11T01:34:07.698+05:30  INFO 2078614 --- [           main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-11T01:34:09.168+05:30  INFO 2078614 --- [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint beneath base path '/actuator'
+2026-12-11T01:34:09.215+05:30  INFO 2078614 --- [           main] c.ticketbooking.BackendApplicationTests  : Started BackendApplicationTests in 8.442 seconds (process running for 10.241)
+2026-12-11T01:34:09.258+05:30  WARN 2078614 --- [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+2026-12-11T01:34:09.258+05:30  WARN 2078614 --- [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+Java HotSpot(TM) 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+WARNING: A Java agent has been loaded dynamically (/home/nimesh/.m2/repository/net/bytebuddy/byte-buddy-agent/1.17.8/byte-buddy-agent-1.17.8.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 9.515 s -- in com.ticketbooking.BackendApplicationTests
+[INFO] Running com.ticketbooking.LoginLifetimeConfigurationTest
+2026-12-11T01:34:09.588+05:30  INFO 2078614 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.ticketbooking.LoginLifetimeConfigurationTest]: LoginLifetimeConfigurationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-11T01:34:09.594+05:30  INFO 2078614 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.ticketbooking.BackendApplication for test class com.ticketbooking.LoginLifetimeConfigurationTest
+2026-12-11T01:34:09.595+05:30  INFO 2078614 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.ticketbooking.LoginLifetimeConfigurationTest]: LoginLifetimeConfigurationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-11T01:34:09.598+05:30  INFO 2078614 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.ticketbooking.BackendApplication for test class com.ticketbooking.LoginLifetimeConfigurationTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::               (v4.0.10)
+
+2026-12-11T01:34:09.616+05:30  INFO 2078614 --- [           main] c.t.LoginLifetimeConfigurationTest       : Starting LoginLifetimeConfigurationTest using Java 21.0.6 with PID 2078614 (started by nimesh in /home/nimesh/IncubyteAssessment/Event-Ticket-Booking-System/backend)
+2026-12-11T01:34:09.616+05:30  INFO 2078614 --- [           main] c.t.LoginLifetimeConfigurationTest       : No active profile set, falling back to 1 default profile: "default"
+2026-12-11T01:34:09.747+05:30  INFO 2078614 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Multiple Spring Data modules found, entering strict repository configuration mode
+2026-12-11T01:34:09.747+05:30  INFO 2078614 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-11T01:34:09.751+05:30  INFO 2078614 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 3 ms. Found 1 JPA repository interface.
+2026-12-11T01:34:09.756+05:30  INFO 2078614 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Multiple Spring Data modules found, entering strict repository configuration mode
+2026-12-11T01:34:09.756+05:30  INFO 2078614 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data Redis repositories in DEFAULT mode.
+2026-12-11T01:34:09.758+05:30  INFO 2078614 --- [           main] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.ticketbooking.auth.UserRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-12-11T01:34:09.758+05:30  INFO 2078614 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 1 ms. Found 0 Redis repository interfaces.
+2026-12-11T01:34:09.821+05:30  INFO 2078614 --- [           main] tc.redis:7-alpine                        : Creating container for image: redis:7-alpine
+2026-12-11T01:34:09.883+05:30  INFO 2078614 --- [           main] tc.redis:7-alpine                        : Container redis:7-alpine is starting: 26d3de3254554a62f05a8448ca626b303cb86ea66c5e8206dca2bbf32ae79871
+2026-12-11T01:34:10.064+05:30  INFO 2078614 --- [           main] tc.redis:7-alpine                        : Container redis:7-alpine started in PT0.243212162S
+2026-12-11T01:34:10.065+05:30  INFO 2078614 --- [           main] tc.postgres:17-alpine                    : Creating container for image: postgres:17-alpine
+2026-12-11T01:34:10.096+05:30  INFO 2078614 --- [           main] tc.postgres:17-alpine                    : Container postgres:17-alpine is starting: 50569cfcaddab73a378e90bdc8e9d5c870e1e23ec11864b658687e06a4f86f83
+2026-12-11T01:34:10.985+05:30  INFO 2078614 --- [           main] tc.postgres:17-alpine                    : Container postgres:17-alpine started in PT0.920296911S
+2026-12-11T01:34:10.985+05:30  INFO 2078614 --- [           main] tc.postgres:17-alpine                    : Container is started (JDBC URL: jdbc:postgresql://localhost:32879/test?loggerLevel=OFF)
+2026-12-11T01:34:11.069+05:30  INFO 2078614 --- [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://localhost:32879/test?loggerLevel=OFF (PostgreSQL 17.12)
+2026-12-11T01:34:11.085+05:30  INFO 2078614 --- [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table "public"."flyway_schema_history" does not exist yet
+2026-12-11T01:34:11.086+05:30  INFO 2078614 --- [           main] o.f.core.internal.command.DbValidate     : Successfully validated 2 migrations (execution time 00:00.004s)
+2026-12-11T01:34:11.097+05:30  INFO 2078614 --- [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "public"."flyway_schema_history" ...
+2026-12-11T01:34:11.120+05:30  INFO 2078614 --- [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "public": << Empty Schema >>
+2026-12-11T01:34:11.124+05:30  INFO 2078614 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "1 - create users"
+2026-12-11T01:34:11.143+05:30  INFO 2078614 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "2 - unique normalized user email"
+2026-12-11T01:34:11.150+05:30  INFO 2078614 --- [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 2 migrations to schema "public", now at version v2 (execution time 00:00.012s)
+2026-12-11T01:34:11.177+05:30  INFO 2078614 --- [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-11T01:34:11.192+05:30  INFO 2078614 --- [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-11T01:34:11.193+05:30  INFO 2078614 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Starting...
+2026-12-11T01:34:11.204+05:30  INFO 2078614 --- [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-2 - Added connection org.postgresql.jdbc.PgConnection@433d4cc4
+2026-12-11T01:34:11.204+05:30  INFO 2078614 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Start completed.
+2026-12-11T01:34:11.213+05:30  INFO 2078614 --- [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:postgresql://localhost:32879/test?loggerLevel=OFF]
+	Database driver: PostgreSQL JDBC Driver
+	Database dialect: PostgreSQLDialect
+	Database version: 17.12
+	Default catalog/schema: test/public
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-11T01:34:11.237+05:30  INFO 2078614 --- [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-11T01:34:11.252+05:30  INFO 2078614 --- [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-11T01:34:11.639+05:30  INFO 2078614 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-11T01:34:11.639+05:30  INFO 2078614 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-11T01:34:11.643+05:30  INFO 2078614 --- [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint beneath base path '/actuator'
+2026-12-11T01:34:11.645+05:30  INFO 2078614 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 6 ms
+2026-12-11T01:34:11.674+05:30  INFO 2078614 --- [           main] c.t.LoginLifetimeConfigurationTest       : Started LoginLifetimeConfigurationTest in 2.069 seconds (process running for 12.701)
+2026-12-11T01:34:11.677+05:30  WARN 2078614 --- [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+2026-12-11T01:34:11.677+05:30  WARN 2078614 --- [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.075 s -- in com.ticketbooking.LoginLifetimeConfigurationTest
+[INFO] Running com.ticketbooking.AuthorizationTest
+2026-12-11T01:34:12.664+05:30  INFO 2078614 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.ticketbooking.AuthorizationTest]: AuthorizationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-11T01:34:12.669+05:30  INFO 2078614 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.ticketbooking.BackendApplication for test class com.ticketbooking.AuthorizationTest
+2026-12-11T01:34:12.670+05:30  INFO 2078614 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.ticketbooking.AuthorizationTest]: AuthorizationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-11T01:34:12.674+05:30  INFO 2078614 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.ticketbooking.BackendApplication for test class com.ticketbooking.AuthorizationTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::               (v4.0.10)
+
+2026-12-11T01:34:12.687+05:30  INFO 2078614 --- [           main] com.ticketbooking.AuthorizationTest      : Starting AuthorizationTest using Java 21.0.6 with PID 2078614 (started by nimesh in /home/nimesh/IncubyteAssessment/Event-Ticket-Booking-System/backend)
+2026-12-11T01:34:12.687+05:30  INFO 2078614 --- [           main] com.ticketbooking.AuthorizationTest      : No active profile set, falling back to 1 default profile: "default"
+2026-12-11T01:34:12.800+05:30  INFO 2078614 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Multiple Spring Data modules found, entering strict repository configuration mode
+2026-12-11T01:34:12.800+05:30  INFO 2078614 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-11T01:34:12.804+05:30  INFO 2078614 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 3 ms. Found 1 JPA repository interface.
+2026-12-11T01:34:12.808+05:30  INFO 2078614 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Multiple Spring Data modules found, entering strict repository configuration mode
+2026-12-11T01:34:12.808+05:30  INFO 2078614 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data Redis repositories in DEFAULT mode.
+2026-12-11T01:34:12.811+05:30  INFO 2078614 --- [           main] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.ticketbooking.auth.UserRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-12-11T01:34:12.811+05:30  INFO 2078614 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 1 ms. Found 0 Redis repository interfaces.
+2026-12-11T01:34:12.865+05:30  INFO 2078614 --- [           main] tc.redis:7-alpine                        : Creating container for image: redis:7-alpine
+2026-12-11T01:34:12.916+05:30  INFO 2078614 --- [           main] tc.redis:7-alpine                        : Container redis:7-alpine is starting: f883bdb1ca24718f4fa6902aca11aacdf6ef0bc637cc8de2e05821eb00ad4b87
+2026-12-11T01:34:13.118+05:30  INFO 2078614 --- [           main] tc.redis:7-alpine                        : Container redis:7-alpine started in PT0.253175259S
+2026-12-11T01:34:13.118+05:30  INFO 2078614 --- [           main] tc.postgres:17-alpine                    : Creating container for image: postgres:17-alpine
+2026-12-11T01:34:13.154+05:30  INFO 2078614 --- [           main] tc.postgres:17-alpine                    : Container postgres:17-alpine is starting: 53add6fa0b428f7d64a7df0ea42965b94ca75ee86212d2763cbaa9de527034b8
+2026-12-11T01:34:14.091+05:30  INFO 2078614 --- [           main] tc.postgres:17-alpine                    : Container postgres:17-alpine started in PT0.973197314S
+2026-12-11T01:34:14.092+05:30  INFO 2078614 --- [           main] tc.postgres:17-alpine                    : Container is started (JDBC URL: jdbc:postgresql://localhost:32881/test?loggerLevel=OFF)
+2026-12-11T01:34:14.151+05:30  INFO 2078614 --- [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://localhost:32881/test?loggerLevel=OFF (PostgreSQL 17.12)
+2026-12-11T01:34:14.161+05:30  INFO 2078614 --- [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table "public"."flyway_schema_history" does not exist yet
+2026-12-11T01:34:14.161+05:30  INFO 2078614 --- [           main] o.f.core.internal.command.DbValidate     : Successfully validated 2 migrations (execution time 00:00.002s)
+2026-12-11T01:34:14.166+05:30  INFO 2078614 --- [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "public"."flyway_schema_history" ...
+2026-12-11T01:34:14.186+05:30  INFO 2078614 --- [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "public": << Empty Schema >>
+2026-12-11T01:34:14.189+05:30  INFO 2078614 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "1 - create users"
+2026-12-11T01:34:14.203+05:30  INFO 2078614 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "2 - unique normalized user email"
+2026-12-11T01:34:14.209+05:30  INFO 2078614 --- [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 2 migrations to schema "public", now at version v2 (execution time 00:00.009s)
+2026-12-11T01:34:14.222+05:30  INFO 2078614 --- [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-11T01:34:14.232+05:30  INFO 2078614 --- [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-11T01:34:14.232+05:30  INFO 2078614 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-3 - Starting...
+2026-12-11T01:34:14.240+05:30  INFO 2078614 --- [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-3 - Added connection org.postgresql.jdbc.PgConnection@46c4fa83
+2026-12-11T01:34:14.240+05:30  INFO 2078614 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-3 - Start completed.
+2026-12-11T01:34:14.247+05:30  INFO 2078614 --- [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:postgresql://localhost:32881/test?loggerLevel=OFF]
+	Database driver: PostgreSQL JDBC Driver
+	Database dialect: PostgreSQLDialect
+	Database version: 17.12
+	Default catalog/schema: test/public
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-11T01:34:14.268+05:30  INFO 2078614 --- [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-11T01:34:14.282+05:30  INFO 2078614 --- [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-11T01:34:14.517+05:30  INFO 2078614 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-11T01:34:14.517+05:30  INFO 2078614 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-11T01:34:14.519+05:30  INFO 2078614 --- [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint beneath base path '/actuator'
+2026-12-11T01:34:14.521+05:30  INFO 2078614 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 4 ms
+2026-12-11T01:34:14.538+05:30  INFO 2078614 --- [           main] com.ticketbooking.AuthorizationTest      : Started AuthorizationTest in 1.861 seconds (process running for 15.565)
+2026-12-11T01:34:14.539+05:30  WARN 2078614 --- [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+2026-12-11T01:34:14.539+05:30  WARN 2078614 --- [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.927 s -- in com.ticketbooking.AuthorizationTest
+[INFO] Running com.ticketbooking.LoginValidationTest
+2026-12-11T01:34:14.591+05:30  INFO 2078614 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.ticketbooking.LoginValidationTest]: LoginValidationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-11T01:34:14.595+05:30  INFO 2078614 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.ticketbooking.BackendApplication for test class com.ticketbooking.LoginValidationTest
+2026-12-11T01:34:14.596+05:30  INFO 2078614 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.ticketbooking.LoginValidationTest]: LoginValidationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-11T01:34:14.601+05:30  INFO 2078614 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.ticketbooking.BackendApplication for test class com.ticketbooking.LoginValidationTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::               (v4.0.10)
+
+2026-12-11T01:34:14.613+05:30  INFO 2078614 --- [           main] com.ticketbooking.LoginValidationTest    : Starting LoginValidationTest using Java 21.0.6 with PID 2078614 (started by nimesh in /home/nimesh/IncubyteAssessment/Event-Ticket-Booking-System/backend)
+2026-12-11T01:34:14.614+05:30  INFO 2078614 --- [           main] com.ticketbooking.LoginValidationTest    : No active profile set, falling back to 1 default profile: "default"
+2026-12-11T01:34:14.709+05:30  INFO 2078614 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Multiple Spring Data modules found, entering strict repository configuration mode
+2026-12-11T01:34:14.709+05:30  INFO 2078614 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-11T01:34:14.712+05:30  INFO 2078614 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 2 ms. Found 1 JPA repository interface.
+2026-12-11T01:34:14.716+05:30  INFO 2078614 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Multiple Spring Data modules found, entering strict repository configuration mode
+2026-12-11T01:34:14.716+05:30  INFO 2078614 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data Redis repositories in DEFAULT mode.
+2026-12-11T01:34:14.718+05:30  INFO 2078614 --- [           main] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.ticketbooking.auth.UserRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-12-11T01:34:14.718+05:30  INFO 2078614 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 1 ms. Found 0 Redis repository interfaces.
+2026-12-11T01:34:14.762+05:30  INFO 2078614 --- [           main] tc.redis:7-alpine                        : Creating container for image: redis:7-alpine
+2026-12-11T01:34:14.822+05:30  INFO 2078614 --- [           main] tc.redis:7-alpine                        : Container redis:7-alpine is starting: 0803d29e85f7d42b57a9d31d258dd5eb2ae55de6583e099bc3b60682691d8082
+2026-12-11T01:34:15.000+05:30  INFO 2078614 --- [           main] tc.redis:7-alpine                        : Container redis:7-alpine started in PT0.238309373S
+2026-12-11T01:34:15.000+05:30  INFO 2078614 --- [           main] tc.postgres:17-alpine                    : Creating container for image: postgres:17-alpine
+2026-12-11T01:34:15.036+05:30  INFO 2078614 --- [           main] tc.postgres:17-alpine                    : Container postgres:17-alpine is starting: f5de8501f841b68385e42b9671fe21b7356a031ac25cffef8329b070057b20a8
+2026-12-11T01:34:16.061+05:30  INFO 2078614 --- [           main] tc.postgres:17-alpine                    : Container postgres:17-alpine started in PT1.060330865S
+2026-12-11T01:34:16.061+05:30  INFO 2078614 --- [           main] tc.postgres:17-alpine                    : Container is started (JDBC URL: jdbc:postgresql://localhost:32883/test?loggerLevel=OFF)
+2026-12-11T01:34:16.112+05:30  INFO 2078614 --- [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://localhost:32883/test?loggerLevel=OFF (PostgreSQL 17.12)
+2026-12-11T01:34:16.120+05:30  INFO 2078614 --- [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table "public"."flyway_schema_history" does not exist yet
+2026-12-11T01:34:16.120+05:30  INFO 2078614 --- [           main] o.f.core.internal.command.DbValidate     : Successfully validated 2 migrations (execution time 00:00.002s)
+2026-12-11T01:34:16.125+05:30  INFO 2078614 --- [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "public"."flyway_schema_history" ...
+2026-12-11T01:34:16.143+05:30  INFO 2078614 --- [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "public": << Empty Schema >>
+2026-12-11T01:34:16.146+05:30  INFO 2078614 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "1 - create users"
+2026-12-11T01:34:16.160+05:30  INFO 2078614 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "2 - unique normalized user email"
+2026-12-11T01:34:16.167+05:30  INFO 2078614 --- [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 2 migrations to schema "public", now at version v2 (execution time 00:00.011s)
+2026-12-11T01:34:16.177+05:30  INFO 2078614 --- [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-11T01:34:16.186+05:30  INFO 2078614 --- [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-11T01:34:16.187+05:30  INFO 2078614 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-4 - Starting...
+2026-12-11T01:34:16.194+05:30  INFO 2078614 --- [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-4 - Added connection org.postgresql.jdbc.PgConnection@22d4d919
+2026-12-11T01:34:16.195+05:30  INFO 2078614 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-4 - Start completed.
+2026-12-11T01:34:16.201+05:30  INFO 2078614 --- [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:postgresql://localhost:32883/test?loggerLevel=OFF]
+	Database driver: PostgreSQL JDBC Driver
+	Database dialect: PostgreSQLDialect
+	Database version: 17.12
+	Default catalog/schema: test/public
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-11T01:34:16.219+05:30  INFO 2078614 --- [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-11T01:34:16.234+05:30  INFO 2078614 --- [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-11T01:34:16.455+05:30  INFO 2078614 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-11T01:34:16.456+05:30  INFO 2078614 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-11T01:34:16.457+05:30  INFO 2078614 --- [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint beneath base path '/actuator'
+2026-12-11T01:34:16.459+05:30  INFO 2078614 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 3 ms
+2026-12-11T01:34:16.488+05:30  INFO 2078614 --- [           main] com.ticketbooking.LoginValidationTest    : Started LoginValidationTest in 1.883 seconds (process running for 17.515)
+2026-12-11T01:34:16.489+05:30  WARN 2078614 --- [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+2026-12-11T01:34:16.489+05:30  WARN 2078614 --- [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.939 s -- in com.ticketbooking.LoginValidationTest
+[INFO] Running com.ticketbooking.AdminProvisioningTest
+2026-12-11T01:34:16.532+05:30  INFO 2078614 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.ticketbooking.AdminProvisioningTest]: AdminProvisioningTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-11T01:34:16.536+05:30  INFO 2078614 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.ticketbooking.BackendApplication for test class com.ticketbooking.AdminProvisioningTest
+2026-12-11T01:34:16.537+05:30  INFO 2078614 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.ticketbooking.AdminProvisioningTest]: AdminProvisioningTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-11T01:34:16.539+05:30  INFO 2078614 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.ticketbooking.BackendApplication for test class com.ticketbooking.AdminProvisioningTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::               (v4.0.10)
+
+2026-12-11T01:34:16.549+05:30  INFO 2078614 --- [           main] c.ticketbooking.AdminProvisioningTest    : Starting AdminProvisioningTest using Java 21.0.6 with PID 2078614 (started by nimesh in /home/nimesh/IncubyteAssessment/Event-Ticket-Booking-System/backend)
+2026-12-11T01:34:16.549+05:30  INFO 2078614 --- [           main] c.ticketbooking.AdminProvisioningTest    : No active profile set, falling back to 1 default profile: "default"
+2026-12-11T01:34:16.640+05:30  INFO 2078614 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Multiple Spring Data modules found, entering strict repository configuration mode
+2026-12-11T01:34:16.640+05:30  INFO 2078614 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-11T01:34:16.643+05:30  INFO 2078614 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 2 ms. Found 1 JPA repository interface.
+2026-12-11T01:34:16.647+05:30  INFO 2078614 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Multiple Spring Data modules found, entering strict repository configuration mode
+2026-12-11T01:34:16.647+05:30  INFO 2078614 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data Redis repositories in DEFAULT mode.
+2026-12-11T01:34:16.649+05:30  INFO 2078614 --- [           main] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.ticketbooking.auth.UserRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-12-11T01:34:16.649+05:30  INFO 2078614 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 0 ms. Found 0 Redis repository interfaces.
+2026-12-11T01:34:16.691+05:30  INFO 2078614 --- [           main] tc.redis:7-alpine                        : Creating container for image: redis:7-alpine
+2026-12-11T01:34:16.739+05:30  INFO 2078614 --- [           main] tc.redis:7-alpine                        : Container redis:7-alpine is starting: e3ec2cf2ab75b20cd41bf0ea068aae84e554378df71e93a61242fce7f18e22db
+2026-12-11T01:34:16.928+05:30  INFO 2078614 --- [           main] tc.redis:7-alpine                        : Container redis:7-alpine started in PT0.237629332S
+2026-12-11T01:34:16.929+05:30  INFO 2078614 --- [           main] tc.postgres:17-alpine                    : Creating container for image: postgres:17-alpine
+2026-12-11T01:34:16.961+05:30  INFO 2078614 --- [           main] tc.postgres:17-alpine                    : Container postgres:17-alpine is starting: efc16811520dd5c7599dba1093fa70935908eaed491d1612f288c0a813a1fc33
+2026-12-11T01:34:17.856+05:30  INFO 2078614 --- [           main] tc.postgres:17-alpine                    : Container postgres:17-alpine started in PT0.927318652S
+2026-12-11T01:34:17.856+05:30  INFO 2078614 --- [           main] tc.postgres:17-alpine                    : Container is started (JDBC URL: jdbc:postgresql://localhost:32885/test?loggerLevel=OFF)
+2026-12-11T01:34:17.929+05:30  INFO 2078614 --- [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://localhost:32885/test?loggerLevel=OFF (PostgreSQL 17.12)
+2026-12-11T01:34:17.937+05:30  INFO 2078614 --- [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table "public"."flyway_schema_history" does not exist yet
+2026-12-11T01:34:17.938+05:30  INFO 2078614 --- [           main] o.f.core.internal.command.DbValidate     : Successfully validated 2 migrations (execution time 00:00.002s)
+2026-12-11T01:34:17.942+05:30  INFO 2078614 --- [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "public"."flyway_schema_history" ...
+2026-12-11T01:34:17.960+05:30  INFO 2078614 --- [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "public": << Empty Schema >>
+2026-12-11T01:34:17.962+05:30  INFO 2078614 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "1 - create users"
+2026-12-11T01:34:17.973+05:30  INFO 2078614 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "2 - unique normalized user email"
+2026-12-11T01:34:17.978+05:30  INFO 2078614 --- [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 2 migrations to schema "public", now at version v2 (execution time 00:00.008s)
+2026-12-11T01:34:17.988+05:30  INFO 2078614 --- [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-11T01:34:18.003+05:30  INFO 2078614 --- [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-11T01:34:18.003+05:30  INFO 2078614 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-5 - Starting...
+2026-12-11T01:34:18.011+05:30  INFO 2078614 --- [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-5 - Added connection org.postgresql.jdbc.PgConnection@24e02245
+2026-12-11T01:34:18.011+05:30  INFO 2078614 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-5 - Start completed.
+2026-12-11T01:34:18.016+05:30  INFO 2078614 --- [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:postgresql://localhost:32885/test?loggerLevel=OFF]
+	Database driver: PostgreSQL JDBC Driver
+	Database dialect: PostgreSQLDialect
+	Database version: 17.12
+	Default catalog/schema: test/public
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-11T01:34:18.035+05:30  INFO 2078614 --- [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-11T01:34:18.049+05:30  INFO 2078614 --- [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-11T01:34:18.288+05:30  INFO 2078614 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-11T01:34:18.289+05:30  INFO 2078614 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-11T01:34:18.290+05:30  INFO 2078614 --- [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint beneath base path '/actuator'
+2026-12-11T01:34:18.292+05:30  INFO 2078614 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 3 ms
+2026-12-11T01:34:18.328+05:30  INFO 2078614 --- [           main] c.ticketbooking.AdminProvisioningTest    : Started AdminProvisioningTest in 1.786 seconds (process running for 19.354)
+2026-12-11T01:34:18.410+05:30  WARN 2078614 --- [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+2026-12-11T01:34:18.410+05:30  WARN 2078614 --- [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.016 s -- in com.ticketbooking.AdminProvisioningTest
+[INFO] Running com.ticketbooking.RegistrationAcceptanceTest
+2026-12-11T01:34:18.548+05:30  INFO 2078614 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.ticketbooking.RegistrationAcceptanceTest]: RegistrationAcceptanceTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-11T01:34:18.552+05:30  INFO 2078614 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.ticketbooking.BackendApplication for test class com.ticketbooking.RegistrationAcceptanceTest
+2026-12-11T01:34:18.553+05:30  INFO 2078614 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.ticketbooking.RegistrationAcceptanceTest]: RegistrationAcceptanceTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-11T01:34:18.556+05:30  INFO 2078614 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.ticketbooking.BackendApplication for test class com.ticketbooking.RegistrationAcceptanceTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.149 s -- in com.ticketbooking.RegistrationAcceptanceTest
+[INFO] Running com.ticketbooking.LoginAcceptanceTest
+2026-12-11T01:34:18.698+05:30  INFO 2078614 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.ticketbooking.LoginAcceptanceTest]: LoginAcceptanceTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-11T01:34:18.701+05:30  INFO 2078614 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.ticketbooking.BackendApplication for test class com.ticketbooking.LoginAcceptanceTest
+2026-12-11T01:34:18.702+05:30  INFO 2078614 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.ticketbooking.LoginAcceptanceTest]: LoginAcceptanceTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-11T01:34:18.704+05:30  INFO 2078614 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.ticketbooking.BackendApplication for test class com.ticketbooking.LoginAcceptanceTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.312 s -- in com.ticketbooking.LoginAcceptanceTest
+[INFO] Running com.ticketbooking.RegistrationErrorsTest
+2026-12-11T01:34:19.010+05:30  INFO 2078614 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.ticketbooking.RegistrationErrorsTest]: RegistrationErrorsTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-11T01:34:19.013+05:30  INFO 2078614 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.ticketbooking.BackendApplication for test class com.ticketbooking.RegistrationErrorsTest
+2026-12-11T01:34:19.014+05:30  INFO 2078614 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.ticketbooking.RegistrationErrorsTest]: RegistrationErrorsTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-11T01:34:19.017+05:30  INFO 2078614 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.ticketbooking.BackendApplication for test class com.ticketbooking.RegistrationErrorsTest
+2026-12-11T01:34:19.093+05:30  WARN 2078614 --- [pool-4-thread-1] org.hibernate.orm.jdbc.error             : HHH000247: ErrorCode: 0, SQLState: 23505
+2026-12-11T01:34:19.093+05:30  WARN 2078614 --- [pool-4-thread-1] org.hibernate.orm.jdbc.error             : ERROR: duplicate key value violates unique constraint "users_email_key"
+  Detail: Key (email)=(concurrent-1be88691-57d1-4e0c-a287-4e938cc7ac5c@example.com) already exists.
+2026-12-11T01:34:19.278+05:30  WARN 2078614 --- [           main] org.hibernate.orm.jdbc.error             : HHH000247: ErrorCode: 0, SQLState: 23505
+2026-12-11T01:34:19.279+05:30  WARN 2078614 --- [           main] org.hibernate.orm.jdbc.error             : ERROR: duplicate key value violates unique constraint "users_email_key"
+  Detail: Key (email)=(duplicate-ab1c9d30-6b72-453f-9b2d-90147bdb7669@example.com) already exists.
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.283 s -- in com.ticketbooking.RegistrationErrorsTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 16, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jar:3.4.2:jar (default-jar) @ backend ---
+[INFO] Building jar: /home/nimesh/IncubyteAssessment/Event-Ticket-Booking-System/backend/target/backend-0.0.1-SNAPSHOT.jar
+[INFO] 
+[INFO] --- spring-boot:4.0.10:repackage (repackage) @ backend ---
+[INFO] Replacing main artifact /home/nimesh/IncubyteAssessment/Event-Ticket-Booking-System/backend/target/backend-0.0.1-SNAPSHOT.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[INFO] The original artifact has been renamed to /home/nimesh/IncubyteAssessment/Event-Ticket-Booking-System/backend/target/backend-0.0.1-SNAPSHOT.jar.original
+[INFO] 
+[INFO] --- jacoco:0.8.11:report (report) @ backend ---
+[INFO] Loading execution data file /home/nimesh/IncubyteAssessment/Event-Ticket-Booking-System/backend/target/jacoco.exec
+[INFO] Analyzed bundle '' with 16 classes
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  25.080 s
+[INFO] Finished at: 2026-12-11T01:34:22+05:30
+[INFO] ------------------------------------------------------------------------

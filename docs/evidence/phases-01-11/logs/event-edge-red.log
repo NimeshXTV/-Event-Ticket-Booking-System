@@ -1,0 +1,324 @@
+[INFO] Scanning for projects...
+[INFO] Loaded 24837 auto-discovered prefixes for remote repository central (prefixes-central.txt)
+[INFO] 
+[INFO] ---------------------< com.ticketbooking:backend >----------------------
+[INFO] Building  0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] Loaded 24837 auto-discovered prefixes for remote repository maven-central (prefixes-maven-central.txt)
+[WARNING] Could not transfer metadata /.meta/prefixes.txt from/to flyway-community-db-support (https://maven.pkg.github.com/flyway/flyway-community-db-support): HTTP Status: 401
+[INFO] 
+[INFO] --- jacoco:0.8.11:prepare-agent (default) @ backend ---
+[INFO] argLine set to -javaagent:/home/nimesh/.m2/repository/org/jacoco/org.jacoco.agent/0.8.11/org.jacoco.agent-0.8.11-runtime.jar=destfile=/home/nimesh/IncubyteAssessment/Event-Ticket-Booking-System/backend/target/jacoco.exec
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ backend ---
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] Copying 3 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.14.1:compile (default-compile) @ backend ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ backend ---
+[INFO] Copying 1 resource from src/test/resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.14.1:testCompile (default-testCompile) @ backend ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 11 source files with javac [debug parameters release 21] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ backend ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.ticketbooking.EventManagementAcceptanceTest
+13:02:24.894 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.ticketbooking.EventManagementAcceptanceTest]: EventManagementAcceptanceTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+13:02:25.092 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.ticketbooking.BackendApplication for test class com.ticketbooking.EventManagementAcceptanceTest
+13:02:25.200 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.ticketbooking.EventManagementAcceptanceTest]: EventManagementAcceptanceTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+13:02:25.208 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.ticketbooking.BackendApplication for test class com.ticketbooking.EventManagementAcceptanceTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::               (v4.0.10)
+
+2026-12-11T13:02:25.615+05:30  INFO 2091832 --- [           main] c.t.EventManagementAcceptanceTest        : Starting EventManagementAcceptanceTest using Java 21.0.6 with PID 2091832 (started by nimesh in /home/nimesh/IncubyteAssessment/Event-Ticket-Booking-System/backend)
+2026-12-11T13:02:25.617+05:30  INFO 2091832 --- [           main] c.t.EventManagementAcceptanceTest        : No active profile set, falling back to 1 default profile: "default"
+2026-12-11T13:02:26.953+05:30  INFO 2091832 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Multiple Spring Data modules found, entering strict repository configuration mode
+2026-12-11T13:02:26.954+05:30  INFO 2091832 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-11T13:02:27.097+05:30  INFO 2091832 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 133 ms. Found 2 JPA repository interfaces.
+2026-12-11T13:02:27.197+05:30  INFO 2091832 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Multiple Spring Data modules found, entering strict repository configuration mode
+2026-12-11T13:02:27.198+05:30  INFO 2091832 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data Redis repositories in DEFAULT mode.
+2026-12-11T13:02:27.220+05:30  INFO 2091832 --- [           main] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.ticketbooking.auth.UserRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-12-11T13:02:27.221+05:30  INFO 2091832 --- [           main] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.ticketbooking.event.EventRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-12-11T13:02:27.221+05:30  INFO 2091832 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 9 ms. Found 0 Redis repository interfaces.
+2026-12-11T13:02:27.814+05:30  INFO 2091832 --- [           main] org.testcontainers.images.PullPolicy     : Image pull policy will be performed by: DefaultPullPolicy()
+2026-12-11T13:02:27.816+05:30  INFO 2091832 --- [           main] o.t.utility.ImageNameSubstitutor         : Image name substitution will be performed by: DefaultImageNameSubstitutor (composite of 'ConfigurationFileImageNameSubstitutor' and 'PrefixingImageNameSubstitutor')
+2026-12-11T13:02:27.862+05:30  INFO 2091832 --- [           main] org.testcontainers.DockerClientFactory   : Testcontainers version: 2.0.5
+2026-12-11T13:02:28.141+05:30  INFO 2091832 --- [           main] o.t.d.DockerClientProviderStrategy       : Loaded org.testcontainers.dockerclient.UnixSocketClientProviderStrategy from ~/.testcontainers.properties, will try it first
+2026-12-11T13:02:28.651+05:30  INFO 2091832 --- [           main] o.t.d.DockerClientProviderStrategy       : Found Docker environment with local Unix socket (unix:///var/run/docker.sock)
+2026-12-11T13:02:28.654+05:30  INFO 2091832 --- [           main] org.testcontainers.DockerClientFactory   : Docker host IP address is localhost
+2026-12-11T13:02:28.674+05:30  INFO 2091832 --- [           main] org.testcontainers.DockerClientFactory   : Connected to docker: 
+  Server Version: 29.1.3
+  API Version: 1.52
+  Operating System: Linux Mint 22.1
+  Total Memory: 7608 MB
+2026-12-11T13:02:28.841+05:30  INFO 2091832 --- [           main] tc.testcontainers/ryuk:0.14.0            : Creating container for image: testcontainers/ryuk:0.14.0
+2026-12-11T13:02:28.846+05:30  INFO 2091832 --- [           main] o.t.utility.RegistryAuthLocator          : Failure when attempting to lookup auth config. Please ignore if you don't have images in an authenticated registry. Details: (dockerImageName: testcontainers/ryuk:0.14.0, configFile: /home/nimesh/.docker/config.json, configEnv: DOCKER_AUTH_CONFIG). Falling back to docker-java default behaviour. Exception message: Status 404: No config supplied. Checked in order: /home/nimesh/.docker/config.json (file not found), DOCKER_AUTH_CONFIG (not set)
+2026-12-11T13:02:28.944+05:30  INFO 2091832 --- [           main] tc.testcontainers/ryuk:0.14.0            : Container testcontainers/ryuk:0.14.0 is starting: 52324738bc827a99da1df60e4277cddd3fad8c0e948475900ea0a137cfc66aea
+2026-12-11T13:02:29.211+05:30  INFO 2091832 --- [           main] tc.testcontainers/ryuk:0.14.0            : Container testcontainers/ryuk:0.14.0 started in PT0.369161309S
+2026-12-11T13:02:29.215+05:30  INFO 2091832 --- [           main] o.t.utility.RyukResourceReaper           : Ryuk started - will monitor and terminate Testcontainers containers on JVM exit
+2026-12-11T13:02:29.215+05:30  INFO 2091832 --- [           main] org.testcontainers.DockerClientFactory   : Checking the system...
+2026-12-11T13:02:29.216+05:30  INFO 2091832 --- [           main] org.testcontainers.DockerClientFactory   : ✔︎ Docker server version should be at least 1.6.0
+2026-12-11T13:02:29.216+05:30  INFO 2091832 --- [           main] tc.redis:7-alpine                        : Creating container for image: redis:7-alpine
+2026-12-11T13:02:29.249+05:30  INFO 2091832 --- [           main] tc.redis:7-alpine                        : Container redis:7-alpine is starting: d8882763c454b249f38bf90052b9da35ed01bf1427f4c21b351df8f24a0debcf
+2026-12-11T13:02:29.458+05:30  INFO 2091832 --- [           main] tc.redis:7-alpine                        : Container redis:7-alpine started in PT0.241706995S
+2026-12-11T13:02:29.459+05:30  INFO 2091832 --- [           main] tc.postgres:17-alpine                    : Creating container for image: postgres:17-alpine
+2026-12-11T13:02:29.494+05:30  INFO 2091832 --- [           main] tc.postgres:17-alpine                    : Container postgres:17-alpine is starting: f9532254c6f182a9eb368b3b81a1e806ed649b4f235a6c5743006201ed854064
+2026-12-11T13:02:30.418+05:30  INFO 2091832 --- [           main] tc.postgres:17-alpine                    : Container postgres:17-alpine started in PT0.959309296S
+2026-12-11T13:02:30.419+05:30  INFO 2091832 --- [           main] tc.postgres:17-alpine                    : Container is started (JDBC URL: jdbc:postgresql://localhost:32900/test?loggerLevel=OFF)
+2026-12-11T13:02:30.854+05:30  INFO 2091832 --- [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://localhost:32900/test?loggerLevel=OFF (PostgreSQL 17.12)
+2026-12-11T13:02:30.899+05:30  INFO 2091832 --- [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table "public"."flyway_schema_history" does not exist yet
+2026-12-11T13:02:30.903+05:30  INFO 2091832 --- [           main] o.f.core.internal.command.DbValidate     : Successfully validated 3 migrations (execution time 00:00.016s)
+2026-12-11T13:02:30.922+05:30  INFO 2091832 --- [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "public"."flyway_schema_history" ...
+2026-12-11T13:02:30.975+05:30  INFO 2091832 --- [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "public": << Empty Schema >>
+2026-12-11T13:02:30.984+05:30  INFO 2091832 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "1 - create users"
+2026-12-11T13:02:31.010+05:30  INFO 2091832 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "2 - unique normalized user email"
+2026-12-11T13:02:31.027+05:30  INFO 2091832 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "3 - create events"
+2026-12-11T13:02:31.045+05:30  INFO 2091832 --- [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 3 migrations to schema "public", now at version v3 (execution time 00:00.026s)
+2026-12-11T13:02:31.134+05:30  INFO 2091832 --- [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-11T13:02:31.192+05:30  INFO 2091832 --- [           main] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.2.25.Final
+2026-12-11T13:02:31.562+05:30  INFO 2091832 --- [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-11T13:02:31.597+05:30  INFO 2091832 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-11T13:02:31.615+05:30  INFO 2091832 --- [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@74cc9694
+2026-12-11T13:02:31.617+05:30  INFO 2091832 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-11T13:02:31.701+05:30  INFO 2091832 --- [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:postgresql://localhost:32900/test?loggerLevel=OFF]
+	Database driver: PostgreSQL JDBC Driver
+	Database dialect: PostgreSQLDialect
+	Database version: 17.12
+	Default catalog/schema: test/public
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-11T13:02:32.603+05:30  INFO 2091832 --- [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-11T13:02:32.639+05:30  INFO 2091832 --- [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-11T13:02:32.689+05:30  INFO 2091832 --- [           main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-11T13:02:34.815+05:30  INFO 2091832 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-11T13:02:34.815+05:30  INFO 2091832 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-11T13:02:34.824+05:30  INFO 2091832 --- [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint beneath base path '/actuator'
+2026-12-11T13:02:34.829+05:30  INFO 2091832 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 14 ms
+2026-12-11T13:02:34.952+05:30  INFO 2091832 --- [           main] c.t.EventManagementAcceptanceTest        : Started EventManagementAcceptanceTest in 9.65 seconds (process running for 11.108)
+2026-12-11T13:02:34.994+05:30  WARN 2091832 --- [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+2026-12-11T13:02:34.994+05:30  WARN 2091832 --- [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+Java HotSpot(TM) 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+WARNING: A Java agent has been loaded dynamically (/home/nimesh/.m2/repository/net/bytebuddy/byte-buddy-agent/1.17.8/byte-buddy-agent-1.17.8.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /api/events
+       Parameters = {}
+          Headers = [Content-Type:"application/json;charset=UTF-8", Authorization:"Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxIiwicm9sZSI6IkFETUlOIiwiZXhwIjoxNzk2OTc0NjU1LCJpYXQiOjE3OTY5NzQzNTV9.up-bwGoB5Yzir_FQ58RWqoeuEpHhteDjPvuFo21N-DM", Content-Length:"188"]
+             Body = {"ticketPrice":100.00,"startsAt":"2099-01-01T12:00:00Z","venue":"City Hall","eventCode":"ZERO-f886b67f-0119-439d-93ec-f7a42ff11668","totalCapacity":0,"name":"Concert","category":"CONCERT"}
+    Session Attrs = {}
+
+Handler:
+             Type = com.ticketbooking.event.EventController
+           Method = com.ticketbooking.event.EventController#create(CreateEventRequest)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 201
+    Error message = null
+          Headers = [Content-Type:"application/json", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY"]
+     Content type = application/json
+             Body = {"id":1,"eventCode":"ZERO-F886B67F-0119-439D-93EC-F7A42FF11668","name":"Concert","venue":"City Hall","category":"CONCERT","startsAt":"2099-01-01T12:00:00Z","ticketPrice":100.00,"currency":"INR","totalCapacity":0,"availableSeats":0,"coverImageUrl":null,"createdAt":"2026-12-11T07:32:35.625472292Z","updatedAt":null}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+2026-12-11T13:02:36.158+05:30  WARN 2091832 --- [           main] org.hibernate.orm.jdbc.error             : HHH000247: ErrorCode: 0, SQLState: 23505
+2026-12-11T13:02:36.158+05:30  WARN 2091832 --- [           main] org.hibernate.orm.jdbc.error             : ERROR: duplicate key value violates unique constraint "uq_events_code_normalized"
+  Detail: Key (lower(event_code::text))=(occupied-a172c4bd-d6ad-46dd-aac8-bcc87fe7eada) already exists.
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /api/events
+       Parameters = {}
+          Headers = [Content-Type:"application/json;charset=UTF-8", Authorization:"Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxIiwicm9sZSI6IkFETUlOIiwiZXhwIjoxNzk2OTc0NjU2LCJpYXQiOjE3OTY5NzQzNTZ9.4OwSWLY-PkEDR0r6D5DptsYoLXNOotI0w7UePVxYcIk", Content-Length:"193"]
+             Body = {"ticketPrice":100.00,"startsAt":"2099-01-01T12:00:00Z","venue":"City Hall","eventCode":"ORIGINAL-5ae6dc4d-a4f1-4651-9942-08a2e2b79dac","totalCapacity":10,"name":"Concert","category":"CONCERT"}
+    Session Attrs = {}
+
+Handler:
+             Type = com.ticketbooking.event.EventController
+           Method = com.ticketbooking.event.EventController#create(CreateEventRequest)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 201
+    Error message = null
+          Headers = [Content-Type:"application/json", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY"]
+     Content type = application/json
+             Body = {"id":6,"eventCode":"ORIGINAL-5AE6DC4D-A4F1-4651-9942-08A2E2B79DAC","name":"Concert","venue":"City Hall","category":"CONCERT","startsAt":"2099-01-01T12:00:00Z","ticketPrice":100.00,"currency":"INR","totalCapacity":10,"availableSeats":10,"coverImageUrl":null,"createdAt":"2026-12-11T07:32:36.140009681Z","updatedAt":null}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /api/events
+       Parameters = {}
+          Headers = [Content-Type:"application/json;charset=UTF-8", Authorization:"Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxIiwicm9sZSI6IkFETUlOIiwiZXhwIjoxNzk2OTc0NjU2LCJpYXQiOjE3OTY5NzQzNTZ9.4OwSWLY-PkEDR0r6D5DptsYoLXNOotI0w7UePVxYcIk", Content-Length:"193"]
+             Body = {"ticketPrice":100.00,"startsAt":"2099-01-01T12:00:00Z","venue":"City Hall","eventCode":"OCCUPIED-a172c4bd-d6ad-46dd-aac8-bcc87fe7eada","totalCapacity":10,"name":"Concert","category":"CONCERT"}
+    Session Attrs = {}
+
+Handler:
+             Type = com.ticketbooking.event.EventController
+           Method = com.ticketbooking.event.EventController#create(CreateEventRequest)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 201
+    Error message = null
+          Headers = [Content-Type:"application/json", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY"]
+     Content type = application/json
+             Body = {"id":7,"eventCode":"OCCUPIED-A172C4BD-D6AD-46DD-AAC8-BCC87FE7EADA","name":"Concert","venue":"City Hall","category":"CONCERT","startsAt":"2099-01-01T12:00:00Z","ticketPrice":100.00,"currency":"INR","totalCapacity":10,"availableSeats":10,"coverImageUrl":null,"createdAt":"2026-12-11T07:32:36.145924999Z","updatedAt":null}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = PUT
+      Request URI = /api/events/6
+       Parameters = {}
+          Headers = [Content-Type:"application/json;charset=UTF-8", Authorization:"Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxIiwicm9sZSI6IkFETUlOIiwiZXhwIjoxNzk2OTc0NjU2LCJpYXQiOjE3OTY5NzQzNTZ9.4OwSWLY-PkEDR0r6D5DptsYoLXNOotI0w7UePVxYcIk", Content-Length:"193"]
+             Body = {"ticketPrice":100.00,"startsAt":"2099-01-01T12:00:00Z","venue":"City Hall","eventCode":"OCCUPIED-a172c4bd-d6ad-46dd-aac8-bcc87fe7eada","totalCapacity":10,"name":"Concert","category":"CONCERT"}
+    Session Attrs = {}
+
+Handler:
+             Type = com.ticketbooking.event.EventController
+           Method = com.ticketbooking.event.EventController#update(long, UpdateEventRequest)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = org.springframework.web.server.ResponseStatusException
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 409
+    Error message = null
+          Headers = [Content-Type:"application/problem+json", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY"]
+     Content type = application/problem+json
+             Body = {"detail":"Event code already exists","instance":"/api/events/6","status":409,"title":"Conflict"}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+2026-12-11T13:02:36.194+05:30  WARN 2091832 --- [           main] org.hibernate.orm.jdbc.error             : HHH000247: ErrorCode: 0, SQLState: 23505
+2026-12-11T13:02:36.195+05:30  WARN 2091832 --- [           main] org.hibernate.orm.jdbc.error             : ERROR: duplicate key value violates unique constraint "uq_events_code_normalized"
+  Detail: Key (lower(event_code::text))=(dup-c77c7d84-53b9-410c-ba36-f561df1e4d00) already exists.
+[ERROR] Tests run: 8, Failures: 2, Errors: 0, Skipped: 0, Time elapsed: 11.62 s <<< FAILURE! -- in com.ticketbooking.EventManagementAcceptanceTest
+[ERROR] com.ticketbooking.EventManagementAcceptanceTest.capacityMustBePositiveAndStartMustBeFuture -- Time elapsed: 0.727 s <<< FAILURE!
+java.lang.AssertionError: Status expected:<400> but was:<201>
+	at org.springframework.test.util.AssertionErrors.fail(AssertionErrors.java:62)
+	at org.springframework.test.util.AssertionErrors.assertEquals(AssertionErrors.java:129)
+	at org.springframework.test.web.servlet.result.StatusResultMatchers.lambda$matcher$0(StatusResultMatchers.java:600)
+	at org.springframework.test.web.servlet.MockMvc$1.andExpect(MockMvc.java:212)
+	at com.ticketbooking.EventManagementAcceptanceTest.capacityMustBePositiveAndStartMustBeFuture(EventManagementAcceptanceTest.java:116)
+
+[ERROR] com.ticketbooking.EventManagementAcceptanceTest.duplicateCodeOnUpdateLeavesOriginalEventUntouched -- Time elapsed: 0.044 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: 
+
+expected: "ORIGINAL-5ae6dc4d-a4f1-4651-9942-08a2e2b79dac"
+ but was: "ORIGINAL-5AE6DC4D-A4F1-4651-9942-08A2E2B79DAC"
+	at com.ticketbooking.EventManagementAcceptanceTest.duplicateCodeOnUpdateLeavesOriginalEventUntouched(EventManagementAcceptanceTest.java:135)
+
+[INFO] 
+[INFO] Results:
+[INFO] 
+[ERROR] Failures: 
+[ERROR]   EventManagementAcceptanceTest.capacityMustBePositiveAndStartMustBeFuture:116 Status expected:<400> but was:<201>
+[ERROR]   EventManagementAcceptanceTest.duplicateCodeOnUpdateLeavesOriginalEventUntouched:135 
+expected: "ORIGINAL-5ae6dc4d-a4f1-4651-9942-08a2e2b79dac"
+ but was: "ORIGINAL-5AE6DC4D-A4F1-4651-9942-08A2E2B79DAC"
+[INFO] 
+[ERROR] Tests run: 8, Failures: 2, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[ERROR] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  16.468 s
+[INFO] Finished at: 2026-12-11T13:02:36+05:30
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.5.6:test (default-test) on project backend: There are test failures.
+[ERROR] 
+[ERROR] See /home/nimesh/IncubyteAssessment/Event-Ticket-Booking-System/backend/target/surefire-reports for the individual test results.
+[ERROR] See dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

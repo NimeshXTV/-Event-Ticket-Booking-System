@@ -1,0 +1,205 @@
+[INFO] Scanning for projects...
+[INFO] Loaded 24837 auto-discovered prefixes for remote repository central (prefixes-central.txt)
+[INFO] 
+[INFO] ---------------------< com.ticketbooking:backend >----------------------
+[INFO] Building  0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] Loaded 24837 auto-discovered prefixes for remote repository maven-central (prefixes-maven-central.txt)
+[WARNING] Could not transfer metadata /.meta/prefixes.txt from/to flyway-community-db-support (https://maven.pkg.github.com/flyway/flyway-community-db-support): HTTP Status: 401
+[INFO] 
+[INFO] --- jacoco:0.8.11:prepare-agent (default) @ backend ---
+[INFO] argLine set to -javaagent:/home/nimesh/.m2/repository/org/jacoco/org.jacoco.agent/0.8.11/org.jacoco.agent-0.8.11-runtime.jar=destfile=/home/nimesh/IncubyteAssessment/Event-Ticket-Booking-System/backend/target/jacoco.exec
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ backend ---
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] Copying 6 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.14.1:compile (default-compile) @ backend ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 50 source files with javac [debug parameters release 21] to target/classes
+[INFO] /home/nimesh/IncubyteAssessment/Event-Ticket-Booking-System/backend/src/main/java/com/ticketbooking/booking/BookingRequest.java: Some input files use or override a deprecated API.
+[INFO] /home/nimesh/IncubyteAssessment/Event-Ticket-Booking-System/backend/src/main/java/com/ticketbooking/booking/BookingRequest.java: Recompile with -Xlint:deprecation for details.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ backend ---
+[INFO] Copying 1 resource from src/test/resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.14.1:testCompile (default-testCompile) @ backend ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 18 source files with javac [debug parameters release 21] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ backend ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.ticketbooking.NotificationDeliveryAcceptanceTest
+16:56:24.688 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.ticketbooking.BackendApplication for test class com.ticketbooking.NotificationDeliveryAcceptanceTest
+16:56:24.819 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.ticketbooking.BackendApplication for test class com.ticketbooking.NotificationDeliveryAcceptanceTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::               (v4.0.10)
+
+2026-12-11T16:56:25.170+05:30  INFO 2174395 --- [           main] c.t.NotificationDeliveryAcceptanceTest   : Starting NotificationDeliveryAcceptanceTest using Java 21.0.6 with PID 2174395 (started by nimesh in /home/nimesh/IncubyteAssessment/Event-Ticket-Booking-System/backend)
+2026-12-11T16:56:25.172+05:30  INFO 2174395 --- [           main] c.t.NotificationDeliveryAcceptanceTest   : No active profile set, falling back to 1 default profile: "default"
+2026-12-11T16:56:26.237+05:30  INFO 2174395 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Multiple Spring Data modules found, entering strict repository configuration mode
+2026-12-11T16:56:26.238+05:30  INFO 2174395 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-11T16:56:26.371+05:30  INFO 2174395 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 124 ms. Found 3 JPA repository interfaces.
+2026-12-11T16:56:26.431+05:30  INFO 2174395 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Multiple Spring Data modules found, entering strict repository configuration mode
+2026-12-11T16:56:26.432+05:30  INFO 2174395 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data Redis repositories in DEFAULT mode.
+2026-12-11T16:56:26.451+05:30  INFO 2174395 --- [           main] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.ticketbooking.auth.UserRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-12-11T16:56:26.452+05:30  INFO 2174395 --- [           main] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.ticketbooking.booking.BookingRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-12-11T16:56:26.452+05:30  INFO 2174395 --- [           main] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.ticketbooking.event.EventRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-12-11T16:56:26.452+05:30  INFO 2174395 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 6 ms. Found 0 Redis repository interfaces.
+2026-12-11T16:56:27.020+05:30  INFO 2174395 --- [           main] org.testcontainers.images.PullPolicy     : Image pull policy will be performed by: DefaultPullPolicy()
+2026-12-11T16:56:27.021+05:30  INFO 2174395 --- [           main] o.t.utility.ImageNameSubstitutor         : Image name substitution will be performed by: DefaultImageNameSubstitutor (composite of 'ConfigurationFileImageNameSubstitutor' and 'PrefixingImageNameSubstitutor')
+2026-12-11T16:56:27.057+05:30  INFO 2174395 --- [           main] org.testcontainers.DockerClientFactory   : Testcontainers version: 2.0.5
+2026-12-11T16:56:27.355+05:30  INFO 2174395 --- [           main] o.t.d.DockerClientProviderStrategy       : Loaded org.testcontainers.dockerclient.UnixSocketClientProviderStrategy from ~/.testcontainers.properties, will try it first
+2026-12-11T16:56:27.878+05:30  INFO 2174395 --- [           main] o.t.d.DockerClientProviderStrategy       : Found Docker environment with local Unix socket (unix:///var/run/docker.sock)
+2026-12-11T16:56:27.880+05:30  INFO 2174395 --- [           main] org.testcontainers.DockerClientFactory   : Docker host IP address is localhost
+2026-12-11T16:56:27.902+05:30  INFO 2174395 --- [           main] org.testcontainers.DockerClientFactory   : Connected to docker: 
+  Server Version: 29.1.3
+  API Version: 1.52
+  Operating System: Linux Mint 22.1
+  Total Memory: 7608 MB
+2026-12-11T16:56:28.087+05:30  INFO 2174395 --- [           main] tc.testcontainers/ryuk:0.14.0            : Creating container for image: testcontainers/ryuk:0.14.0
+2026-12-11T16:56:28.092+05:30  INFO 2174395 --- [           main] o.t.utility.RegistryAuthLocator          : Failure when attempting to lookup auth config. Please ignore if you don't have images in an authenticated registry. Details: (dockerImageName: testcontainers/ryuk:0.14.0, configFile: /home/nimesh/.docker/config.json, configEnv: DOCKER_AUTH_CONFIG). Falling back to docker-java default behaviour. Exception message: Status 404: No config supplied. Checked in order: /home/nimesh/.docker/config.json (file not found), DOCKER_AUTH_CONFIG (not set)
+2026-12-11T16:56:28.188+05:30  INFO 2174395 --- [           main] tc.testcontainers/ryuk:0.14.0            : Container testcontainers/ryuk:0.14.0 is starting: 2f8a13b841d97223b18c67326688e98ee1b075a8caef8139c183d095ed14d2f1
+2026-12-11T16:56:28.463+05:30  INFO 2174395 --- [           main] tc.testcontainers/ryuk:0.14.0            : Container testcontainers/ryuk:0.14.0 started in PT0.375762426S
+2026-12-11T16:56:28.467+05:30  INFO 2174395 --- [           main] o.t.utility.RyukResourceReaper           : Ryuk started - will monitor and terminate Testcontainers containers on JVM exit
+2026-12-11T16:56:28.467+05:30  INFO 2174395 --- [           main] org.testcontainers.DockerClientFactory   : Checking the system...
+2026-12-11T16:56:28.468+05:30  INFO 2174395 --- [           main] org.testcontainers.DockerClientFactory   : ✔︎ Docker server version should be at least 1.6.0
+2026-12-11T16:56:28.468+05:30  INFO 2174395 --- [           main] tc.redis:7-alpine                        : Creating container for image: redis:7-alpine
+2026-12-11T16:56:28.504+05:30  INFO 2174395 --- [           main] tc.redis:7-alpine                        : Container redis:7-alpine is starting: 8ea787393d3aeca4d8bea7acca3268a37d54dec316458aaec9702570114a991a
+2026-12-11T16:56:28.714+05:30  INFO 2174395 --- [           main] tc.redis:7-alpine                        : Container redis:7-alpine started in PT0.246026412S
+2026-12-11T16:56:28.715+05:30  INFO 2174395 --- [           main] tc.postgres:17-alpine                    : Creating container for image: postgres:17-alpine
+2026-12-11T16:56:28.754+05:30  INFO 2174395 --- [           main] tc.postgres:17-alpine                    : Container postgres:17-alpine is starting: 2d96b383516a7bc7849d4cc6f895df7e745d4f26865efc35b0b8bad8d6ad2e02
+2026-12-11T16:56:29.679+05:30  INFO 2174395 --- [           main] tc.postgres:17-alpine                    : Container postgres:17-alpine started in PT0.964295547S
+2026-12-11T16:56:29.680+05:30  INFO 2174395 --- [           main] tc.postgres:17-alpine                    : Container is started (JDBC URL: jdbc:postgresql://localhost:33156/test?loggerLevel=OFF)
+2026-12-11T16:56:30.043+05:30  INFO 2174395 --- [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://localhost:33156/test?loggerLevel=OFF (PostgreSQL 17.12)
+2026-12-11T16:56:30.081+05:30  INFO 2174395 --- [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table "public"."flyway_schema_history" does not exist yet
+2026-12-11T16:56:30.084+05:30  INFO 2174395 --- [           main] o.f.core.internal.command.DbValidate     : Successfully validated 6 migrations (execution time 00:00.017s)
+2026-12-11T16:56:30.099+05:30  INFO 2174395 --- [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "public"."flyway_schema_history" ...
+2026-12-11T16:56:30.158+05:30  INFO 2174395 --- [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "public": << Empty Schema >>
+2026-12-11T16:56:30.165+05:30  INFO 2174395 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "1 - create users"
+2026-12-11T16:56:30.181+05:30  INFO 2174395 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "2 - unique normalized user email"
+2026-12-11T16:56:30.191+05:30  INFO 2174395 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "3 - create events"
+2026-12-11T16:56:30.199+05:30  INFO 2174395 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "4 - index upcoming events"
+2026-12-11T16:56:30.206+05:30  INFO 2174395 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "5 - create bookings and notification outbox"
+2026-12-11T16:56:30.217+05:30  INFO 2174395 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "6 - create booking idempotency"
+2026-12-11T16:56:30.230+05:30  INFO 2174395 --- [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 6 migrations to schema "public", now at version v6 (execution time 00:00.031s)
+2026-12-11T16:56:30.333+05:30  INFO 2174395 --- [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-11T16:56:30.381+05:30  INFO 2174395 --- [           main] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.2.25.Final
+2026-12-11T16:56:30.747+05:30  INFO 2174395 --- [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-11T16:56:30.779+05:30  INFO 2174395 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-11T16:56:30.805+05:30  INFO 2174395 --- [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@1c7ea95a
+2026-12-11T16:56:30.806+05:30  INFO 2174395 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-11T16:56:30.877+05:30  INFO 2174395 --- [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:postgresql://localhost:33156/test?loggerLevel=OFF]
+	Database driver: PostgreSQL JDBC Driver
+	Database dialect: PostgreSQLDialect
+	Database version: 17.12
+	Default catalog/schema: test/public
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-11T16:56:31.696+05:30  INFO 2174395 --- [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-11T16:56:31.745+05:30  INFO 2174395 --- [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-11T16:56:31.822+05:30  INFO 2174395 --- [           main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-11T16:56:34.009+05:30  INFO 2174395 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-11T16:56:34.010+05:30  INFO 2174395 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-11T16:56:34.019+05:30  INFO 2174395 --- [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint beneath base path '/actuator'
+2026-12-11T16:56:34.025+05:30  INFO 2174395 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 15 ms
+2026-12-11T16:56:34.154+05:30  INFO 2174395 --- [           main] c.t.NotificationDeliveryAcceptanceTest   : Started NotificationDeliveryAcceptanceTest in 9.251 seconds (process running for 11.003)
+2026-12-11T16:56:34.198+05:30  WARN 2174395 --- [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+2026-12-11T16:56:34.198+05:30  WARN 2174395 --- [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+WARNING: A Java agent has been loaded dynamically (/home/nimesh/.m2/repository/net/bytebuddy/byte-buddy-agent/1.17.8/byte-buddy-agent-1.17.8.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+Java HotSpot(TM) 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+2026-12-11T16:56:35.370+05:30  INFO 2174395 --- [127.0.0.1:50718] c.icegreen.greenmail.user.UserManager    : Created user login notify-57fb57b9-3fbf-462f-b92a-6b8ad94a359e@example.com for address notify-57fb57b9-3fbf-462f-b92a-6b8ad94a359e@example.com with password notify-57fb57b9-3fbf-462f-b92a-6b8ad94a359e@example.com because it didn't exist before.
+2026-12-11T16:56:35.600+05:30  WARN 2174395 --- [           main] c.t.n.NotificationDeliveryWorker         : Email delivery failed for outbox record 3 (MailSendException)
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /api/events/2/book
+       Parameters = {}
+          Headers = [Content-Type:"application/json;charset=UTF-8", Authorization:"Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIyIiwicm9sZSI6IlVTRVIiLCJleHAiOjE3OTY5ODg2OTUsImlhdCI6MTc5Njk4ODM5NX0.i3LpkmVhfr8Sm8QnLVKU7rDoKcjvY5QCkdr2jaxCVcY", Content-Length:"13"]
+             Body = {"tickets":2}
+    Session Attrs = {}
+
+Handler:
+             Type = com.ticketbooking.booking.BookingController
+           Method = com.ticketbooking.booking.BookingController#book(long, BookingRequest, String, Jwt)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 201
+    Error message = null
+          Headers = [Content-Type:"application/json", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY"]
+     Content type = application/json
+             Body = {"id":2,"userId":2,"eventId":2,"tickets":2,"unitPrice":100.00,"totalPrice":200.00,"currency":"INR","status":"CONFIRMED","bookedAt":"2026-12-11T11:26:35.575163020Z","cancelledAt":null}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+[ERROR] Tests run: 2, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 11.44 s <<< FAILURE! -- in com.ticketbooking.NotificationDeliveryAcceptanceTest
+[ERROR] com.ticketbooking.NotificationDeliveryAcceptanceTest.temporarySmtpFailureSchedulesPersistentRetryAndNextAttemptSucceeds -- Time elapsed: 0.044 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: 
+
+expected: 2026-12-11T11:27:35.575163020Z
+ but was: 2026-12-11T11:27:35.575163Z
+	at com.ticketbooking.NotificationDeliveryAcceptanceTest.temporarySmtpFailureSchedulesPersistentRetryAndNextAttemptSucceeds(NotificationDeliveryAcceptanceTest.java:121)
+
+[INFO] 
+[INFO] Results:
+[INFO] 
+[ERROR] Failures: 
+[ERROR]   NotificationDeliveryAcceptanceTest.temporarySmtpFailureSchedulesPersistentRetryAndNextAttemptSucceeds:121 
+expected: 2026-12-11T11:27:35.575163020Z
+ but was: 2026-12-11T11:27:35.575163Z
+[INFO] 
+[ERROR] Tests run: 2, Failures: 1, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[ERROR] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  17.740 s
+[INFO] Finished at: 2026-12-11T16:56:36+05:30
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.5.6:test (default-test) on project backend: There are test failures.
+[ERROR] 
+[ERROR] See /home/nimesh/IncubyteAssessment/Event-Ticket-Booking-System/backend/target/surefire-reports for the individual test results.
+[ERROR] See dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

@@ -1,0 +1,13 @@
+
+> frontend@0.0.0 test
+> vitest run --run src/AuthFlows.test.tsx -t duplicate email
+
+
+ RUN  v5.1.2 /home/nimesh/IncubyteAssessment/Event-Ticket-Booking-System/frontend
+
+
+ Test Files  1 passed (1)
+      Tests  1 passed | 1 skipped (2)
+   Start at  18:17:45
+   Duration  1.90s (environment 34%, tests 31%, import 17%, transform 9%, setup 8%)
+
