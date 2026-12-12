@@ -76,6 +76,35 @@ describe('administrative event deletion', () => {
     expect(deleteCalls(fetchMock)).toHaveLength(0)
   })
 
+  test('keeps focus inside the dialog after a backdrop click so background controls stay unreachable', async () => {
+    const fetchMock = vi.fn().mockResolvedValueOnce(login()).mockResolvedValueOnce(json(200, page([event()])))
+    const { user, trigger, dialog } = await openDeletion(fetchMock)
+    await user.click(dialog.parentElement!)
+    expect(dialog.contains(document.activeElement)).toBe(true)
+    for (const shift of [true, true, true, false, false, false]) {
+      await user.tab({ shift })
+      expect(dialog.contains(document.activeElement)).toBe(true)
+    }
+    await user.keyboard('{Escape}')
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+    expect(trigger).toHaveFocus()
+    expect(screen.getByRole('button', { name: 'Log out' })).toBeInTheDocument()
+    expect(deleteCalls(fetchMock)).toHaveLength(0)
+  })
+
+  test('keeps keyboard focus on the only enabled control after a deletion conflict', async () => {
+    const fetchMock = vi.fn().mockResolvedValueOnce(login()).mockResolvedValueOnce(json(200, page([event()])))
+      .mockResolvedValueOnce(problem(409, 'Event cannot be deleted while confirmed bookings exist'))
+    const { user, dialog } = await openDeletion(fetchMock)
+    await user.click(within(dialog).getByRole('button', { name: 'Confirm deletion' }))
+    await within(dialog).findByRole('alert')
+    const keep = within(dialog).getByRole('button', { name: 'Keep event' })
+    expect(within(dialog).getByRole('button', { name: 'Confirm deletion' })).toBeDisabled()
+    await user.tab(); expect(keep).toHaveFocus()
+    await user.tab(); expect(keep).toHaveFocus()
+    await user.tab({ shift: true }); expect(keep).toHaveFocus()
+  })
+
   test('deletes with an empty 204 response, announces it, refreshes queries and moves focus to the page heading', async () => {
     const invalidate = vi.spyOn(QueryClient.prototype, 'invalidateQueries')
     const fetchMock = vi.fn().mockResolvedValueOnce(login()).mockResolvedValueOnce(json(200, page([event()])))
