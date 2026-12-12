@@ -41,7 +41,7 @@ async function fillEventForm(user: ReturnType<typeof userEvent.setup>, values: {
 }) {
   await user.type(screen.getByLabelText('Event name'), values.name)
   await user.type(screen.getByLabelText('Venue'), values.venue)
-  await user.type(screen.getByLabelText('Category'), values.category)
+  await user.selectOptions(screen.getByRole('combobox', { name: 'Category' }), values.category)
   fireEvent.change(screen.getByLabelText('Starts at (UTC)'), { target: { value: values.startsAt } })
   await user.type(screen.getByLabelText('Ticket price (INR)'), values.price)
   await user.type(screen.getByLabelText('Initial capacity'), values.capacity)
@@ -173,7 +173,7 @@ describe('administrative event creation', () => {
     const user = await openAdmin(fetchMock)
     await user.click(screen.getByRole('button', { name: 'New event' }))
     await fillEventForm(user, { ...validEvent, price: '12345678901', capacity: '2147483648' })
-    for (const [label, value] of [['Event name', 'N'.repeat(201)], ['Venue', 'V'.repeat(201)], ['Category', 'C'.repeat(81)]]) {
+    for (const [label, value] of [['Event name', 'N'.repeat(201)], ['Venue', 'V'.repeat(201)]]) {
       await user.clear(screen.getByLabelText(label))
       await user.click(screen.getByLabelText(label))
       await user.paste(value)
@@ -181,10 +181,35 @@ describe('administrative event creation', () => {
     await user.click(screen.getByRole('button', { name: 'Create event' }))
     expect(screen.getByText('Event name must be at most 200 characters.')).toBeInTheDocument()
     expect(screen.getByText('Venue must be at most 200 characters.')).toBeInTheDocument()
-    expect(screen.getByText('Category must be at most 80 characters.')).toBeInTheDocument()
     expect(screen.getByText('Enter a non-negative price with at most two decimal places.')).toBeInTheDocument()
     expect(screen.getByText('Capacity must be a whole number from 1 to 2147483647.')).toBeInTheDocument()
     expect(createCalls(fetchMock)).toHaveLength(0)
+  })
+
+  test('offers exactly the predefined categories and requires a choice', async () => {
+    const fetchMock = vi.fn().mockResolvedValueOnce(login()).mockResolvedValueOnce(json(200, page([])))
+    const user = await openAdmin(fetchMock)
+    await user.click(screen.getByRole('button', { name: 'New event' }))
+    const category = screen.getByRole('combobox', { name: 'Category' })
+    expect(category).toHaveValue('')
+    expect(within(category).getAllByRole('option').map(option => option.textContent)).toEqual([
+      'Select a category', 'Music', 'Technology', 'Sports', 'Comedy', 'Arts & Culture', 'Business',
+      'Education', 'Food & Drink', 'Gaming', 'Other'])
+    await user.click(screen.getByRole('button', { name: 'Create event' }))
+    expect(category).toHaveAccessibleDescription('Category is required.')
+    expect(createCalls(fetchMock)).toHaveLength(0)
+  })
+
+  test('sends the selected category exactly as listed', async () => {
+    const fetchMock = vi.fn().mockResolvedValueOnce(login()).mockResolvedValueOnce(json(200, page([])))
+      .mockResolvedValueOnce(json(201, event({ id: 31, eventCode: 'EVT-ARTS000001', category: 'Arts & Culture' })))
+      .mockResolvedValue(json(200, page([])))
+    const user = await openAdmin(fetchMock)
+    await user.click(screen.getByRole('button', { name: 'New event' }))
+    await fillEventForm(user, { ...validEvent, category: 'Arts & Culture' })
+    await user.click(screen.getByRole('button', { name: 'Create event' }))
+    const [, init] = (await waitFor(() => { const calls = createCalls(fetchMock); expect(calls).toHaveLength(1); return calls }))[0]
+    expect(JSON.parse(String((init as RequestInit).body))).toMatchObject({ category: 'Arts & Culture' })
   })
 
   test('creates an event without sending a code and announces the generated code', async () => {
