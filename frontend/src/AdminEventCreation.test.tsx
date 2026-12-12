@@ -37,9 +37,8 @@ async function openAdmin(fetchMock: ReturnType<typeof vi.fn>) {
 }
 
 async function fillEventForm(user: ReturnType<typeof userEvent.setup>, values: {
-  code: string; name: string; venue: string; category: string; startsAt: string; price: string; capacity: string; cover?: string
+  name: string; venue: string; category: string; startsAt: string; price: string; capacity: string; cover?: string
 }) {
-  await user.type(screen.getByLabelText('Event code'), values.code)
   await user.type(screen.getByLabelText('Event name'), values.name)
   await user.type(screen.getByLabelText('Venue'), values.venue)
   await user.type(screen.getByLabelText('Category'), values.category)
@@ -52,7 +51,7 @@ async function fillEventForm(user: ReturnType<typeof userEvent.setup>, values: {
   }
 }
 
-const validEvent = { code: 'ROCK-2027', name: 'Rock Fest', venue: 'Arena', category: 'Music',
+const validEvent = { name: 'Rock Fest', venue: 'Arena', category: 'Music',
   startsAt: '2027-05-01T19:00', price: '2500.50', capacity: '500' }
 
 beforeEach(() => { cleanup(); window.history.replaceState({}, '', '/login') })
@@ -125,14 +124,17 @@ describe('administrative event dashboard', () => {
 })
 
 describe('administrative event creation', () => {
-  test('opens the form with focus on the event code and cancels without a request', async () => {
+  test('opens the form without an event code input, focuses the event name and cancels without a request', async () => {
     const fetchMock = vi.fn().mockResolvedValueOnce(login()).mockResolvedValueOnce(json(200, page([])))
     const user = await openAdmin(fetchMock)
     const open = screen.getByRole('button', { name: 'New event' })
     await user.click(open)
-    expect(screen.getByLabelText('Event code')).toHaveFocus()
+    const form = screen.getByRole('form', { name: 'New event' })
+    expect(within(form).queryByLabelText(/event code/i)).not.toBeInTheDocument()
+    expect(within(form).getByText(/event code is generated automatically/i)).toBeInTheDocument()
+    expect(screen.getByLabelText('Event name')).toHaveFocus()
     await user.click(screen.getByRole('button', { name: 'Cancel' }))
-    expect(screen.queryByLabelText('Event code')).not.toBeInTheDocument()
+    expect(screen.queryByLabelText('Event name')).not.toBeInTheDocument()
     expect(open).toHaveFocus()
     expect(createCalls(fetchMock)).toHaveLength(0)
   })
@@ -142,12 +144,13 @@ describe('administrative event creation', () => {
     const user = await openAdmin(fetchMock)
     await user.click(screen.getByRole('button', { name: 'New event' }))
     await user.click(screen.getByRole('button', { name: 'Create event' }))
-    for (const message of ['Event code is required.', 'Event name is required.', 'Venue is required.',
+    for (const message of ['Event name is required.', 'Venue is required.',
       'Category is required.', 'Start time is required.', 'Ticket price is required.', 'Capacity is required.']) {
       expect(screen.getByText(message)).toBeInTheDocument()
     }
-    expect(screen.getByLabelText('Event code')).toHaveAttribute('aria-invalid', 'true')
-    expect(screen.getByLabelText('Event code')).toHaveAccessibleDescription('Event code is required.')
+    expect(screen.queryByText(/event code is required/i)).not.toBeInTheDocument()
+    expect(screen.getByLabelText('Event name')).toHaveAttribute('aria-invalid', 'true')
+    expect(screen.getByLabelText('Event name')).toHaveAccessibleDescription('Event name is required.')
     expect(createCalls(fetchMock)).toHaveLength(0)
   })
 
@@ -155,10 +158,9 @@ describe('administrative event creation', () => {
     const fetchMock = vi.fn().mockResolvedValueOnce(login()).mockResolvedValueOnce(json(200, page([])))
     const user = await openAdmin(fetchMock)
     await user.click(screen.getByRole('button', { name: 'New event' }))
-    await fillEventForm(user, { ...validEvent, code: 'C'.repeat(65), startsAt: '2020-01-01T10:00',
+    await fillEventForm(user, { ...validEvent, startsAt: '2020-01-01T10:00',
       price: '12.345', capacity: '2.5', cover: `https://example.com/${'x'.repeat(2040)}` })
     await user.click(screen.getByRole('button', { name: 'Create event' }))
-    expect(screen.getByText('Event code must be at most 64 characters.')).toBeInTheDocument()
     expect(screen.getByText('Start time must be in the future.')).toBeInTheDocument()
     expect(screen.getByText('Enter a non-negative price with at most two decimal places.')).toBeInTheDocument()
     expect(screen.getByText('Capacity must be a whole number from 1 to 2147483647.')).toBeInTheDocument()
@@ -185,27 +187,27 @@ describe('administrative event creation', () => {
     expect(createCalls(fetchMock)).toHaveLength(0)
   })
 
-  test('creates an event with the backend contract, announces success and refreshes event queries', async () => {
+  test('creates an event without sending a code and announces the generated code', async () => {
     const invalidate = vi.spyOn(QueryClient.prototype, 'invalidateQueries')
-    const created = event({ id: 30, eventCode: 'ROCK-2027', name: 'Rock Fest', venue: 'Arena',
+    const created = event({ id: 30, eventCode: 'EVT-7K3QZ9M2TB', name: 'Rock Fest', venue: 'Arena',
       startsAt: '2027-05-01T19:00:00Z', ticketPrice: 2500.5, totalCapacity: 500, availableSeats: 500 })
     const fetchMock = vi.fn().mockResolvedValueOnce(login()).mockResolvedValueOnce(json(200, page([])))
       .mockResolvedValueOnce(json(201, created)).mockResolvedValue(json(200, page([created])))
     const user = await openAdmin(fetchMock)
     const open = screen.getByRole('button', { name: 'New event' })
     await user.click(open)
-    await fillEventForm(user, { ...validEvent, code: ' rock-2027 ' })
+    await fillEventForm(user, validEvent)
     await user.click(screen.getByRole('button', { name: 'Create event' }))
     const [, init] = (await waitFor(() => { const calls = createCalls(fetchMock); expect(calls).toHaveLength(1); return calls }))[0]
     expect(((init as RequestInit).headers as Headers).get('Authorization')).toBe(`Bearer ${token}`)
-    expect(JSON.parse(String((init as RequestInit).body))).toEqual({ eventCode: 'rock-2027', name: 'Rock Fest',
+    expect(JSON.parse(String((init as RequestInit).body))).toEqual({ name: 'Rock Fest',
       venue: 'Arena', category: 'Music', startsAt: '2027-05-01T19:00:00Z', ticketPrice: 2500.5,
       totalCapacity: 500, coverImageUrl: null })
-    const announcement = await screen.findByText('Event ROCK-2027 created.')
+    const announcement = await screen.findByText('Event EVT-7K3QZ9M2TB created.')
     expect(announcement.closest('[aria-live="polite"]')).not.toBeNull()
     expect(invalidate).toHaveBeenCalledWith({ queryKey: ['events'] })
-    expect(await screen.findByRole('article', { name: /ROCK-2027/ })).toBeInTheDocument()
-    expect(screen.queryByLabelText('Event code')).not.toBeInTheDocument()
+    expect(await screen.findByRole('article', { name: /EVT-7K3QZ9M2TB/ })).toBeInTheDocument()
+    expect(screen.queryByRole('form', { name: 'New event' })).not.toBeInTheDocument()
     expect(open).toHaveFocus()
   })
 
@@ -227,7 +229,7 @@ describe('administrative event creation', () => {
   })
 
   test.each([
-    [409, 'Event code already exists'],
+    [503, 'Could not generate a unique event code. Please try again.'],
     [400, 'Invalid request content.'],
   ])('shows the %i server error and keeps the entered values', async (status, detail) => {
     const fetchMock = vi.fn().mockResolvedValueOnce(login()).mockResolvedValueOnce(json(200, page([])))
@@ -237,7 +239,7 @@ describe('administrative event creation', () => {
     await fillEventForm(user, validEvent)
     await user.click(screen.getByRole('button', { name: 'Create event' }))
     expect(await screen.findByRole('alert')).toHaveTextContent(detail)
-    expect(screen.getByLabelText('Event code')).toHaveValue('ROCK-2027')
+    expect(screen.getByLabelText('Event name')).toHaveValue('Rock Fest')
     expect(screen.getByRole('button', { name: 'Create event' })).toBeEnabled()
     expect(screen.queryByText(/created\./)).not.toBeInTheDocument()
   })

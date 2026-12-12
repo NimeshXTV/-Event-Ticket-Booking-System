@@ -44,13 +44,14 @@ beforeEach(() => { cleanup(); window.history.replaceState({}, '', '/login') })
 afterEach(() => { vi.unstubAllGlobals(); vi.restoreAllMocks() })
 
 describe('administrative event editing', () => {
-  test('prefills current values without inventory fields and focuses the event code', async () => {
+  test('prefills current values, shows the event code read-only and focuses the event name', async () => {
     const fetchMock = vi.fn().mockResolvedValueOnce(login())
       .mockResolvedValueOnce(json(200, page([event({ coverImageUrl: 'https://images.example.com/jazz.jpg' })])))
     await openEditor(fetchMock)
     const form = screen.getByRole('form', { name: 'Edit JAZZ-2027' })
-    expect(within(form).getByLabelText('Event code')).toHaveValue('JAZZ-2027')
-    expect(within(form).getByLabelText('Event code')).toHaveFocus()
+    expect(within(form).queryByRole('textbox', { name: /event code/i })).not.toBeInTheDocument()
+    expect(within(form).getByText('JAZZ-2027')).toBeInTheDocument()
+    expect(within(form).getByLabelText('Event name')).toHaveFocus()
     expect(within(form).getByLabelText('Event name')).toHaveValue('Jazz Nights')
     expect(within(form).getByLabelText('Venue')).toHaveValue('City Hall')
     expect(within(form).getByLabelText('Category')).toHaveValue('Music')
@@ -153,7 +154,7 @@ describe('administrative event editing', () => {
     expect(trigger).toHaveFocus()
     await user.click(screen.getByRole('button', { name: 'New event' }))
     await user.click(trigger)
-    expect(screen.getAllByLabelText('Event code')).toHaveLength(1)
+    expect(screen.getAllByLabelText('Event name')).toHaveLength(1)
     expect(screen.getByRole('form', { name: 'Edit JAZZ-2027' })).toBeInTheDocument()
     expect(updateCalls(fetchMock)).toHaveLength(0)
   })
