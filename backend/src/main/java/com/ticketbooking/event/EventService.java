@@ -26,13 +26,15 @@ class EventService {
     private final Clock clock;
     private final ConfirmedBookingLookup confirmedBookings;
     private final EventCatalogCache catalogCache;
+    private final EventCodeGenerator codes;
 
     EventService(EventRepository events, Clock clock, ConfirmedBookingLookup confirmedBookings,
-                 EventCatalogCache catalogCache) {
+                 EventCatalogCache catalogCache, EventCodeGenerator codes) {
         this.events = events;
         this.clock = clock;
         this.confirmedBookings = confirmedBookings;
         this.catalogCache = catalogCache;
+        this.codes = codes;
     }
 
     @Transactional(readOnly = true)
@@ -140,7 +142,8 @@ class EventService {
     EventResponse create(CreateEventRequest request) {
         Instant now = clock.instant();
         requireFuture(request.startsAt(), now);
-        Event event = new Event(code(request.eventCode()), request.name().trim(), request.venue().trim(),
+        String eventCode = request.eventCode() == null ? codes.next() : code(request.eventCode());
+        Event event = new Event(eventCode, request.name().trim(), request.venue().trim(),
                 request.category().trim(), request.startsAt(), request.ticketPrice(),
                 request.totalCapacity(), request.coverImageUrl(), now);
         try {
