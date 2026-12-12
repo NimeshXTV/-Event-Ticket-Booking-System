@@ -105,6 +105,7 @@ class SecurityConfiguration {
                         .requestMatchers(HttpMethod.DELETE, "/api/events/*").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.GET, "/api/events", "/api/events/search", "/api/events/*").authenticated()
                         .requestMatchers("/api/admin/**").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.GET, "/actuator/health").permitAll()
                         .anyRequest().authenticated())
                 .oauth2ResourceServer(oauth2 -> oauth2.jwt(jwt -> jwt.jwtAuthenticationConverter(converter)))
                 .build();
