@@ -16,7 +16,6 @@ import jakarta.persistence.criteria.Predicate;
 import java.time.Clock;
 import java.time.Instant;
 import java.time.LocalDate;
-import java.time.ZoneOffset;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Locale;
@@ -88,11 +87,11 @@ class EventService {
             }
             if (criteria.dateFrom() != null) {
                 predicates.add(builder.greaterThanOrEqualTo(root.get("startsAt"),
-                        criteria.dateFrom().atStartOfDay(ZoneOffset.UTC).toInstant()));
+                        criteria.dateFrom().atStartOfDay(criteria.timeZone()).toInstant()));
             }
             if (criteria.dateTo() != null) {
                 predicates.add(builder.lessThan(root.get("startsAt"),
-                        criteria.dateTo().plusDays(1).atStartOfDay(ZoneOffset.UTC).toInstant()));
+                        criteria.dateTo().plusDays(1).atStartOfDay(criteria.timeZone()).toInstant()));
             }
             if (criteria.priceMin() != null) {
                 predicates.add(builder.greaterThanOrEqualTo(root.get("ticketPrice"), criteria.priceMin()));

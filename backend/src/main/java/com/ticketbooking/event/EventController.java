@@ -13,9 +13,13 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.math.BigDecimal;
+import java.time.DateTimeException;
 import java.time.LocalDate;
+import java.time.ZoneId;
+import java.time.ZoneOffset;
 
 @RestController
 @RequestMapping("/api/events")
@@ -40,12 +44,23 @@ class EventController {
                              @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate dateTo,
                              @RequestParam(required = false) BigDecimal priceMin,
                              @RequestParam(required = false) BigDecimal priceMax,
+                             @RequestParam(required = false) String timeZone,
                              @RequestParam(defaultValue = "0") int page,
                              @RequestParam(defaultValue = "20") int size,
                              @RequestParam(defaultValue = "startsAt") String sortBy,
                              @RequestParam(defaultValue = "asc") String direction) {
         return service.search(new EventSearchCriteria(name, venue, category, dateFrom, dateTo,
-                priceMin, priceMax), new EventPageOptions(page, size, sortBy, direction));
+                priceMin, priceMax, zone(timeZone)), new EventPageOptions(page, size, sortBy, direction));
+    }
+
+    // Omitting timeZone keeps the original UTC calendar-day semantics for existing clients.
+    private static ZoneId zone(String timeZone) {
+        if (timeZone == null) return ZoneOffset.UTC;
+        try {
+            return ZoneId.of(timeZone);
+        } catch (DateTimeException invalid) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Unsupported time zone");
+        }
     }
 
     @GetMapping("/{id}")
