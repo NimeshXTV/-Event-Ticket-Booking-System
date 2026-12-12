@@ -285,7 +285,7 @@ Reports are written to `backend/target/site/jacoco/index.html` and `frontend/cov
 
 ## My AI Usage
 
-AI tools did most of the planning, implementation and testing work in this repository. Nimesh directed and approved that work. This section describes what each tool did, how its output was checked, and where the process went wrong.
+AI tools did most of the planning, implementation and testing work in this repository. Nimesh directed and approved that work. This section answers the assessment's three questions: which AI tools were used (Tools and their roles), how each was used (Concrete examples and How the work was run), and how AI affected the workflow (Lessons learned and My Reflection on AI-Assisted Development). It also covers how AI output was checked and where the process went wrong.
 
 ### Tools and their roles
 
@@ -295,11 +295,29 @@ AI tools did most of the planning, implementation and testing work in this repos
 | **OpenAI Codex** | Refined the plan, then implemented the foundation and the features up to and including the catalog and booking UI: authentication, event management, discovery, booking and concurrency, idempotency, history and cancellation, catalog cache, email delivery, UI authentication, UI catalog and booking (pull requests #1–#10). It also implemented the booking history and cancellation UI commits audited in Phase 12A. Commits carry `Co-authored-by: Codex <codex@openai.com>`. |
 | **Claude Code (Claude Opus 5.5)** | Phase 12 onward: the Phase 12A TDD audit and corrective cycles, the Phase 12B admin UI, the Phase 12C landing page and end-to-end checkpoint, the Phase 13A quality audit and fixes (dialog focus containment, public health endpoint, CI and coverage tooling), and this documentation, its screenshots and the test report. Commits carry `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`. |
 
-Up to commit `035684f`, 86 of the 125 non-merge commits carry the Codex trailer and 38 the Claude trailer. The remaining one, `a6ebda9` ("initialize Spring Boot backend", the Spring Initializr scaffold), has no AI trailer. **[Needs Nimesh's input: confirm whether AI was involved in `a6ebda9`.]**
+Up to commit `035684f`, 86 of the 125 non-merge commits carry the Codex trailer and 38 the Claude trailer. The remaining one, the initial commit `a6ebda9` ("initialize Spring Boot backend"), has no AI trailer because Nimesh created it manually: Nimesh generated the Spring Boot project with Spring Initializr, organised the `backend/` directory, and committed it. The technology and configuration choices behind it came out of earlier AI-assisted planning discussions, but no AI tool generated or committed this commit's content.
+
+### Concrete examples
+
+- **ChatGPT, planning.** Nimesh worked through the assessment brief with ChatGPT and compared public ticketing projects as references (see "Reference research" below). Together they produced a gap analysis and a phased plan, then a handover for Codex.
+- **Codex, reviewing the plan.** Codex reviewed the shared ChatGPT conversation and refined the plan before any code was written.
+- **Codex, implementation with tests first.** Codex wrote failing tests, then the implementation, phase by phase. Three of those tests:
+  - `competingBookingsNeverOversellAndPersistExactlyOneWinner` (`404d51d`): many concurrent bookings against real PostgreSQL never oversell
+  - `concurrentIdenticalRequestsReturnOneBookingAndOneOutboxRecord` (`df3a449`): concurrent retries with one idempotency key create exactly one booking
+  - `concurrentWorkersClaimOneRecordAndStaleTokenCannotCompleteRecoveredClaim` (`6674bad`): the email worker's claim and lease protocol holds
+
+  The RED and GREEN runs are in [docs/evidence/phases-01-11](docs/evidence/phases-01-11).
+- **Claude Code, auditing Codex's work.** Claude Code audited the Phase 12A Codex commits against the history, and replayed their RED and GREEN states in throwaway copies. That audit found the missing RED evidence and the untested behaviour disclosed below.
+- **Claude Code, fixing defects with TDD.** Claude Code fixed the defects it found through TDD cycles. For example, dialog focus containment (`b14db43` RED, `97ab9a8` GREEN) and the public health endpoint (`e67d1de` RED, `c5c0a78` GREEN).
+- **Claude Code, debugging.** Claude Code traced the intermittent Phase 12B test to a timing race and fixed it in `fb26dd2`.
+- **Claude Code, documentation.** Claude Code wrote the architecture document, the API reference and the test report. It also captured the screenshots with a scripted headless-Chrome run against the running application.
 
 ### How the work was run
 
 - **Planning:** requirements were turned into phases, each with acceptance criteria, before any code was written. Each phase ran on its own branch and ended in a pull request.
+- **Reference research:** during planning, the ChatGPT conversation compared several public open-source ticketing projects (QuickTix, a "Ticket Booking Platform" and EventHub) as product and architecture references, and a separate Codex session did a read-only review of QuickTix. The records show that the plan was to start a fresh repository and build this solution feature by feature with TDD.
+  - **Similarity check (2026-12-12), QuickTix only:** of this backend's 769 distinct non-trivial source lines, 10 also appear in QuickTix's main Java sources. All 10 are standard Spring idioms, such as a `BCryptPasswordEncoder` bean or `csrf(AbstractHttpConfigurer::disable)`. QuickTix has no TypeScript frontend to compare.
+  - **Limits:** this lowers the risk of copied code but does not prove there is none. The other referenced projects were not compared, and a line comparison would miss paraphrased code.
 - **Red-Green-Refactor:**
   - The agreed process was a RED commit containing only failing tests, then a GREEN commit containing only production code, then refactoring with the suite green.
   - Exit codes of the test commands were checked, and RED and GREEN runs were saved as logs in [docs/evidence](docs/evidence).
@@ -310,9 +328,10 @@ Up to commit `035684f`, 86 of the 125 non-merge commits carry the Codex trailer 
 ### Human oversight
 
 Nimesh:
-- set the requirements and the rules of the process
-- approved each phase before the next began
-- reviewed reports and merged every pull request
+- reviewed and approved the architectural decisions, database design, business rules, implementation phases, frontend design and engineering trade-offs
+- enforced the TDD requirements and approved each phase before the next began
+- reviewed implementation reports
+- managed the GitHub pull requests, verified CI results and authorised every merge
 
 Standing rules included:
 - stop and report before changing production code when a defect is found
@@ -320,9 +339,7 @@ Standing rules included:
 - never expose credentials
 - keep complete AI records
 
-Nimesh performed every manual step that involved credentials, such as signing in to the local admin account for the Phase 13A browser check. Nimesh also corrected the commit attribution history manually (see below).
-
-**[Needs Nimesh's input: describe in your own words how you reviewed AI output, where you disagreed with it or changed direction, and what decisions you made yourself.]**
+Nimesh performed every manual step that involved credentials, such as signing in to the local admin account for the Phase 13A browser check. Nimesh also created the initial commit and corrected the commit attribution history manually (see below).
 
 ### AI mistakes and how they were caught
 
@@ -354,7 +371,17 @@ These are observations from the record above:
 - **An independent audit by a second tool found problems the implementing tool's own reports missed.**
 - **Keep AI tools away from credentials.** Signing in was left to the human.
 
-**[Needs Nimesh's input: add your own reflections on working with these tools.]**
+### My Reflection on AI-Assisted Development
+
+Using AI throughout this project reinforced my belief that the effectiveness of AI-assisted development depends heavily on the developer's own technical understanding.
+
+When a developer does not sufficiently understand the system they are building, it becomes easy to accept AI's recommendations without critically evaluating them. This can gradually replace independent thinking with dependence on the tool.
+
+I believe a developer should first educate themselves, understand the problem, form their own technical opinions, and establish clear engineering principles. They should remain firm on essential requirements while being open to collaboration, alternative perspectives and constructive feedback from AI.
+
+Throughout this project, AI helped accelerate planning, implementation, testing and debugging. However, there were also instances where its output required correction, particularly regarding TDD discipline, test reporting and Git attribution. These experiences highlighted the importance of verification and human oversight.
+
+For me, AI should be a collaborator that strengthens my engineering capabilities, not a substitute for my technical judgment. The responsibility for understanding the system, making decisions and ensuring the quality of the final product ultimately remains mine.
 
 ### Conversation records
 
@@ -363,3 +390,7 @@ These are observations from the record above:
 **Attribution:**
 - Claude-assisted commits end with `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`, after two empty lines.
 - Codex-assisted commits keep `Co-authored-by: Codex <codex@openai.com>`.
+- **Exceptions, found in the Phase 13C audit and left in place to avoid rewriting history:**
+  - Three Codex commits (`782db0b`, `c7f2fe3`, `11b1337`) have one empty line before the trailer instead of two.
+  - The foundation merge `d594f3d` carries the Codex trailer. The other merge commits are GitHub pull-request merges with no AI trailer.
+  - The initial commit `a6ebda9` has no trailer because it was created manually (see above).
