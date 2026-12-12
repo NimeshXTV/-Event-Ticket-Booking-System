@@ -23,12 +23,16 @@ These are the raw logs from the Phase 13A audit and corrective work, copied byte
   - `d1-green-full-run1.log`: 137/137 tests
   - `d1-green-lint-run1.log`
   - `d1-green-build-run1.log`
-- Chrome check: `d1-chrome-verify-run1.log`, plus the backend and Vite server logs from that session.
-- The admin deletion dialog was not checked in Chrome; its RED and GREEN tests cover it.
+- Chrome check, booking and cancellation dialogs: `d1-chrome-verify-run1.log`, plus the backend and Vite server logs from that session.
+- Chrome check, admin deletion dialog: `d1-admin-chrome-verify-run1.log`, plus `d1-admin-chrome-backend-run1.log` and `d1-admin-chrome-vite-run1.log`. The user signed in to the admin account manually.
+  - It covers the backdrop, keyboard and Escape checks, and a refused deletion (409 conflict).
+  - `d1-admin-conflict-target-run1.log` and `d1-admin-after-state-run1.log` are read-only database checks before and after: nothing was deleted.
+  - The pending-request state was not checked in Chrome; the existing tests cover it.
 
 **D2: anonymous health endpoint**
 - RED: `d2-red-run1.log`. The health request returns 401 instead of 200; the regression test passes.
 - GREEN: `d2-green-run1.log`. `HealthEndpointTest` and `AuthorizationTest` pass 5/5.
+- Live check: `d2-live-health-run1.log`. Anonymous `/actuator/health` returns 200 with only the status and group names; `/actuator`, `/actuator/health/db`, `/actuator/env` and `/api/events` return 401.
 
 **CI actions**
 - `ci-action-versions-run1.log`: latest releases and their runtime.
@@ -49,6 +53,14 @@ These are the raw logs from the Phase 13A audit and corrective work, copied byte
 | `final-frontend-typecheck-run1.log` | `tsc -b --force`, exit 0 |
 | `final-frontend-build-run1.log` | exit 0 |
 | `final-frontend-coverage-run1.log` | exit 0 |
+| `final-commit-audit-run1.log` | AI trailer format of each corrective commit; RED commits contain only test files |
+
+## Known gaps in the dialog correction
+
+- **Screen readers:** no screen reader was tested. The dialogs rely on `role="dialog"`, `aria-modal="true"` and a labelled heading to tell assistive technology that the page behind is unavailable. Whether NVDA, JAWS, VoiceOver or TalkBack actually keep their reading cursor inside the dialog has not been verified.
+- **Background not inert:** the page behind an open dialog has no `inert` or `aria-hidden` attribute, because the dialogs render inside the page content, not in a separate layer. Keyboard focus is contained by the focus hook, and pointer input is blocked because the backdrop covers the whole viewport; both were verified in Chrome. A screen reader's own browse mode may still reach background content, depending on how it handles `aria-modal`.
+- **Background scrolling:** the page behind can still scroll while a dialog is open. This is cosmetic and does not let anyone activate background controls.
+- **Browsers:** Chrome (Chromium) only. Other browsers were outside the agreed verification scope.
 
 ## Coverage reports
 

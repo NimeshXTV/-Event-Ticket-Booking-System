@@ -1,0 +1,21 @@
+a4d1bd2 docs: preserve phases 01-11 execution evidence | trailers=1 blank-before=2 last-line-is-trailer=yes
+b14db43 test(ui): require dialogs to contain focus after backdrop clicks | trailers=1 blank-before=2 last-line-is-trailer=yes
+97ab9a8 fix(ui): keep dialog focus contained after backdrop clicks | trailers=1 blank-before=2 last-line-is-trailer=yes
+e67d1de test(security): require anonymous health status for monitoring | trailers=1 blank-before=2 last-line-is-trailer=yes
+c5c0a78 fix(security): permit anonymous GET on the health endpoint | trailers=1 blank-before=2 last-line-is-trailer=yes
+24da217 ci: move GitHub Actions to their Node 24 releases | trailers=1 blank-before=2 last-line-is-trailer=yes
+d523fc9 build(ui): measure frontend coverage with Vitest V8 | trailers=1 blank-before=2 last-line-is-trailer=yes
+ecd4add docs: preserve Phase 13A execution evidence | trailers=1 blank-before=2 last-line-is-trailer=yes
+18a6538 docs: add Phase 13A coverage reports to the evidence | trailers=1 blank-before=2 last-line-is-trailer=yes
+== RED commit file lists
+b14db43:
+frontend/src/AdminEventDeletion.test.tsx
+frontend/src/BookingCancellation.test.tsx
+frontend/src/EventBooking.test.tsx
+e67d1de:
+backend/src/test/java/com/ticketbooking/HealthEndpointTest.java
+== branch/head/status
+chore/final-qa-documentation
+18a6538
+0
+f64b7bb50663e95f00ed54b97c62e2c69f6dece5 8c5916217f001c5c211ba3dc2e02c13537b75f76

@@ -1,0 +1,8 @@
+BEGIN
+     event_code     | active | confirmed 
+--------------------+--------+-----------
+ P11-1796998920-12  | t      |         0
+ P12B-BOOKED-004637 | t      |         1
+(2 rows)
+
+COMMIT
