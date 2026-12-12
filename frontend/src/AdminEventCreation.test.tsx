@@ -42,7 +42,7 @@ async function fillEventForm(user: ReturnType<typeof userEvent.setup>, values: {
   await user.type(screen.getByLabelText('Event name'), values.name)
   await user.type(screen.getByLabelText('Venue'), values.venue)
   await user.selectOptions(screen.getByRole('combobox', { name: 'Category' }), values.category)
-  fireEvent.change(screen.getByLabelText('Starts at (UTC)'), { target: { value: values.startsAt } })
+  fireEvent.change(screen.getByLabelText('Starts at (IST)'), { target: { value: values.startsAt } })
   await user.type(screen.getByLabelText('Ticket price (INR)'), values.price)
   await user.type(screen.getByLabelText('Initial capacity'), values.capacity)
   if (values.cover) {
@@ -64,7 +64,7 @@ describe('administrative event dashboard', () => {
     const row = await screen.findByRole('article', { name: /JAZZ-2027/ })
     expect(within(row).getByText('Jazz Nights')).toBeInTheDocument()
     expect(within(row).getByText(/City Hall/)).toBeInTheDocument()
-    expect(within(row).getByText(/15 Jan 2027, 18:30 UTC/)).toBeInTheDocument()
+    expect(within(row).getByText(/16 Jan 2027, 12:00 AM IST/)).toBeInTheDocument()
     expect(within(row).getByText(/₹\s?1,499\.00/)).toBeInTheDocument()
     expect(within(row).getByText('12 of 100 seats available')).toBeInTheDocument()
     const [url, init] = callsTo(fetchMock, url => url.includes('/api/events?'))[0]
@@ -226,7 +226,7 @@ describe('administrative event creation', () => {
     const [, init] = (await waitFor(() => { const calls = createCalls(fetchMock); expect(calls).toHaveLength(1); return calls }))[0]
     expect(((init as RequestInit).headers as Headers).get('Authorization')).toBe(`Bearer ${token}`)
     expect(JSON.parse(String((init as RequestInit).body))).toEqual({ name: 'Rock Fest',
-      venue: 'Arena', category: 'Music', startsAt: '2027-05-01T19:00:00Z', ticketPrice: 2500.5,
+      venue: 'Arena', category: 'Music', startsAt: '2027-05-01T13:30:00Z', ticketPrice: 2500.5,
       totalCapacity: 500, coverImageUrl: null })
     const announcement = await screen.findByText('Event EVT-7K3QZ9M2TB created.')
     expect(announcement.closest('[aria-live="polite"]')).not.toBeNull()
