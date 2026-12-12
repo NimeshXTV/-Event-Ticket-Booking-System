@@ -57,7 +57,7 @@ describe('upcoming event catalog', () => {
     expect(screen.getByText('Art Fair')).toBeInTheDocument()
     expect(screen.getByText('No image available')).toBeInTheDocument()
     expect(screen.getAllByText('City Hall')).toHaveLength(2)
-    expect(screen.getAllByText('Music')).toHaveLength(2)
+    expect(screen.getAllByText('Music', { selector: '.event-category' })).toHaveLength(2)
     expect(screen.getAllByText(/₹\s?1,499/)).toHaveLength(2)
     expect(screen.getAllByText(/15.*Jan.*2027|Jan.*15.*2027/)).toHaveLength(2)
     const times = document.querySelectorAll('time[datetime="2027-01-15T18:30:00Z"]')
