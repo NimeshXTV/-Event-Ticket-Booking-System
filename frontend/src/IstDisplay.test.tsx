@@ -37,12 +37,20 @@ async function signIn(fetchMock: ReturnType<typeof vi.fn>) {
   return user
 }
 
-const originalTz = process.env.TZ
+// Each zone with its UTC offset on 1 January 2027, as Date.getTimezoneOffset() reports it.
+const browserZones: [string, number][] = [
+  ['Asia/Kolkata', -330], ['America/Los_Angeles', 480], ['Pacific/Kiritimati', -840], ['UTC', 0],
+]
 
-describe.each(['Asia/Kolkata', 'America/Los_Angeles', 'Pacific/Kiritimati', 'UTC'])(
-  'customer timestamps in IST when the browser time zone is %s', timeZone => {
-    beforeAll(() => { process.env.TZ = timeZone })
-    afterAll(() => { process.env.TZ = originalTz })
+describe.each(browserZones)(
+  'customer timestamps in IST when the browser time zone is %s', (timeZone, offsetMinutes) => {
+    beforeAll(() => { vi.stubEnv('TZ', timeZone) })
+    afterAll(() => { vi.unstubAllEnvs() })
+
+    test('the browser time zone really is switched for this run', () => {
+      expect(new Date(2027, 0, 1).getTimezoneOffset()).toBe(offsetMinutes)
+    })
+
     beforeEach(() => { cleanup(); window.history.replaceState({}, '', '/login') })
     afterEach(() => vi.unstubAllGlobals())
 
