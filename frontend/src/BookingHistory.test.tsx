@@ -82,8 +82,9 @@ describe('my booking history', () => {
     expect(within(coverCard).getByRole('img', { name: 'Cover Show' })).toHaveAttribute('src', 'https://images.example.com/cover-show.jpg')
     expect(within(coverCard).queryByText(/no image available/i)).not.toBeInTheDocument()
     expect(within(fallbackCard).getByText('Music')).toBeInTheDocument()
-    expect(within(fallbackCard).queryByRole('img')).not.toBeInTheDocument()
-    expect(within(fallbackCard).getByText(/no image available/i)).toBeInTheDocument()
+    expect(fallbackCard.querySelector('.history-cover img')).toHaveAttribute('src', expect.stringMatching(/covers\/music\.webp$/))
+    expect(fallbackCard.querySelector('.history-cover img')).toHaveAttribute('alt', '')
+    expect(within(fallbackCard).queryByText(/no image available/i)).not.toBeInTheDocument()
   })
 
   test('shows loading then an empty state when no bookings exist', async () => {
