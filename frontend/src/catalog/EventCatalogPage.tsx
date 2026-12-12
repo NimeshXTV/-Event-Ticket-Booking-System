@@ -115,6 +115,9 @@ function BookingReview({ event, onClose, onConfirmed }: {
       setError(`Ticket quantity must be a whole number between 1 and ${event.availableSeats}.`)
       return
     }
+    // Retrying the same quantity reuses the key, so after a network failure with an unknown outcome
+    // the server replays the original booking instead of creating a second one. A different
+    // quantity is a new booking intent and gets a new key.
     if (intent.current !== count) {
       key.current = newBookingKey()
       intent.current = count

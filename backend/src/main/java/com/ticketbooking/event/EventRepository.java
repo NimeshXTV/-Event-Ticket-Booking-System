@@ -12,6 +12,9 @@ import java.time.Instant;
 interface EventRepository extends JpaRepository<Event, Long>, JpaSpecificationExecutor<Event> {
     Optional<Event> findByIdAndDeletedAtIsNull(long id);
 
+    // SELECT ... FOR UPDATE: every booking, cancellation and admin change to one event queues on
+    // this row lock, so seat checks and seat updates cannot interleave and oversell. Under heavy
+    // contention this is simpler and safer than optimistic locking with client retries.
     @Lock(LockModeType.PESSIMISTIC_WRITE)
     @Query("select e from Event e where e.id = :id and e.deletedAt is null")
     Optional<Event> findActiveForUpdate(@Param("id") long id);

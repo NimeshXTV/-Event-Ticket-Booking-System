@@ -40,6 +40,8 @@ class EventCatalogCache {
     EventPageResponse getOrLoad(EventPageOptions options, Supplier<CatalogLoad> loader) {
         String generation = readGeneration();
         if (generation == null) return loader.get().page();
+        // Keys include the catalog generation. Advancing it makes every older page unreachable at
+        // once, with no key scanning or deletion; the orphaned entries simply expire.
         String key = entryKey(generation, options);
         try {
             String payload = redis.opsForValue().get(key);
@@ -54,6 +56,7 @@ class EventCatalogCache {
         CatalogLoad loaded = loader.get();
         Instant now = clock.instant();
         Instant validUntil = now.plus(ttl);
+        // Never cache past the next event start, so a started event leaves the listing on time.
         if (loaded.nextStart() != null && loaded.nextStart().isBefore(validUntil)) {
             validUntil = loaded.nextStart();
         }
@@ -74,6 +77,8 @@ class EventCatalogCache {
                 || !TransactionSynchronizationManager.isSynchronizationActive()) {
             throw new IllegalStateException("Catalog invalidation requires an active transaction");
         }
+        // Advance only after commit: a rolled-back change must not invalidate anything, and a read
+        // that started before the commit caches under the old generation, which this makes unreachable.
         TransactionSynchronizationManager.registerSynchronization(new TransactionSynchronization() {
             @Override
             public void afterCommit() {

@@ -9,6 +9,8 @@ const tabbable = 'button:not(:disabled), input:not(:disabled), select:not(:disab
  * a request is pending.
  */
 export function useModalFocus(dialogRef: RefObject<HTMLDivElement | null>, pending: boolean, onClose: () => void) {
+  // While a request is pending the focused button becomes disabled, which would drop focus to the
+  // page body; moving it to the dialog keeps keyboard focus inside.
   useEffect(() => { if (pending) dialogRef.current?.focus() }, [dialogRef, pending])
 
   const onDialogKeyDown = (keyEvent: KeyboardEvent<HTMLDivElement>) => {

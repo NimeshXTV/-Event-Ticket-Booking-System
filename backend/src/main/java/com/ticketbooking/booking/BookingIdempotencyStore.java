@@ -17,11 +17,15 @@ class BookingIdempotencyStore {
     }
 
     // This transaction-scoped PostgreSQL lock is acquired before the event row lock.
+    // It serialises concurrent requests with the same user and key, so only the first can
+    // create a booking; the rest wait, then replay its stored response (or get 409 if their
+    // event or quantity differs).
     void lock(long userId, String key) {
         jdbc.query("select pg_advisory_xact_lock(hashtextextended(?, 0))",
                 result -> { result.next(); return null; }, userId + ":" + key);
     }
 
+    // Expired records are removed only when their key is reused; there is no scheduled cleanup.
     Optional<SavedResponse> findActive(long userId, String key, Instant now) {
         jdbc.update("delete from booking_idempotency where user_id = ? and idempotency_key = ? and expires_at <= ?",
                 userId, key, now.atOffset(ZoneOffset.UTC));

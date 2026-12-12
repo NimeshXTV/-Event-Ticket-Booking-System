@@ -30,12 +30,16 @@ public class NotificationDeliveryWorker {
             var claim = outbox.claimOne(clock.instant(), settings.lease(), owner, settings.maxAttempts());
             if (claim.isEmpty()) break;
             var current = claim.get();
+            // SMTP runs outside the claim transaction, so a slow mail server holds no database lock.
+            // If the process dies after SMTP accepts the message but before markSent, the lease
+            // expires and the email is sent again: delivery is at least once.
             try {
                 email.send(current);
                 outbox.markSent(current.id(), current.token(), clock.instant());
             } catch (RuntimeException failure) {
                 log.warn("Email delivery failed for outbox record {} ({})",
                         current.id(), failure.getClass().getSimpleName());
+                // Retry state lives in the outbox row, so the backoff schedule survives restarts.
                 boolean exhausted = current.attempt() >= settings.maxAttempts();
                 var nextAttempt = exhausted ? clock.instant()
                         : clock.instant().plus(settings.retryDelayAfter(current.attempt()));
