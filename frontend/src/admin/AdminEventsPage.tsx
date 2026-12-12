@@ -4,6 +4,7 @@ import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { useAuth } from '../auth/auth-state'
 import { ApiError } from '../api/client'
 import { useModalFocus } from '../components/useModalFocus'
+import { EVENT_CATEGORIES, isEventCategory } from '../events/categories'
 
 type AdminEvent = {
   id: number; eventCode: string; name: string; venue: string; category: string; startsAt: string
@@ -71,6 +72,22 @@ function Field({ id, label, value, error, onChange, ...input }: {
   </div>
 }
 
+function CategoryField({ value, legacy, error, onChange }: {
+  value: string; legacy: string | null; error?: string; onChange: (value: string) => void
+}) {
+  const id = 'admin-event-category'
+  return <div className="field">
+    <label htmlFor={id}>Category</label>
+    <select id={id} value={value} onChange={change => onChange(change.target.value)}
+      aria-invalid={error ? true : undefined} aria-describedby={error ? `${id}-error` : undefined}>
+      <option value="">Select a category</option>
+      {legacy && <option value={legacy}>{legacy} (current, not in the standard list)</option>}
+      {EVENT_CATEGORIES.map(category => <option key={category} value={category}>{category}</option>)}
+    </select>
+    {error && <span id={`${id}-error`} className="field-error">{error}</span>}
+  </div>
+}
+
 type FormMode = { kind: 'create' } | { kind: 'edit'; event: AdminEvent } | { kind: 'seats'; event: AdminEvent }
 type EventFormMode = Exclude<FormMode, { kind: 'seats' }>
 
@@ -89,6 +106,8 @@ function EventForm({ mode, onClose, onSaved }: { mode: EventFormMode; onClose: (
   const [pending, setPending] = useState(false)
   const inFlight = useRef(false)
   const set = (key: keyof EventFormValues) => (value: string) => setValues(current => ({ ...current, [key]: value }))
+  // An existing category outside the standard list stays selectable so saving never changes it silently.
+  const legacyCategory = mode.kind === 'edit' && !isEventCategory(mode.event.category) ? mode.event.category : null
 
   const submit = async (submitEvent: FormEvent) => {
     submitEvent.preventDefault()
@@ -131,7 +150,7 @@ function EventForm({ mode, onClose, onSaved }: { mode: EventFormMode; onClose: (
     <div className="admin-form-grid">
       <Field id="name" label="Event name" value={values.name} error={errors.name} onChange={set('name')} autoFocus />
       <Field id="venue" label="Venue" value={values.venue} error={errors.venue} onChange={set('venue')} />
-      <Field id="category" label="Category" value={values.category} error={errors.category} onChange={set('category')} />
+      <CategoryField value={values.category} legacy={legacyCategory} error={errors.category} onChange={set('category')} />
       <Field id="startsAt" label="Starts at (UTC)" type="datetime-local" value={values.startsAt} error={errors.startsAt} onChange={set('startsAt')} />
       <Field id="ticketPrice" label="Ticket price (INR)" inputMode="decimal" value={values.ticketPrice} error={errors.ticketPrice} onChange={set('ticketPrice')} />
       {mode.kind === 'create' && <Field id="totalCapacity" label="Initial capacity" inputMode="numeric" value={values.totalCapacity} error={errors.totalCapacity} onChange={set('totalCapacity')} />}
