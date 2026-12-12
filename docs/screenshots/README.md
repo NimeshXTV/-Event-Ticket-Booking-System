@@ -33,7 +33,21 @@ These are real screenshots of the running application, captured on 2026-12-12 fr
 | `11-admin-dashboard.png` | Admin event management |
 | `13-cancel-booking-dialog.png`, `14-my-bookings.png` | Cancellation dialog, and My Bookings with confirmed and cancelled bookings |
 | `15-mobile-catalog.png` to `18-mobile-my-bookings.png` | Mobile catalog, event card, navigation menu and My Bookings |
+| `19-light-catalog-covers.png` | Light theme catalog with the category cover photographs |
+| `20-dark-login.png` to `24-dark-my-bookings.png` | Dark theme: sign-in, catalog, event details, booking review and My Bookings |
+| `25-dark-admin.png`, `26-dark-admin-create-event.png` | Dark theme admin event management and create form |
+| `27-dark-mobile-catalog.png` | Dark theme catalog at 390×844 |
+
+## Dark theme and category cover screenshots (19–27)
+
+Captured on 2026-12-12 from branch `feature/dark-mode` at `7a8f0af`, with the same headless Chrome approach and sizes as above.
+
+- **Isolated stack:** a second backend on port 8081 used its own new database (`eventbook_darkmode_demo`) and Redis database index 5, and served the production frontend build. The regular local database was not changed.
+- **Demonstration data:** created through the API by a provisioned demo administrator: twelve fictional events, one per category with no image, one with its own image URL (*Acoustic Rooftop Sessions*), and one whose image URL is broken (*Open Mic Comedy*, which falls back to the Comedy photograph). A demo customer made two bookings and cancelled a third. The demo passwords were generated for the run and never stored.
+- **Theme:** switched with the sun and moon button in the page itself.
 
 ## Cover images
 
-The cover photos come from [Unsplash](https://unsplash.com) and are used under the [Unsplash License](https://unsplash.com/license). The application only stores their URLs; the images are not part of this repository. Photo IDs: `1459749411175-04bf5292ceea`, `1470229722913-7c0e2dbbafd3`, `1503095396549-807759245b35`, `1505373877841-8d25f7d46678`, `1516450360452-9312f5e86fc7`, `1507676184212-d03ab07a01bf`, `1585699324551-f6c309eedeca`, `1556761175-5973dc0f32e7`.
+**Default category photographs** (screenshots 19–27) are bundled with the frontend. Their sources, authors and licences are in [frontend/src/assets/covers/ATTRIBUTION.md](../../frontend/src/assets/covers/ATTRIBUTION.md).
+
+**Administrator images:** the cover photos in screenshots 01–18, and the custom image in 19 and 21, come from [Unsplash](https://unsplash.com) and are used under the [Unsplash License](https://unsplash.com/license). The application only stores their URLs; the images are not part of this repository. Photo IDs: `1459749411175-04bf5292ceea`, `1470229722913-7c0e2dbbafd3`, `1503095396549-807759245b35`, `1505373877841-8d25f7d46678`, `1516450360452-9312f5e86fc7`, `1507676184212-d03ab07a01bf`, `1585699324551-f6c309eedeca`, `1556761175-5973dc0f32e7`.

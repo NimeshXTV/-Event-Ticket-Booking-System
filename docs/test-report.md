@@ -3,20 +3,21 @@
 | | |
 |---|---|
 | Date | 2026-12-12 |
-| Branch | `chore/final-qa-documentation` |
-| Tested commit | `8e53cd5`. Its application code and tests are the same as the Phase 13A approval commit `ef21a85`; the commits since then only add documentation and screenshots. |
+| Branch | `feature/dark-mode` |
+| Tested commit | `7a8f0af` (dark theme and category cover photographs). The figures below replace the Phase 13B results; the sections on earlier phases describe the evidence recorded then. |
 | Environment | Linux; Java 21.0.6; Node.js 22.23.1; Docker 29.1.3 (Testcontainers). CI uses Temurin Java 21 and Node.js 22 on `ubuntu-latest`. |
-| Evidence | [evidence/phase-13b](evidence/phase-13b). The logs are copied unedited, and each run has its own file name. |
+| Evidence | Raw logs for this run are kept in the developer's private evidence backup, not in the repository. Earlier phases: [evidence/phase-13b](evidence/phase-13b). |
 
 ## Summary
 
 | Check | Command | Result |
 |---|---|---|
-| Backend build, tests and coverage | `cd backend && ./mvnw -B verify` | **84 tests**: 0 failures, 0 errors, 0 skipped. BUILD SUCCESS, exit 0 |
-| Frontend tests and coverage | `cd frontend && npm run test:coverage` | **137 tests** in 15 files, all passed, exit 0 |
+| Backend build, tests and coverage | `cd backend && ./mvnw -B verify` | **97 tests**: 0 failures, 0 errors, 0 skipped. BUILD SUCCESS, exit 0 |
+| Frontend tests and coverage | `cd frontend && npm run test:coverage` | **218 tests** in 21 files, all passed, exit 0 |
 | Frontend lint | `cd frontend && npm run lint` | exit 0 |
-| Frontend type check and production build | `cd frontend && npm run build` (runs `tsc -b` then `vite build`) | exit 0 |
-| **Total** | | **221 automated tests, all passing** |
+| Frontend type check and production build | `cd frontend && npx tsc -b --noEmit`, then `npm run build` (runs `tsc -b` then `vite build`) | exit 0 |
+| Whitespace | `git diff --check` over the branch | exit 0 |
+| **Total** | | **315 automated tests, all passing** |
 
 GitHub Actions ([`.github/workflows/ci.yml`](../.github/workflows/ci.yml)) runs the same checks on pushes and pull requests:
 - backend job: `./mvnw -B verify`, uploading the JaCoCo report
@@ -26,10 +27,8 @@ GitHub Actions ([`.github/workflows/ci.yml`](../.github/workflows/ci.yml)) runs 
 
 | Area | Tool | Lines | Branches | Statements / instructions | Functions / methods |
 |---|---|---|---|---|---|
-| Backend | JaCoCo (from `mvnw verify`) | **95.8%** (682/712) | **81.0%** (171/211) | **96.4%** instructions (3805/3946) | **97.1%** (204/210) |
-| Frontend | Vitest V8 | **97.71%** | **92.76%** | **96.16%** statements | **94.96%** |
-
-These figures match the Phase 13A baseline exactly.
+| Backend | JaCoCo (from `mvnw verify`) | **96.0%** (713/743) | **81.3%** (183/225) | **96.5%** instructions (3951/4095) | **97.3%** (213/219) |
+| Frontend | Vitest V8 | **98.05%** | **92.84%** | **96.39%** statements | **95.67%** |
 
 **Scope:**
 - **Backend:** all production classes under `backend/src/main/java`, measured during the full `verify` run, including the integration tests against real PostgreSQL and Redis. JaCoCo only reports; no minimum is enforced, so the build does not fail on coverage.
@@ -39,7 +38,7 @@ These figures match the Phase 13A baseline exactly.
 - [frontend HTML report](evidence/phase-13a/coverage-reports/frontend/index.html), plus `coverage-summary.json`
 - backend JaCoCo [CSV](evidence/phase-13a/coverage-reports/backend/jacoco.csv) and [XML](evidence/phase-13a/coverage-reports/backend/jacoco.xml). The backend HTML report is not preserved; `./mvnw verify` regenerates it at `backend/target/site/jacoco/index.html`.
 
-They were generated at `ef21a85` and still apply, because the application code has not changed since. Open the HTML report from a local checkout, since GitHub shows HTML files as source.
+Those preserved reports were generated at `ef21a85`, before the IST and dark theme work; the current figures above come from the latest run. Open the HTML report from a local checkout, since GitHub shows HTML files as source.
 
 **What coverage doesn't show:** high line coverage does not prove every behaviour is tested. Lower backend branch coverage (81%) mostly reflects defensive and error branches, such as configuration validation and SMTP failure classification.
 
@@ -75,7 +74,7 @@ The backend suite is mostly end-to-end HTTP tests. Each test starts the full Spr
 
 ## Frontend tests
 
-The frontend uses Vitest and Testing Library in jsdom: 15 files and 137 tests. They render real components with a mocked `fetch`, and query the page by role, label and accessible name. They cover:
+The frontend uses Vitest and Testing Library in jsdom: 21 files and 218 tests. They render real components with a mocked `fetch`, and query the page by role, label and accessible name. They cover:
 - **Sign-in:** sign-in and registration validation and errors, the in-memory session, logout, and expiry when a request returns 401.
 - **Routing:** route guards, including the ADMIN-only `/admin` route.
 - **Catalog:** search filters, sorting and pagination.
@@ -84,6 +83,9 @@ The frontend uses Vitest and Testing Library in jsdom: 15 files and 137 tests. T
 - **Admin:** create, edit, add seats and delete, including the 409 conflict.
 - **Dialogs:** focus containment (Phase 13A).
 - **Cache refresh:** query invalidation after every successful change.
+- **Indian Standard Time:** display, admin entry and date search in IST, under several browser time zones.
+- **Theme:** default light, saved and invalid preferences, unavailable storage, the toggle for guests, customers and administrators, keyboard use, and persistence across sign-in, sign-out and reload.
+- **Cover photographs:** administrator image precedence, the photograph for each category, blank URLs, case and legacy category names, and the fallback order when images fail.
 
 ## End-to-end verification
 
@@ -95,6 +97,7 @@ The repository has no automated browser end-to-end tests (no Playwright or Cypre
 | Phase 12C | Two-tab admin and customer workflow: create, search, book, view history, refused delete (409), cancel, delete. Mailpit received the confirmation and cancellation emails. | [phase-12-checkpoint.md](phase-12-checkpoint.md), [evidence/phase-12/12c](evidence/phase-12/12c) |
 | Phase 13A | Chrome checks of focus containment in the booking, cancellation and admin deletion dialogs: backdrop, Tab and Shift+Tab, Escape, focus return, and a refused deletion | [evidence/phase-13a](evidence/phase-13a/README.md) |
 | Phase 13B | Setup followed from the README in a fresh clone, on a new database. Then a scripted headless-Chrome run: the provisioned admin created 8 events through the admin form; a customer booked, reached a sold-out state, cancelled, and viewed My Bookings; desktop and mobile screenshots were taken | [screenshots](screenshots/README.md), [evidence/phase-13b](evidence/phase-13b) |
+| Dark theme | Scripted headless-Chrome run on an isolated stack (its own database and Redis index): 30 checks passed. They covered the first visit, the toggle by Tab and Enter, reload, sign-in and sign-out persistence, each category photograph, custom image precedence, the broken-image fallback, Escape on the booking and cancellation dialogs, and a sweep of 44 page states (seven routes, light and dark, at 1440, 768 and 390 px wide) with no horizontal overflow, no broken images and the toggle visible. | [screenshots 19–27](screenshots/README.md) |
 
 ## Accessibility and responsive checks
 
@@ -108,7 +111,7 @@ The repository has no automated browser end-to-end tests (no Playwright or Cypre
 - **Not covered:**
   - No screen reader was tested.
   - No automated accessibility scanner (such as axe or Lighthouse) was run.
-  - No contrast audit was done.
+  - Contrast: computed WCAG ratios for the dark palette's colour pairs: text at least 4.5:1, input borders and focus ring at least 3:1. No contrast audit of the light theme or of text over photographs was done.
   - Browser checks used Chromium-based browsers only.
   - The page behind an open dialog is not made inert and its scroll is not locked (see [evidence/phase-13a](evidence/phase-13a/README.md)).
   - Native `datetime-local` and `date` fields were filled programmatically during automation; manual keyboard checks of them are still needed.
