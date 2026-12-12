@@ -64,17 +64,19 @@ Request body: `{ "email": "...", "password": "..." }`.
 
 Creates an event and returns `201`.
 - **Required fields:**
-  - `eventCode`, `name`, `venue`, `category`
+  - `name`, `venue`, `category` (up to 80 characters; any value is accepted, though the web app offers a predefined list)
   - `startsAt`: an ISO-8601 timestamp with offset, in the future
   - `ticketPrice`: zero or more, at most two decimal places
   - `totalCapacity`: positive
-- **Optional:** `coverImageUrl`, up to 2048 characters.
+- **Optional:**
+  - `eventCode`, up to 64 characters. When it is omitted or `null`, the server generates one such as `EVT-7K3QZ9M2TB`: `EVT-` followed by ten random Crockford base-32 characters. An explicitly supplied code that is empty or only whitespace is rejected with `400`.
+  - `coverImageUrl`, up to 2048 characters.
 - **Set by the server:** currency is always INR, and available seats start equal to total capacity.
-- **Event codes:** normalised to uppercase. They stay unique after soft deletion, so a deleted event's code cannot be reused.
+- **Event codes:** normalised to uppercase. They stay unique after soft deletion, so a deleted event's code cannot be reused. Uniqueness is enforced by the database's unique index. If a generated code collides, the server retries with a new code, up to five attempts, and then returns `503` without creating the event. A supplied code that already exists returns `409` and is never replaced.
 
 ### `PUT /api/events/{id}`
 
-Updates event details and prices and returns `200`. Inventory fields are rejected; capacity changes use `add-seats`. While confirmed bookings exist, the start time and venue cannot change; other details and the price can.
+Updates event details and prices and returns `200`. `eventCode` is still required here and can be changed through the API; the web app sends the existing code unchanged. Inventory fields are rejected; capacity changes use `add-seats`. While confirmed bookings exist, the start time and venue cannot change; other details and the price can.
 
 ### `POST /api/events/{id}/add-seats`
 
@@ -88,6 +90,7 @@ Soft-deletes the event and returns `204`. Refused with `409` while confirmed boo
 
 - invalid input: `400`
 - duplicate event code: `409`
+- no unique generated event code after five attempts: `503`
 - booking-related conflicts: `409`
 - missing or deleted event: `404`
 - no token: `401`

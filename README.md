@@ -27,7 +27,7 @@ The backend is Java 21 and Spring Boot; Incubyte Careers approved this choice of
 
 **Customers**
 - **Accounts:** register and sign in. Sessions use a 60-minute JWT that survives a page reload in the same browser tab.
-- **Discovery:** browse upcoming events with cover images. Search by name, venue, category, date range and price range, and sort and page through the results.
+- **Discovery:** browse upcoming events with cover images. Search by name, venue, category, date range and price range, and sort and page through the results. Categories are chosen from a predefined list; **Custom category…** lets you type any other category, such as one assigned before the list existed.
 - **Event pages:** see details, price and live seat availability. Sold-out and started events cannot be booked.
 - **Booking:** book tickets through a review dialog. The server takes the price from the event and checks inventory under a row lock. Retries are safe because each booking carries an idempotency key.
 - **My Bookings:** list confirmed and cancelled bookings, and cancel a booking before the event starts, which restores its seats.
@@ -35,7 +35,7 @@ The backend is Java 21 and Spring Boot; Incubyte Careers approved this choice of
 
 **Administrators**
 - **First account:** provisioned from configuration, never through public registration.
-- **Events:** create events (code, name, venue, category, UTC start time, INR price, capacity, optional cover image URL) and edit their details and prices.
+- **Events:** create events (name, venue, category, UTC start time, INR price, capacity, optional cover image URL) and edit their details and prices. The event code is generated automatically (for example `EVT-7K3QZ9M2TB`) and shown read-only when editing. Categories come from a predefined list: Music, Technology, Sports, Comedy, Arts & Culture, Business, Education, Food & Drink, Gaming and Other. An existing event with a category outside the list keeps it unless you pick another.
 - **Seats:** add seats to an existing event.
 - **Deletion:** soft-delete events. Deletion, and changes to start time or venue, are refused while confirmed bookings exist.
 

@@ -4,6 +4,7 @@ import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { useAuth } from '../auth/auth-state'
 import { ApiError } from '../api/client'
 import { useModalFocus } from '../components/useModalFocus'
+import { EVENT_CATEGORIES, isEventCategory } from '../events/categories'
 
 type AdminEvent = {
   id: number; eventCode: string; name: string; venue: string; category: string; startsAt: string
@@ -17,13 +18,13 @@ type AdminEventPage = {
 }
 
 type EventFormValues = {
-  eventCode: string; name: string; venue: string; category: string; startsAt: string
+  name: string; venue: string; category: string; startsAt: string
   ticketPrice: string; totalCapacity: string; coverImageUrl: string
 }
 type EventFormErrors = Partial<Record<keyof EventFormValues, string>>
 
 const emptyForm: EventFormValues = {
-  eventCode: '', name: '', venue: '', category: '', startsAt: '', ticketPrice: '', totalCapacity: '', coverImageUrl: '',
+  name: '', venue: '', category: '', startsAt: '', ticketPrice: '', totalCapacity: '', coverImageUrl: '',
 }
 const MAX_CAPACITY = 2147483647
 
@@ -41,7 +42,6 @@ function validate(values: EventFormValues, withCapacity: boolean): EventFormErro
     if (!value) errors[key] = `${label} is required.`
     else if (value.length > max) errors[key] = `${label} must be at most ${max} characters.`
   }
-  text('eventCode', 'Event code', 64)
   text('name', 'Event name', 200)
   text('venue', 'Venue', 200)
   text('category', 'Category', 80)
@@ -72,11 +72,27 @@ function Field({ id, label, value, error, onChange, ...input }: {
   </div>
 }
 
+function CategoryField({ value, legacy, error, onChange }: {
+  value: string; legacy: string | null; error?: string; onChange: (value: string) => void
+}) {
+  const id = 'admin-event-category'
+  return <div className="field">
+    <label htmlFor={id}>Category</label>
+    <select id={id} value={value} onChange={change => onChange(change.target.value)}
+      aria-invalid={error ? true : undefined} aria-describedby={error ? `${id}-error` : undefined}>
+      <option value="">Select a category</option>
+      {legacy && <option value={legacy}>{legacy} (current, not in the standard list)</option>}
+      {EVENT_CATEGORIES.map(category => <option key={category} value={category}>{category}</option>)}
+    </select>
+    {error && <span id={`${id}-error`} className="field-error">{error}</span>}
+  </div>
+}
+
 type FormMode = { kind: 'create' } | { kind: 'edit'; event: AdminEvent } | { kind: 'seats'; event: AdminEvent }
 type EventFormMode = Exclude<FormMode, { kind: 'seats' }>
 
 const initialValues = (mode: EventFormMode): EventFormValues => mode.kind === 'create' ? emptyForm : {
-  eventCode: mode.event.eventCode, name: mode.event.name, venue: mode.event.venue, category: mode.event.category,
+  name: mode.event.name, venue: mode.event.venue, category: mode.event.category,
   startsAt: toLocal(mode.event.startsAt), ticketPrice: mode.event.ticketPrice.toFixed(2), totalCapacity: '',
   coverImageUrl: mode.event.coverImageUrl ?? '',
 }
@@ -90,6 +106,8 @@ function EventForm({ mode, onClose, onSaved }: { mode: EventFormMode; onClose: (
   const [pending, setPending] = useState(false)
   const inFlight = useRef(false)
   const set = (key: keyof EventFormValues) => (value: string) => setValues(current => ({ ...current, [key]: value }))
+  // An existing category outside the standard list stays selectable so saving never changes it silently.
+  const legacyCategory = mode.kind === 'edit' && !isEventCategory(mode.event.category) ? mode.event.category : null
 
   const submit = async (submitEvent: FormEvent) => {
     submitEvent.preventDefault()
@@ -102,7 +120,7 @@ function EventForm({ mode, onClose, onSaved }: { mode: EventFormMode; onClose: (
     setServerError('')
     try {
       const details = {
-        eventCode: values.eventCode.trim(), name: values.name.trim(), venue: values.venue.trim(), category: values.category.trim(),
+        name: values.name.trim(), venue: values.venue.trim(), category: values.category.trim(),
         startsAt: mode.kind === 'edit' && values.startsAt === initial.startsAt ? mode.event.startsAt : toInstant(values.startsAt),
         ticketPrice: Number(values.ticketPrice.trim()),
       }
@@ -111,7 +129,8 @@ function EventForm({ mode, onClose, onSaved }: { mode: EventFormMode; onClose: (
           ...details, totalCapacity: Number(values.totalCapacity.trim()), coverImageUrl: values.coverImageUrl.trim() || null,
         }) })
         : await request<AdminEvent>(`/api/events/${mode.event.id}`, { method: 'PUT', body: JSON.stringify({
-          ...details, coverImageUrl: values.coverImageUrl.trim() || null,
+          // The code is not editable in the UI; the existing code is sent back so it is preserved.
+          eventCode: mode.event.eventCode, ...details, coverImageUrl: values.coverImageUrl.trim() || null,
         }) })
       onSaved(saved)
     } catch (cause) {
@@ -124,12 +143,14 @@ function EventForm({ mode, onClose, onSaved }: { mode: EventFormMode; onClose: (
 
   return <form className="admin-form" onSubmit={submit} noValidate aria-labelledby="admin-form-title">
     <h2 id="admin-form-title">{mode.kind === 'create' ? 'New event' : `Edit ${mode.event.eventCode}`}</h2>
+    {mode.kind === 'create'
+      ? <p className="form-hint">The event code is generated automatically on creation.</p>
+      : <p className="form-hint">Event code <strong>{mode.event.eventCode}</strong></p>}
     {serverError && <p className="form-alert" role="alert">{serverError}</p>}
     <div className="admin-form-grid">
-      <Field id="eventCode" label="Event code" value={values.eventCode} error={errors.eventCode} onChange={set('eventCode')} autoFocus />
-      <Field id="name" label="Event name" value={values.name} error={errors.name} onChange={set('name')} />
+      <Field id="name" label="Event name" value={values.name} error={errors.name} onChange={set('name')} autoFocus />
       <Field id="venue" label="Venue" value={values.venue} error={errors.venue} onChange={set('venue')} />
-      <Field id="category" label="Category" value={values.category} error={errors.category} onChange={set('category')} />
+      <CategoryField value={values.category} legacy={legacyCategory} error={errors.category} onChange={set('category')} />
       <Field id="startsAt" label="Starts at (UTC)" type="datetime-local" value={values.startsAt} error={errors.startsAt} onChange={set('startsAt')} />
       <Field id="ticketPrice" label="Ticket price (INR)" inputMode="decimal" value={values.ticketPrice} error={errors.ticketPrice} onChange={set('ticketPrice')} />
       {mode.kind === 'create' && <Field id="totalCapacity" label="Initial capacity" inputMode="numeric" value={values.totalCapacity} error={errors.totalCapacity} onChange={set('totalCapacity')} />}

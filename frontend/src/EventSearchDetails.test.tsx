@@ -69,7 +69,7 @@ describe('event search', () => {
     const user = await openCatalog(fetchMock)
     await user.type(screen.getByRole('textbox', { name: /search by name/i }), 'Jazz')
     await user.type(screen.getByRole('textbox', { name: /^venue$/i }), 'City Hall')
-    await user.type(screen.getByRole('textbox', { name: /^category$/i }), 'Music')
+    await user.selectOptions(screen.getByRole('combobox', { name: /^category$/i }), 'Music')
     fireEvent.change(screen.getByLabelText(/from date/i), { target: { value: '2027-03-01' } })
     fireEvent.change(screen.getByLabelText(/to date/i), { target: { value: '2027-03-31' } })
     fireEvent.change(screen.getByLabelText(/minimum price/i), { target: { value: '1000' } })
@@ -82,6 +82,94 @@ describe('event search', () => {
       name: 'Jazz', venue: 'City Hall', category: 'Music', dateFrom: '2027-03-01',
       dateTo: '2027-03-31', priceMin: '1000', priceMax: '2000',
     })
+  })
+
+  test('filters by the same predefined categories offered to administrators', async () => {
+    const fetchMock = vi.fn().mockResolvedValueOnce(login())
+      .mockResolvedValueOnce(json(200, page([event()])))
+      .mockResolvedValueOnce(json(200, page([event({ id: 19, name: 'Street Food Fair', category: 'Food & Drink' })])))
+    const user = await openCatalog(fetchMock)
+    const category = screen.getByRole('combobox', { name: /^category$/i })
+    expect(category).toHaveValue('')
+    expect(Array.from(category.querySelectorAll('option'), option => option.textContent)).toEqual([
+      'All categories', 'Music', 'Technology', 'Sports', 'Comedy', 'Arts & Culture', 'Business',
+      'Education', 'Food & Drink', 'Gaming', 'Other', 'Custom category…'])
+    expect(screen.queryByRole('textbox', { name: /^custom category$/i })).not.toBeInTheDocument()
+    await user.selectOptions(category, 'Food & Drink')
+    await user.click(screen.getByRole('button', { name: /search events/i }))
+    expect(await screen.findByText('Street Food Fair')).toBeInTheDocument()
+    expect(requestUrl(fetchMock.mock.calls[2]).searchParams.get('category')).toBe('Food & Drink')
+  })
+
+  test('still discovers events whose category is outside the predefined list', async () => {
+    const legacy = event({ id: 20, name: 'Winter Showcase', category: 'Showcase' })
+    const fetchMock = vi.fn().mockResolvedValueOnce(login())
+      .mockResolvedValueOnce(json(200, page([event(), legacy])))
+      .mockResolvedValueOnce(json(200, page([legacy])))
+    const user = await openCatalog(fetchMock)
+    expect(screen.getByText('Showcase')).toBeInTheDocument()
+    expect(screen.getByRole('combobox', { name: /^category$/i })).toHaveValue('')
+    await user.type(screen.getByRole('textbox', { name: /search by name/i }), 'showcase')
+    await user.click(screen.getByRole('button', { name: /search events/i }))
+    await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(3))
+    const url = requestUrl(fetchMock.mock.calls[2])
+    expect(url.searchParams.get('name')).toBe('showcase')
+    expect(url.searchParams.has('category')).toBe(false)
+    expect(await screen.findByText('Winter Showcase')).toBeInTheDocument()
+  })
+
+  test('filters by a typed custom category combined with other filters and the selected sort', async () => {
+    const legacy = event({ id: 20, name: 'Winter Showcase', category: 'Showcase' })
+    const fetchMock = vi.fn().mockResolvedValueOnce(login())
+      .mockResolvedValueOnce(json(200, page([event(), legacy])))
+      .mockResolvedValueOnce(json(200, page([legacy, event()])))
+      .mockResolvedValueOnce(json(200, page([legacy])))
+    const user = await openCatalog(fetchMock)
+    await user.selectOptions(screen.getByRole('combobox', { name: /sort events/i }), 'ticketPrice:desc')
+    await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(3))
+    await user.selectOptions(screen.getByRole('combobox', { name: /^category$/i }), 'Custom category…')
+    await user.type(screen.getByRole('textbox', { name: /^custom category$/i }), '  Showcase ')
+    await user.type(screen.getByRole('textbox', { name: /search by name/i }), 'winter')
+    await user.click(screen.getByRole('button', { name: /search events/i }))
+    await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(4))
+    const url = requestUrl(fetchMock.mock.calls[3])
+    expect(url.pathname).toBe('/api/events/search')
+    expect(Object.fromEntries(url.searchParams)).toEqual({
+      page: '0', size: '20', sortBy: 'ticketPrice', direction: 'desc', name: 'winter', category: 'Showcase',
+    })
+    expect(await screen.findByText('Winter Showcase')).toBeInTheDocument()
+  })
+
+  test('requires a value for a custom category before searching', async () => {
+    const fetchMock = vi.fn().mockResolvedValueOnce(login()).mockResolvedValueOnce(json(200, page([event()])))
+    const user = await openCatalog(fetchMock)
+    await user.selectOptions(screen.getByRole('combobox', { name: /^category$/i }), 'Custom category…')
+    await user.type(screen.getByRole('textbox', { name: /^custom category$/i }), '   ')
+    await user.click(screen.getByRole('button', { name: /search events/i }))
+    expect(screen.getByRole('alert')).toHaveTextContent('Enter a custom category to search for.')
+    expect(fetchMock).toHaveBeenCalledTimes(2)
+  })
+
+  test('drops the custom category when another option is chosen or filters are cleared', async () => {
+    const fetchMock = vi.fn().mockResolvedValueOnce(login())
+      .mockResolvedValueOnce(json(200, page([event()])))
+      .mockResolvedValueOnce(json(200, page([event()])))
+      .mockResolvedValueOnce(json(200, page([event()])))
+    const user = await openCatalog(fetchMock)
+    const category = screen.getByRole('combobox', { name: /^category$/i })
+    await user.selectOptions(category, 'Custom category…')
+    await user.type(screen.getByRole('textbox', { name: /^custom category$/i }), 'Showcase')
+    await user.selectOptions(category, 'Music')
+    expect(screen.queryByRole('textbox', { name: /^custom category$/i })).not.toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: /search events/i }))
+    await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(3))
+    expect(requestUrl(fetchMock.mock.calls[2]).searchParams.get('category')).toBe('Music')
+    await user.selectOptions(category, 'Custom category…')
+    expect(screen.getByRole('textbox', { name: /^custom category$/i })).toHaveValue('')
+    await user.type(screen.getByRole('textbox', { name: /^custom category$/i }), 'Showcase')
+    await user.click(screen.getByRole('button', { name: /clear filters/i }))
+    expect(category).toHaveValue('')
+    expect(screen.queryByRole('textbox', { name: /^custom category$/i })).not.toBeInTheDocument()
   })
 
   test('sends UTC calendar dates without a timezone shift and retains the inclusive end day', async () => {

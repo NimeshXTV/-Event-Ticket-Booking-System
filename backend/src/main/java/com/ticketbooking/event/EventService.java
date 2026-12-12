@@ -3,7 +3,9 @@ package com.ticketbooking.event;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.PlatformTransactionManager;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.transaction.support.TransactionTemplate;
 import org.springframework.web.server.ResponseStatusException;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;
@@ -26,13 +28,21 @@ class EventService {
     private final Clock clock;
     private final ConfirmedBookingLookup confirmedBookings;
     private final EventCatalogCache catalogCache;
+    private final EventCodeGenerator codes;
+    private final TransactionTemplate transactions;
+
+    private static final int GENERATED_CODE_ATTEMPTS = 5;
+    private static final String CODE_UNIQUE_INDEX = "uq_events_code_normalized";
 
     EventService(EventRepository events, Clock clock, ConfirmedBookingLookup confirmedBookings,
-                 EventCatalogCache catalogCache) {
+                 EventCatalogCache catalogCache, EventCodeGenerator codes,
+                 PlatformTransactionManager transactionManager) {
         this.events = events;
         this.clock = clock;
         this.confirmedBookings = confirmedBookings;
         this.catalogCache = catalogCache;
+        this.codes = codes;
+        this.transactions = new TransactionTemplate(transactionManager);
     }
 
     @Transactional(readOnly = true)
@@ -136,20 +146,47 @@ class EventService {
                 () -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Event not found"));
     }
 
-    @Transactional
     EventResponse create(CreateEventRequest request) {
-        Instant now = clock.instant();
-        requireFuture(request.startsAt(), now);
-        Event event = new Event(code(request.eventCode()), request.name().trim(), request.venue().trim(),
-                request.category().trim(), request.startsAt(), request.ticketPrice(),
-                request.totalCapacity(), request.coverImageUrl(), now);
-        try {
+        requireFuture(request.startsAt(), clock.instant());
+        if (request.eventCode() != null) {
+            try {
+                return insert(request, code(request.eventCode()));
+            } catch (DataIntegrityViolationException conflict) {
+                throw new ResponseStatusException(HttpStatus.CONFLICT, "Event code already exists");
+            }
+        }
+        // A generated code is checked by the unique index itself, never by a prior lookup, so two
+        // concurrent creates cannot both pass a check and then collide. A failed insert aborts its
+        // PostgreSQL transaction, so each attempt runs in a transaction of its own.
+        for (int attempt = 1; ; attempt++) {
+            try {
+                return insert(request, codes.next());
+            } catch (DataIntegrityViolationException collision) {
+                if (!violates(collision, CODE_UNIQUE_INDEX)) throw collision;
+                if (attempt == GENERATED_CODE_ATTEMPTS) {
+                    throw new ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE,
+                            "Could not generate a unique event code. Please try again.");
+                }
+            }
+        }
+    }
+
+    private EventResponse insert(CreateEventRequest request, String eventCode) {
+        return transactions.execute(status -> {
+            Instant now = clock.instant();
+            requireFuture(request.startsAt(), now);
+            Event event = new Event(eventCode, request.name().trim(), request.venue().trim(),
+                    request.category().trim(), request.startsAt(), request.ticketPrice(),
+                    request.totalCapacity(), request.coverImageUrl(), now);
             EventResponse response = EventResponse.from(events.saveAndFlush(event));
             catalogCache.invalidateAfterCommit();
             return response;
-        } catch (DataIntegrityViolationException conflict) {
-            throw new ResponseStatusException(HttpStatus.CONFLICT, "Event code already exists");
-        }
+        });
+    }
+
+    private static boolean violates(DataIntegrityViolationException exception, String constraint) {
+        String message = exception.getMostSpecificCause().getMessage();
+        return message != null && message.contains(constraint);
     }
 
     @Transactional

@@ -44,16 +44,17 @@ beforeEach(() => { cleanup(); window.history.replaceState({}, '', '/login') })
 afterEach(() => { vi.unstubAllGlobals(); vi.restoreAllMocks() })
 
 describe('administrative event editing', () => {
-  test('prefills current values without inventory fields and focuses the event code', async () => {
+  test('prefills current values, shows the event code read-only and focuses the event name', async () => {
     const fetchMock = vi.fn().mockResolvedValueOnce(login())
       .mockResolvedValueOnce(json(200, page([event({ coverImageUrl: 'https://images.example.com/jazz.jpg' })])))
     await openEditor(fetchMock)
     const form = screen.getByRole('form', { name: 'Edit JAZZ-2027' })
-    expect(within(form).getByLabelText('Event code')).toHaveValue('JAZZ-2027')
-    expect(within(form).getByLabelText('Event code')).toHaveFocus()
+    expect(within(form).queryByRole('textbox', { name: /event code/i })).not.toBeInTheDocument()
+    expect(within(form).getByText('JAZZ-2027')).toBeInTheDocument()
+    expect(within(form).getByLabelText('Event name')).toHaveFocus()
     expect(within(form).getByLabelText('Event name')).toHaveValue('Jazz Nights')
     expect(within(form).getByLabelText('Venue')).toHaveValue('City Hall')
-    expect(within(form).getByLabelText('Category')).toHaveValue('Music')
+    expect(within(form).getByRole('combobox', { name: 'Category' })).toHaveValue('Music')
     expect(within(form).getByLabelText('Starts at (UTC)')).toHaveValue('2027-01-15T18:30')
     expect(within(form).getByLabelText('Ticket price (INR)')).toHaveValue('1499.00')
     expect(within(form).getByLabelText('Cover image URL (optional)')).toHaveValue('https://images.example.com/jazz.jpg')
@@ -73,6 +74,31 @@ describe('administrative event editing', () => {
     expect(((init as RequestInit).headers as Headers).get('Authorization')).toBe(`Bearer ${token}`)
     expect(JSON.parse(String((init as RequestInit).body))).toEqual({ eventCode: 'JAZZ-2027', name: 'Jazz Nights Live',
       venue: 'City Hall', category: 'Music', startsAt: '2027-01-15T18:30:00.123456Z', ticketPrice: 1799, coverImageUrl: null })
+  })
+
+  test('changes the category through the predefined list', async () => {
+    const fetchMock = vi.fn().mockResolvedValueOnce(login()).mockResolvedValueOnce(json(200, page([event()])))
+      .mockResolvedValueOnce(json(200, event({ category: 'Comedy' }))).mockResolvedValue(json(200, page([event()])))
+    const { user } = await openEditor(fetchMock)
+    await user.selectOptions(screen.getByRole('combobox', { name: 'Category' }), 'Comedy')
+    await user.click(screen.getByRole('button', { name: 'Save changes' }))
+    const [, init] = (await waitFor(() => { const calls = updateCalls(fetchMock); expect(calls).toHaveLength(1); return calls }))[0]
+    expect(JSON.parse(String((init as RequestInit).body))).toMatchObject({ category: 'Comedy', eventCode: 'JAZZ-2027' })
+  })
+
+  test('keeps a legacy category unchanged unless the administrator picks another one', async () => {
+    const legacy = event({ category: 'Showcase' })
+    const fetchMock = vi.fn().mockResolvedValueOnce(login()).mockResolvedValueOnce(json(200, page([legacy])))
+      .mockResolvedValueOnce(json(200, legacy)).mockResolvedValue(json(200, page([legacy])))
+    const { user } = await openEditor(fetchMock)
+    const category = screen.getByRole('combobox', { name: 'Category' })
+    expect(category).toHaveValue('Showcase')
+    expect(within(category).getByRole('option', { name: 'Showcase (current, not in the standard list)' })).toBeInTheDocument()
+    expect(within(category).getByRole('option', { name: 'Music' })).toBeInTheDocument()
+    await replace(user, 'Event name', 'Jazz Showcase')
+    await user.click(screen.getByRole('button', { name: 'Save changes' }))
+    const [, init] = (await waitFor(() => { const calls = updateCalls(fetchMock); expect(calls).toHaveLength(1); return calls }))[0]
+    expect(JSON.parse(String((init as RequestInit).body))).toMatchObject({ category: 'Showcase', name: 'Jazz Showcase' })
   })
 
   test('sends a changed start time in UTC and a changed venue', async () => {
@@ -153,7 +179,7 @@ describe('administrative event editing', () => {
     expect(trigger).toHaveFocus()
     await user.click(screen.getByRole('button', { name: 'New event' }))
     await user.click(trigger)
-    expect(screen.getAllByLabelText('Event code')).toHaveLength(1)
+    expect(screen.getAllByLabelText('Event name')).toHaveLength(1)
     expect(screen.getByRole('form', { name: 'Edit JAZZ-2027' })).toBeInTheDocument()
     expect(updateCalls(fetchMock)).toHaveLength(0)
   })

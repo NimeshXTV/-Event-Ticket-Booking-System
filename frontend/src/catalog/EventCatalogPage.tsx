@@ -5,6 +5,7 @@ import { Link, useParams } from 'react-router-dom'
 import { useAuth } from '../auth/auth-state'
 import { ApiError } from '../api/client'
 import { useModalFocus } from '../components/useModalFocus'
+import { EVENT_CATEGORIES } from '../events/categories'
 
 type EventSummary = {
   id: number
@@ -45,6 +46,11 @@ type SearchFilters = {
 const emptyFilters: SearchFilters = {
   name: '', venue: '', category: '', dateFrom: '', dateTo: '', priceMin: '', priceMax: '',
 }
+
+// Selecting this option reveals a text box, so customers can still filter by categories outside the
+// predefined list (for example ones assigned before it existed). Its value is sent as the normal
+// category parameter.
+const CUSTOM_CATEGORY = '__custom__'
 
 const sortOptions = [
   { value: 'startsAt:asc', label: 'Date: soonest first' },
@@ -212,14 +218,21 @@ export function EventCatalogPage() {
   const [draft, setDraft] = useState<SearchFilters>(emptyFilters)
   const [applied, setApplied] = useState<SearchFilters>(emptyFilters)
   const [validation, setValidation] = useState('')
+  const [customCategory, setCustomCategory] = useState('')
   const [sortBy, direction] = sort.split(':')
   const searching = Object.values(applied).some(Boolean)
   const change = (field: keyof SearchFilters, value: string) => {
     setDraft(current => ({ ...current, [field]: value }))
+    if (field === 'category' && value !== CUSTOM_CATEGORY) setCustomCategory('')
     setValidation('')
   }
   const submit = (submitEvent: FormEvent<HTMLFormElement>) => {
     submitEvent.preventDefault()
+    const custom = draft.category === CUSTOM_CATEGORY
+    if (custom && !customCategory.trim()) {
+      setValidation('Enter a custom category to search for.')
+      return
+    }
     if (draft.dateFrom && draft.dateTo && draft.dateFrom > draft.dateTo) {
       setValidation('Start date must be on or before end date.')
       return
@@ -236,10 +249,12 @@ export function EventCatalogPage() {
     }
     setValidation('')
     setPage(0)
-    setApplied(Object.fromEntries(Object.entries(draft).map(([key, value]) => [key, value.trim()])) as SearchFilters)
+    const filters = custom ? { ...draft, category: customCategory } : draft
+    setApplied(Object.fromEntries(Object.entries(filters).map(([key, value]) => [key, value.trim()])) as SearchFilters)
   }
   const clear = () => {
     setDraft(emptyFilters)
+    setCustomCategory('')
     setApplied(emptyFilters)
     setValidation('')
     setPage(0)
@@ -269,7 +284,13 @@ export function EventCatalogPage() {
       <div className="catalog-filter-grid">
         <label>Search by name<input type="text" value={draft.name} onChange={event => change('name', event.target.value)} /></label>
         <label>Venue<input value={draft.venue} onChange={event => change('venue', event.target.value)} /></label>
-        <label>Category<input value={draft.category} onChange={event => change('category', event.target.value)} /></label>
+        <label>Category<select value={draft.category} onChange={event => change('category', event.target.value)}>
+          <option value="">All categories</option>
+          {EVENT_CATEGORIES.map(category => <option key={category} value={category}>{category}</option>)}
+          <option value={CUSTOM_CATEGORY}>Custom category…</option>
+        </select></label>
+        {draft.category === CUSTOM_CATEGORY && <label>Custom category<input value={customCategory}
+          onChange={event => { setCustomCategory(event.target.value); setValidation('') }} /></label>}
         <label>From date<input type="date" value={draft.dateFrom} onChange={event => change('dateFrom', event.target.value)} /></label>
         <label>To date<input type="date" value={draft.dateTo} onChange={event => change('dateTo', event.target.value)} /></label>
         <label>Minimum price<input type="number" min="0" step="0.01" value={draft.priceMin} onChange={event => change('priceMin', event.target.value)} /></label>
