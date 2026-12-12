@@ -36,10 +36,10 @@ These figures match the Phase 13A baseline exactly.
 - **Frontend:** `src/**/*.{ts,tsx}`, excluding test files and `src/test/**`. No threshold is enforced.
 
 **Reports:**
-- [frontend HTML report](evidence/phase-13a/coverage-reports/frontend/index.html)
-- [backend HTML report](evidence/phase-13a/coverage-reports/backend/index.html)
+- [frontend HTML report](evidence/phase-13a/coverage-reports/frontend/index.html), plus `coverage-summary.json`
+- backend JaCoCo [CSV](evidence/phase-13a/coverage-reports/backend/jacoco.csv) and [XML](evidence/phase-13a/coverage-reports/backend/jacoco.xml). The backend HTML report is not preserved; `./mvnw verify` regenerates it at `backend/target/site/jacoco/index.html`.
 
-They were generated at `ef21a85` and still apply, because the application code has not changed since. Open them from a local checkout, since GitHub shows HTML files as source.
+They were generated at `ef21a85` and still apply, because the application code has not changed since. Open the HTML report from a local checkout, since GitHub shows HTML files as source.
 
 **What coverage doesn't show:** high line coverage does not prove every behaviour is tested. Lower backend branch coverage (81%) mostly reflects defensive and error branches, such as configuration validation and SMTP failure classification.
 
