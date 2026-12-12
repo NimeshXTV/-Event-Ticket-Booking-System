@@ -81,6 +81,37 @@ describe('booking cancellation', () => {
     expect(fetchMock.mock.calls.filter(args => String(args[0]).endsWith('/api/bookings/501/cancel'))).toHaveLength(0)
   })
 
+  test('keeps focus inside the dialog after a backdrop click so background controls stay unreachable', async () => {
+    const fetchMock = vi.fn().mockResolvedValueOnce(login()).mockResolvedValueOnce(json(200, [booking()]))
+    const user = await openHistory(fetchMock)
+    const trigger = screen.getByRole('button', { name: 'Cancel booking #501' })
+    const dialog = await reviewCancellation(user)
+    await user.click(dialog.parentElement!)
+    expect(dialog.contains(document.activeElement)).toBe(true)
+    for (const shift of [true, true, true, false, false, false]) {
+      await user.tab({ shift })
+      expect(dialog.contains(document.activeElement)).toBe(true)
+    }
+    await user.keyboard('{Escape}')
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+    expect(trigger).toHaveFocus()
+    expect(screen.getByRole('button', { name: 'Log out' })).toBeInTheDocument()
+  })
+
+  test('keeps keyboard focus on the only enabled control after an uncertain outcome', async () => {
+    const fetchMock = vi.fn().mockResolvedValueOnce(login()).mockResolvedValueOnce(json(200, [booking()]))
+      .mockRejectedValueOnce(new TypeError('connection closed'))
+    const user = await openHistory(fetchMock)
+    const dialog = await reviewCancellation(user)
+    await user.click(within(dialog).getByRole('button', { name: 'Confirm cancellation' }))
+    await within(dialog).findByRole('alert')
+    const keep = within(dialog).getByRole('button', { name: 'Keep booking' })
+    expect(within(dialog).getByRole('button', { name: 'Confirm cancellation' })).toBeDisabled()
+    await user.tab(); expect(keep).toHaveFocus()
+    await user.tab(); expect(keep).toHaveFocus()
+    await user.tab({ shift: true }); expect(keep).toHaveFocus()
+  })
+
   test('submits once with authentication, then refreshes history and all event query families', async () => {
     let resolveCancel!: (value: Response) => void
     const invalidate = vi.spyOn(QueryClient.prototype, 'invalidateQueries')

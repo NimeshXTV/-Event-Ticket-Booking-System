@@ -1,0 +1,137 @@
+[INFO] Scanning for projects...
+[INFO] Loaded 24837 auto-discovered prefixes for remote repository central (prefixes-central.txt)
+[INFO] 
+[INFO] ---------------------< com.ticketbooking:backend >----------------------
+[INFO] Building  0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] Loaded 24837 auto-discovered prefixes for remote repository maven-central (prefixes-maven-central.txt)
+[WARNING] Could not transfer metadata /.meta/prefixes.txt from/to flyway-community-db-support (https://maven.pkg.github.com/flyway/flyway-community-db-support): HTTP Status: 401
+[INFO] 
+[INFO] --- jacoco:0.8.11:prepare-agent (default) @ backend ---
+[INFO] argLine set to -javaagent:/home/nimesh/.m2/repository/org/jacoco/org.jacoco.agent/0.8.11/org.jacoco.agent-0.8.11-runtime.jar=destfile=/home/nimesh/IncubyteAssessment/Event-Ticket-Booking-System/backend/target/jacoco.exec
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ backend ---
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] Copying 3 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.14.1:compile (default-compile) @ backend ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 26 source files with javac [debug parameters release 21] to target/classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ backend ---
+[INFO] Copying 1 resource from src/test/resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.14.1:testCompile (default-testCompile) @ backend ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 12 source files with javac [debug parameters release 21] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ backend ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.ticketbooking.EventDiscoveryAcceptanceTest
+13:20:58.123 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.ticketbooking.BackendApplication for test class com.ticketbooking.EventDiscoveryAcceptanceTest
+13:20:58.245 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.ticketbooking.BackendApplication for test class com.ticketbooking.EventDiscoveryAcceptanceTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::               (v4.0.10)
+
+2026-12-11T13:20:58.709+05:30  INFO 2101016 --- [           main] c.t.EventDiscoveryAcceptanceTest         : Starting EventDiscoveryAcceptanceTest using Java 21.0.6 with PID 2101016 (started by nimesh in /home/nimesh/IncubyteAssessment/Event-Ticket-Booking-System/backend)
+2026-12-11T13:20:58.712+05:30  INFO 2101016 --- [           main] c.t.EventDiscoveryAcceptanceTest         : No active profile set, falling back to 1 default profile: "default"
+2026-12-11T13:20:59.845+05:30  INFO 2101016 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Multiple Spring Data modules found, entering strict repository configuration mode
+2026-12-11T13:20:59.846+05:30  INFO 2101016 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-11T13:20:59.983+05:30  INFO 2101016 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 129 ms. Found 2 JPA repository interfaces.
+2026-12-11T13:21:00.054+05:30  INFO 2101016 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Multiple Spring Data modules found, entering strict repository configuration mode
+2026-12-11T13:21:00.056+05:30  INFO 2101016 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data Redis repositories in DEFAULT mode.
+2026-12-11T13:21:00.076+05:30  INFO 2101016 --- [           main] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.ticketbooking.auth.UserRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-12-11T13:21:00.076+05:30  INFO 2101016 --- [           main] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.ticketbooking.event.EventRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-12-11T13:21:00.077+05:30  INFO 2101016 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 5 ms. Found 0 Redis repository interfaces.
+2026-12-11T13:21:00.559+05:30  INFO 2101016 --- [           main] org.testcontainers.images.PullPolicy     : Image pull policy will be performed by: DefaultPullPolicy()
+2026-12-11T13:21:00.561+05:30  INFO 2101016 --- [           main] o.t.utility.ImageNameSubstitutor         : Image name substitution will be performed by: DefaultImageNameSubstitutor (composite of 'ConfigurationFileImageNameSubstitutor' and 'PrefixingImageNameSubstitutor')
+2026-12-11T13:21:00.593+05:30  INFO 2101016 --- [           main] org.testcontainers.DockerClientFactory   : Testcontainers version: 2.0.5
+2026-12-11T13:21:00.840+05:30  INFO 2101016 --- [           main] o.t.d.DockerClientProviderStrategy       : Loaded org.testcontainers.dockerclient.UnixSocketClientProviderStrategy from ~/.testcontainers.properties, will try it first
+2026-12-11T13:21:01.281+05:30  INFO 2101016 --- [           main] o.t.d.DockerClientProviderStrategy       : Found Docker environment with local Unix socket (unix:///var/run/docker.sock)
+2026-12-11T13:21:01.282+05:30  INFO 2101016 --- [           main] org.testcontainers.DockerClientFactory   : Docker host IP address is localhost
+2026-12-11T13:21:01.295+05:30  INFO 2101016 --- [           main] org.testcontainers.DockerClientFactory   : Connected to docker: 
+  Server Version: 29.1.3
+  API Version: 1.52
+  Operating System: Linux Mint 22.1
+  Total Memory: 7608 MB
+2026-12-11T13:21:01.402+05:30  INFO 2101016 --- [           main] tc.testcontainers/ryuk:0.14.0            : Creating container for image: testcontainers/ryuk:0.14.0
+2026-12-11T13:21:01.406+05:30  INFO 2101016 --- [           main] o.t.utility.RegistryAuthLocator          : Failure when attempting to lookup auth config. Please ignore if you don't have images in an authenticated registry. Details: (dockerImageName: testcontainers/ryuk:0.14.0, configFile: /home/nimesh/.docker/config.json, configEnv: DOCKER_AUTH_CONFIG). Falling back to docker-java default behaviour. Exception message: Status 404: No config supplied. Checked in order: /home/nimesh/.docker/config.json (file not found), DOCKER_AUTH_CONFIG (not set)
+2026-12-11T13:21:01.487+05:30  INFO 2101016 --- [           main] tc.testcontainers/ryuk:0.14.0            : Container testcontainers/ryuk:0.14.0 is starting: e4c82754bb7b3e0140b8cb639ec39641b13e3614608663c9c3d3ce3f286928e2
+2026-12-11T13:21:01.748+05:30  INFO 2101016 --- [           main] tc.testcontainers/ryuk:0.14.0            : Container testcontainers/ryuk:0.14.0 started in PT0.346311325S
+2026-12-11T13:21:01.752+05:30  INFO 2101016 --- [           main] o.t.utility.RyukResourceReaper           : Ryuk started - will monitor and terminate Testcontainers containers on JVM exit
+2026-12-11T13:21:01.752+05:30  INFO 2101016 --- [           main] org.testcontainers.DockerClientFactory   : Checking the system...
+2026-12-11T13:21:01.753+05:30  INFO 2101016 --- [           main] org.testcontainers.DockerClientFactory   : ✔︎ Docker server version should be at least 1.6.0
+2026-12-11T13:21:01.753+05:30  INFO 2101016 --- [           main] tc.redis:7-alpine                        : Creating container for image: redis:7-alpine
+2026-12-11T13:21:01.790+05:30  INFO 2101016 --- [           main] tc.redis:7-alpine                        : Container redis:7-alpine is starting: 52655279d61cab38bbb136b393af3b98f52305f0c53c55da05daf4469a593879
+2026-12-11T13:21:01.975+05:30  INFO 2101016 --- [           main] tc.redis:7-alpine                        : Container redis:7-alpine started in PT0.221346858S
+2026-12-11T13:21:01.975+05:30  INFO 2101016 --- [           main] tc.postgres:17-alpine                    : Creating container for image: postgres:17-alpine
+2026-12-11T13:21:02.007+05:30  INFO 2101016 --- [           main] tc.postgres:17-alpine                    : Container postgres:17-alpine is starting: e30af9def48b8e32c3153dd8e28a7b06f813766c65a77faab90c3baf5ef04c0d
+2026-12-11T13:21:03.008+05:30  INFO 2101016 --- [           main] tc.postgres:17-alpine                    : Container postgres:17-alpine started in PT1.032953614S
+2026-12-11T13:21:03.009+05:30  INFO 2101016 --- [           main] tc.postgres:17-alpine                    : Container is started (JDBC URL: jdbc:postgresql://localhost:32929/test?loggerLevel=OFF)
+2026-12-11T13:21:03.366+05:30  INFO 2101016 --- [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://localhost:32929/test?loggerLevel=OFF (PostgreSQL 17.12)
+2026-12-11T13:21:03.413+05:30  INFO 2101016 --- [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table "public"."flyway_schema_history" does not exist yet
+2026-12-11T13:21:03.418+05:30  INFO 2101016 --- [           main] o.f.core.internal.command.DbValidate     : Successfully validated 3 migrations (execution time 00:00.019s)
+2026-12-11T13:21:03.431+05:30  INFO 2101016 --- [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "public"."flyway_schema_history" ...
+2026-12-11T13:21:03.471+05:30  INFO 2101016 --- [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "public": << Empty Schema >>
+2026-12-11T13:21:03.477+05:30  INFO 2101016 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "1 - create users"
+2026-12-11T13:21:03.496+05:30  INFO 2101016 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "2 - unique normalized user email"
+2026-12-11T13:21:03.507+05:30  INFO 2101016 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "3 - create events"
+2026-12-11T13:21:03.522+05:30  INFO 2101016 --- [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 3 migrations to schema "public", now at version v3 (execution time 00:00.016s)
+2026-12-11T13:21:03.605+05:30  INFO 2101016 --- [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-11T13:21:03.676+05:30  INFO 2101016 --- [           main] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.2.25.Final
+2026-12-11T13:21:04.047+05:30  INFO 2101016 --- [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-11T13:21:04.082+05:30  INFO 2101016 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-11T13:21:04.109+05:30  INFO 2101016 --- [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@34ac6d65
+2026-12-11T13:21:04.111+05:30  INFO 2101016 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-11T13:21:04.197+05:30  INFO 2101016 --- [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:postgresql://localhost:32929/test?loggerLevel=OFF]
+	Database driver: PostgreSQL JDBC Driver
+	Database dialect: PostgreSQLDialect
+	Database version: 17.12
+	Default catalog/schema: test/public
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-11T13:21:05.007+05:30  INFO 2101016 --- [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-11T13:21:05.042+05:30  INFO 2101016 --- [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-11T13:21:05.092+05:30  INFO 2101016 --- [           main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-11T13:21:07.163+05:30  INFO 2101016 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-11T13:21:07.164+05:30  INFO 2101016 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-11T13:21:07.173+05:30  INFO 2101016 --- [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint beneath base path '/actuator'
+2026-12-11T13:21:07.180+05:30  INFO 2101016 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 15 ms
+2026-12-11T13:21:07.293+05:30  INFO 2101016 --- [           main] c.t.EventDiscoveryAcceptanceTest         : Started EventDiscoveryAcceptanceTest in 8.95 seconds (process running for 10.295)
+2026-12-11T13:21:07.332+05:30  WARN 2101016 --- [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+2026-12-11T13:21:07.333+05:30  WARN 2101016 --- [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+Java HotSpot(TM) 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+WARNING: A Java agent has been loaded dynamically (/home/nimesh/.m2/repository/net/bytebuddy/byte-buddy-agent/1.17.8/byte-buddy-agent-1.17.8.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 10.37 s -- in com.ticketbooking.EventDiscoveryAcceptanceTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  15.681 s
+[INFO] Finished at: 2026-12-11T13:21:08+05:30
+[INFO] ------------------------------------------------------------------------

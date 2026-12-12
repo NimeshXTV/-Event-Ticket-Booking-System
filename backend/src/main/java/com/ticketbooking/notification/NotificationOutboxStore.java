@@ -19,12 +19,17 @@ public class NotificationOutboxStore {
 
     @Transactional
     public Optional<Claim> claimOne(Instant now, Duration lease, String owner, int maxAttempts) {
+        // A worker that died during its final attempt leaves a PROCESSING row whose lease has
+        // expired. Fail it here rather than reclaim it, so the attempt limit is never exceeded.
         jdbc.update("""
                 update notification_outbox set status = 'FAILED',
                     lease_owner = null, lease_expires_at = null, claim_token = null,
                     last_error = 'Lease expired after final delivery attempt'
                 where status = 'PROCESSING' and lease_expires_at <= ? and attempt_count >= ?
                 """, now.atOffset(ZoneOffset.UTC), maxAttempts);
+        // SKIP LOCKED lets several workers or application instances poll at once without claiming
+        // the same row. An expired PROCESSING lease is reclaimable, so a crashed worker's email is
+        // retried; the new claim_token makes that worker's late completion update match nothing.
         return jdbc.query("""
                 with candidate as (
                     select id from notification_outbox
@@ -54,6 +59,7 @@ public class NotificationOutboxStore {
                 .stream().findFirst();
     }
 
+    // Completion matches the claim token, so only the current claim holder can finish the row.
     @Transactional
     public boolean markSent(long id, UUID claimToken, Instant now) {
         return jdbc.update("""

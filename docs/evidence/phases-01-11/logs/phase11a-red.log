@@ -1,0 +1,1607 @@
+
+> frontend@0.0.0 test
+> vitest run src/EventCatalog.test.tsx
+
+
+ RUN  v5.1.2 /home/nimesh/IncubyteAssessment/Event-Ticket-Booking-System/frontend
+
+ ❯ src/EventCatalog.test.tsx (7 tests | 7 failed) 6769ms
+   ❯ upcoming event catalog (7)
+     × fetches the first page through the authenticated event list endpoint 1182ms
+     × renders event details, INR price, cover image and an image fallback 1108ms
+     × keeps sold-out events visible but disables their booking action 1103ms
+     × does not offer booking when an event has already started 1091ms
+     × shows loading, empty, and recoverable error states 97ms
+     × uses server pagination metadata and requests the selected page 1093ms
+     × offers supported server sorting options and sends sortBy and direction 1093ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/EventCatalog.test.tsx > upcoming event catalog > fetches the first page through the authenticated event list endpoint
+TestingLibraryElementError: Unable to find an element with the text: Jazz Nights. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"app-shell"[39m
+    [36m>[39m
+      [36m<header[39m
+        [33mclass[39m=[32m"site-header"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"header-inner"[39m
+        [36m>[39m
+          [36m<a[39m
+            [33mclass[39m=[32m"brand"[39m
+            [33mdata-discover[39m=[32m"true"[39m
+            [33mhref[39m=[32m"/app"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"brand-mark"[39m
+            [36m>[39m
+              [0m✦[0m
+            [36m</span>[39m
+            [0m EventBook[0m
+          [36m</a>[39m
+          [36m<nav[39m
+            [33maria-label[39m=[32m"Main navigation"[39m
+            [33mclass[39m=[32m"desktop-nav"[39m
+          [36m>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/app"[39m
+            [36m>[39m
+              [0mHome[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33maria-current[39m=[32m"page"[39m
+              [33mclass[39m=[32m"active"[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/events"[39m
+            [36m>[39m
+              [0mDiscover[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/bookings"[39m
+            [36m>[39m
+              [0mMy Bookings[0m
+            [36m</a>[39m
+          [36m</nav>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"header-actions"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"role-badge"[39m
+            [36m>[39m
+              [0mMember[0m
+            [36m</span>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"text-button"[39m
+            [36m>[39m
+              [0mLog out[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33maria-expanded[39m=[32m"false"[39m
+              [33maria-label[39m=[32m"Toggle menu"[39m
+              [33mclass[39m=[32m"menu-button"[39m
+            [36m>[39m
+              [0m☰[0m
+            [36m</button>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</header>[39m
+      [36m<main[39m
+        [33mclass[39m=[32m"app-content"[39m
+      [36m>[39m
+        [36m<section[39m
+          [33mclass[39m=[32m"future-page"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"overline"[39m
+          [36m>[39m
+            [0mUPCOMING FEATURE · [0m
+            [0m11[0m
+          [36m</span>[39m
+          [36m<h1>[39m
+            [0mDiscover events[0m
+          [36m</h1>[39m
+          [36m<p>[39m
+            [0mThis area is planned for a later phase. Your account and secure navigation are ready.[0m
+          [36m</p>[39m
+          [36m<a[39m
+            [33mdata-discover[39m=[32m"true"[39m
+            [33mhref[39m=[32m"/app"[39m
+          [36m>[39m
+            [0mBack to home →[0m
+          [36m</a>[39m
+        [36m</section>[39m
+      [36m</main>[39m
+      [36m<footer[39m
+        [33mclass[39m=[32m"site-footer"[39m
+      [36m>[39m
+        [36m<span>[39m
+          [0m✦ EventBook[0m
+        [36m</span>[39m
+        [36m<span>[39m
+          [0mFind your next moment.[0m
+        [36m</span>[39m
+      [36m</footer>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"app-shell"[39m
+    [36m>[39m
+      [36m<header[39m
+        [33mclass[39m=[32m"site-header"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"header-inner"[39m
+        [36m>[39m
+          [36m<a[39m
+            [33mclass[39m=[32m"brand"[39m
+            [33mdata-discover[39m=[32m"true"[39m
+            [33mhref[39m=[32m"/app"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"brand-mark"[39m
+            [36m>[39m
+              [0m✦[0m
+            [36m</span>[39m
+            [0m EventBook[0m
+          [36m</a>[39m
+          [36m<nav[39m
+            [33maria-label[39m=[32m"Main navigation"[39m
+            [33mclass[39m=[32m"desktop-nav"[39m
+          [36m>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/app"[39m
+            [36m>[39m
+              [0mHome[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33maria-current[39m=[32m"page"[39m
+              [33mclass[39m=[32m"active"[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/events"[39m
+            [36m>[39m
+              [0mDiscover[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/bookings"[39m
+            [36m>[39m
+              [0mMy Bookings[0m
+            [36m</a>[39m
+          [36m</nav>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"header-actions"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"role-badge"[39m
+            [36m>[39m
+              [0mMember[0m
+            [36m</span>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"text-button"[39m
+            [36m>[39m
+              [0mLog out[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33maria-expanded[39m=[32m"false"[39m
+              [33maria-label[39m=[32m"Toggle menu"[39m
+              [33mclass[39m=[32m"menu-button"[39m
+            [36m>[39m
+              [0m☰[0m
+            [36m</button>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</header>[39m
+      [36m<main[39m
+        [33mclass[39m=[32m"app-content"[39m
+      [36m>[39m
+        [36m<section[39m
+          [33mclass[39m=[32m"future-page"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"overline"[39m
+          [36m>[39m
+            [0mUPCOMING FEATURE · [0m
+            [0m11[0m
+          [36m</span>[39m
+          [36m<h1>[39m
+            [0mDiscover events[0m
+          [36m</h1>[39m
+          [36m<p>[39m
+            [0mThis area is planned for a later phase. Your account and secure navigation are ready.[0m
+          [36m</p>[39m
+          [36m<a[39m
+            [33mdata-discover[39m=[32m"true"[39m
+            [33mhref[39m=[32m"/app"[39m
+          [36m>[39m
+            [0mBack to home →[0m
+          [36m</a>[39m
+        [36m</section>[39m
+      [36m</main>[39m
+      [36m<footer[39m
+        [33mclass[39m=[32m"site-footer"[39m
+      [36m>[39m
+        [36m<span>[39m
+          [0m✦ EventBook[0m
+        [36m</span>[39m
+        [36m<span>[39m
+          [0mFind your next moment.[0m
+        [36m</span>[39m
+      [36m</footer>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ src/EventCatalog.test.tsx:41:18
+     39|     })).mockResolvedValueOnce(json(200, page([event()])))
+     40|     await openCatalog(fetchMock)
+     41|     await screen.findByText('Jazz Nights')
+       |                  ^
+     42|     expect(fetchMock).toHaveBeenCalledTimes(2)
+     43|     const [url, options] = fetchMock.mock.calls[1] as [string, Request…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯
+
+ FAIL  src/EventCatalog.test.tsx > upcoming event catalog > renders event details, INR price, cover image and an image fallback
+TestingLibraryElementError: Unable to find an element with the text: Jazz Nights. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"app-shell"[39m
+    [36m>[39m
+      [36m<header[39m
+        [33mclass[39m=[32m"site-header"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"header-inner"[39m
+        [36m>[39m
+          [36m<a[39m
+            [33mclass[39m=[32m"brand"[39m
+            [33mdata-discover[39m=[32m"true"[39m
+            [33mhref[39m=[32m"/app"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"brand-mark"[39m
+            [36m>[39m
+              [0m✦[0m
+            [36m</span>[39m
+            [0m EventBook[0m
+          [36m</a>[39m
+          [36m<nav[39m
+            [33maria-label[39m=[32m"Main navigation"[39m
+            [33mclass[39m=[32m"desktop-nav"[39m
+          [36m>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/app"[39m
+            [36m>[39m
+              [0mHome[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33maria-current[39m=[32m"page"[39m
+              [33mclass[39m=[32m"active"[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/events"[39m
+            [36m>[39m
+              [0mDiscover[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/bookings"[39m
+            [36m>[39m
+              [0mMy Bookings[0m
+            [36m</a>[39m
+          [36m</nav>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"header-actions"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"role-badge"[39m
+            [36m>[39m
+              [0mMember[0m
+            [36m</span>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"text-button"[39m
+            [36m>[39m
+              [0mLog out[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33maria-expanded[39m=[32m"false"[39m
+              [33maria-label[39m=[32m"Toggle menu"[39m
+              [33mclass[39m=[32m"menu-button"[39m
+            [36m>[39m
+              [0m☰[0m
+            [36m</button>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</header>[39m
+      [36m<main[39m
+        [33mclass[39m=[32m"app-content"[39m
+      [36m>[39m
+        [36m<section[39m
+          [33mclass[39m=[32m"future-page"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"overline"[39m
+          [36m>[39m
+            [0mUPCOMING FEATURE · [0m
+            [0m11[0m
+          [36m</span>[39m
+          [36m<h1>[39m
+            [0mDiscover events[0m
+          [36m</h1>[39m
+          [36m<p>[39m
+            [0mThis area is planned for a later phase. Your account and secure navigation are ready.[0m
+          [36m</p>[39m
+          [36m<a[39m
+            [33mdata-discover[39m=[32m"true"[39m
+            [33mhref[39m=[32m"/app"[39m
+          [36m>[39m
+            [0mBack to home →[0m
+          [36m</a>[39m
+        [36m</section>[39m
+      [36m</main>[39m
+      [36m<footer[39m
+        [33mclass[39m=[32m"site-footer"[39m
+      [36m>[39m
+        [36m<span>[39m
+          [0m✦ EventBook[0m
+        [36m</span>[39m
+        [36m<span>[39m
+          [0mFind your next moment.[0m
+        [36m</span>[39m
+      [36m</footer>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"app-shell"[39m
+    [36m>[39m
+      [36m<header[39m
+        [33mclass[39m=[32m"site-header"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"header-inner"[39m
+        [36m>[39m
+          [36m<a[39m
+            [33mclass[39m=[32m"brand"[39m
+            [33mdata-discover[39m=[32m"true"[39m
+            [33mhref[39m=[32m"/app"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"brand-mark"[39m
+            [36m>[39m
+              [0m✦[0m
+            [36m</span>[39m
+            [0m EventBook[0m
+          [36m</a>[39m
+          [36m<nav[39m
+            [33maria-label[39m=[32m"Main navigation"[39m
+            [33mclass[39m=[32m"desktop-nav"[39m
+          [36m>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/app"[39m
+            [36m>[39m
+              [0mHome[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33maria-current[39m=[32m"page"[39m
+              [33mclass[39m=[32m"active"[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/events"[39m
+            [36m>[39m
+              [0mDiscover[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/bookings"[39m
+            [36m>[39m
+              [0mMy Bookings[0m
+            [36m</a>[39m
+          [36m</nav>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"header-actions"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"role-badge"[39m
+            [36m>[39m
+              [0mMember[0m
+            [36m</span>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"text-button"[39m
+            [36m>[39m
+              [0mLog out[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33maria-expanded[39m=[32m"false"[39m
+              [33maria-label[39m=[32m"Toggle menu"[39m
+              [33mclass[39m=[32m"menu-button"[39m
+            [36m>[39m
+              [0m☰[0m
+            [36m</button>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</header>[39m
+      [36m<main[39m
+        [33mclass[39m=[32m"app-content"[39m
+      [36m>[39m
+        [36m<section[39m
+          [33mclass[39m=[32m"future-page"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"overline"[39m
+          [36m>[39m
+            [0mUPCOMING FEATURE · [0m
+            [0m11[0m
+          [36m</span>[39m
+          [36m<h1>[39m
+            [0mDiscover events[0m
+          [36m</h1>[39m
+          [36m<p>[39m
+            [0mThis area is planned for a later phase. Your account and secure navigation are ready.[0m
+          [36m</p>[39m
+          [36m<a[39m
+            [33mdata-discover[39m=[32m"true"[39m
+            [33mhref[39m=[32m"/app"[39m
+          [36m>[39m
+            [0mBack to home →[0m
+          [36m</a>[39m
+        [36m</section>[39m
+      [36m</main>[39m
+      [36m<footer[39m
+        [33mclass[39m=[32m"site-footer"[39m
+      [36m>[39m
+        [36m<span>[39m
+          [0m✦ EventBook[0m
+        [36m</span>[39m
+        [36m<span>[39m
+          [0mFind your next moment.[0m
+        [36m</span>[39m
+      [36m</footer>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ src/EventCatalog.test.tsx:55:25
+     53|     ])))
+     54|     await openCatalog(fetchMock)
+     55|     expect(await screen.findByText('Jazz Nights')).toBeInTheDocument()
+       |                         ^
+     56|     expect(screen.getByRole('img', { name: 'Jazz Nights' })).toHaveAtt…
+     57|     expect(screen.getByText('Art Fair')).toBeInTheDocument()
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯
+
+ FAIL  src/EventCatalog.test.tsx > upcoming event catalog > keeps sold-out events visible but disables their booking action
+TestingLibraryElementError: Unable to find an element with the text: Jazz Nights. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"app-shell"[39m
+    [36m>[39m
+      [36m<header[39m
+        [33mclass[39m=[32m"site-header"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"header-inner"[39m
+        [36m>[39m
+          [36m<a[39m
+            [33mclass[39m=[32m"brand"[39m
+            [33mdata-discover[39m=[32m"true"[39m
+            [33mhref[39m=[32m"/app"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"brand-mark"[39m
+            [36m>[39m
+              [0m✦[0m
+            [36m</span>[39m
+            [0m EventBook[0m
+          [36m</a>[39m
+          [36m<nav[39m
+            [33maria-label[39m=[32m"Main navigation"[39m
+            [33mclass[39m=[32m"desktop-nav"[39m
+          [36m>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/app"[39m
+            [36m>[39m
+              [0mHome[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33maria-current[39m=[32m"page"[39m
+              [33mclass[39m=[32m"active"[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/events"[39m
+            [36m>[39m
+              [0mDiscover[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/bookings"[39m
+            [36m>[39m
+              [0mMy Bookings[0m
+            [36m</a>[39m
+          [36m</nav>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"header-actions"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"role-badge"[39m
+            [36m>[39m
+              [0mMember[0m
+            [36m</span>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"text-button"[39m
+            [36m>[39m
+              [0mLog out[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33maria-expanded[39m=[32m"false"[39m
+              [33maria-label[39m=[32m"Toggle menu"[39m
+              [33mclass[39m=[32m"menu-button"[39m
+            [36m>[39m
+              [0m☰[0m
+            [36m</button>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</header>[39m
+      [36m<main[39m
+        [33mclass[39m=[32m"app-content"[39m
+      [36m>[39m
+        [36m<section[39m
+          [33mclass[39m=[32m"future-page"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"overline"[39m
+          [36m>[39m
+            [0mUPCOMING FEATURE · [0m
+            [0m11[0m
+          [36m</span>[39m
+          [36m<h1>[39m
+            [0mDiscover events[0m
+          [36m</h1>[39m
+          [36m<p>[39m
+            [0mThis area is planned for a later phase. Your account and secure navigation are ready.[0m
+          [36m</p>[39m
+          [36m<a[39m
+            [33mdata-discover[39m=[32m"true"[39m
+            [33mhref[39m=[32m"/app"[39m
+          [36m>[39m
+            [0mBack to home →[0m
+          [36m</a>[39m
+        [36m</section>[39m
+      [36m</main>[39m
+      [36m<footer[39m
+        [33mclass[39m=[32m"site-footer"[39m
+      [36m>[39m
+        [36m<span>[39m
+          [0m✦ EventBook[0m
+        [36m</span>[39m
+        [36m<span>[39m
+          [0mFind your next moment.[0m
+        [36m</span>[39m
+      [36m</footer>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"app-shell"[39m
+    [36m>[39m
+      [36m<header[39m
+        [33mclass[39m=[32m"site-header"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"header-inner"[39m
+        [36m>[39m
+          [36m<a[39m
+            [33mclass[39m=[32m"brand"[39m
+            [33mdata-discover[39m=[32m"true"[39m
+            [33mhref[39m=[32m"/app"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"brand-mark"[39m
+            [36m>[39m
+              [0m✦[0m
+            [36m</span>[39m
+            [0m EventBook[0m
+          [36m</a>[39m
+          [36m<nav[39m
+            [33maria-label[39m=[32m"Main navigation"[39m
+            [33mclass[39m=[32m"desktop-nav"[39m
+          [36m>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/app"[39m
+            [36m>[39m
+              [0mHome[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33maria-current[39m=[32m"page"[39m
+              [33mclass[39m=[32m"active"[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/events"[39m
+            [36m>[39m
+              [0mDiscover[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/bookings"[39m
+            [36m>[39m
+              [0mMy Bookings[0m
+            [36m</a>[39m
+          [36m</nav>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"header-actions"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"role-badge"[39m
+            [36m>[39m
+              [0mMember[0m
+            [36m</span>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"text-button"[39m
+            [36m>[39m
+              [0mLog out[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33maria-expanded[39m=[32m"false"[39m
+              [33maria-label[39m=[32m"Toggle menu"[39m
+              [33mclass[39m=[32m"menu-button"[39m
+            [36m>[39m
+              [0m☰[0m
+            [36m</button>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</header>[39m
+      [36m<main[39m
+        [33mclass[39m=[32m"app-content"[39m
+      [36m>[39m
+        [36m<section[39m
+          [33mclass[39m=[32m"future-page"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"overline"[39m
+          [36m>[39m
+            [0mUPCOMING FEATURE · [0m
+            [0m11[0m
+          [36m</span>[39m
+          [36m<h1>[39m
+            [0mDiscover events[0m
+          [36m</h1>[39m
+          [36m<p>[39m
+            [0mThis area is planned for a later phase. Your account and secure navigation are ready.[0m
+          [36m</p>[39m
+          [36m<a[39m
+            [33mdata-discover[39m=[32m"true"[39m
+            [33mhref[39m=[32m"/app"[39m
+          [36m>[39m
+            [0mBack to home →[0m
+          [36m</a>[39m
+        [36m</section>[39m
+      [36m</main>[39m
+      [36m<footer[39m
+        [33mclass[39m=[32m"site-footer"[39m
+      [36m>[39m
+        [36m<span>[39m
+          [0m✦ EventBook[0m
+        [36m</span>[39m
+        [36m<span>[39m
+          [0mFind your next moment.[0m
+        [36m</span>[39m
+      [36m</footer>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ src/EventCatalog.test.tsx:74:25
+     72|     })).mockResolvedValueOnce(json(200, page([event({ availableSeats: …
+     73|     await openCatalog(fetchMock)
+     74|     expect(await screen.findByText('Jazz Nights')).toBeInTheDocument()
+       |                         ^
+     75|     expect(screen.getByText(/sold out/i)).toBeInTheDocument()
+     76|     expect(screen.getByRole('button', { name: /book/i })).toBeDisabled…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/7]⎯
+
+ FAIL  src/EventCatalog.test.tsx > upcoming event catalog > does not offer booking when an event has already started
+TestingLibraryElementError: Unable to find an element with the text: Jazz Nights. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"app-shell"[39m
+    [36m>[39m
+      [36m<header[39m
+        [33mclass[39m=[32m"site-header"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"header-inner"[39m
+        [36m>[39m
+          [36m<a[39m
+            [33mclass[39m=[32m"brand"[39m
+            [33mdata-discover[39m=[32m"true"[39m
+            [33mhref[39m=[32m"/app"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"brand-mark"[39m
+            [36m>[39m
+              [0m✦[0m
+            [36m</span>[39m
+            [0m EventBook[0m
+          [36m</a>[39m
+          [36m<nav[39m
+            [33maria-label[39m=[32m"Main navigation"[39m
+            [33mclass[39m=[32m"desktop-nav"[39m
+          [36m>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/app"[39m
+            [36m>[39m
+              [0mHome[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33maria-current[39m=[32m"page"[39m
+              [33mclass[39m=[32m"active"[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/events"[39m
+            [36m>[39m
+              [0mDiscover[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/bookings"[39m
+            [36m>[39m
+              [0mMy Bookings[0m
+            [36m</a>[39m
+          [36m</nav>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"header-actions"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"role-badge"[39m
+            [36m>[39m
+              [0mMember[0m
+            [36m</span>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"text-button"[39m
+            [36m>[39m
+              [0mLog out[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33maria-expanded[39m=[32m"false"[39m
+              [33maria-label[39m=[32m"Toggle menu"[39m
+              [33mclass[39m=[32m"menu-button"[39m
+            [36m>[39m
+              [0m☰[0m
+            [36m</button>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</header>[39m
+      [36m<main[39m
+        [33mclass[39m=[32m"app-content"[39m
+      [36m>[39m
+        [36m<section[39m
+          [33mclass[39m=[32m"future-page"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"overline"[39m
+          [36m>[39m
+            [0mUPCOMING FEATURE · [0m
+            [0m11[0m
+          [36m</span>[39m
+          [36m<h1>[39m
+            [0mDiscover events[0m
+          [36m</h1>[39m
+          [36m<p>[39m
+            [0mThis area is planned for a later phase. Your account and secure navigation are ready.[0m
+          [36m</p>[39m
+          [36m<a[39m
+            [33mdata-discover[39m=[32m"true"[39m
+            [33mhref[39m=[32m"/app"[39m
+          [36m>[39m
+            [0mBack to home →[0m
+          [36m</a>[39m
+        [36m</section>[39m
+      [36m</main>[39m
+      [36m<footer[39m
+        [33mclass[39m=[32m"site-footer"[39m
+      [36m>[39m
+        [36m<span>[39m
+          [0m✦ EventBook[0m
+        [36m</span>[39m
+        [36m<span>[39m
+          [0mFind your next moment.[0m
+        [36m</span>[39m
+      [36m</footer>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"app-shell"[39m
+    [36m>[39m
+      [36m<header[39m
+        [33mclass[39m=[32m"site-header"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"header-inner"[39m
+        [36m>[39m
+          [36m<a[39m
+            [33mclass[39m=[32m"brand"[39m
+            [33mdata-discover[39m=[32m"true"[39m
+            [33mhref[39m=[32m"/app"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"brand-mark"[39m
+            [36m>[39m
+              [0m✦[0m
+            [36m</span>[39m
+            [0m EventBook[0m
+          [36m</a>[39m
+          [36m<nav[39m
+            [33maria-label[39m=[32m"Main navigation"[39m
+            [33mclass[39m=[32m"desktop-nav"[39m
+          [36m>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/app"[39m
+            [36m>[39m
+              [0mHome[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33maria-current[39m=[32m"page"[39m
+              [33mclass[39m=[32m"active"[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/events"[39m
+            [36m>[39m
+              [0mDiscover[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/bookings"[39m
+            [36m>[39m
+              [0mMy Bookings[0m
+            [36m</a>[39m
+          [36m</nav>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"header-actions"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"role-badge"[39m
+            [36m>[39m
+              [0mMember[0m
+            [36m</span>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"text-button"[39m
+            [36m>[39m
+              [0mLog out[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33maria-expanded[39m=[32m"false"[39m
+              [33maria-label[39m=[32m"Toggle menu"[39m
+              [33mclass[39m=[32m"menu-button"[39m
+            [36m>[39m
+              [0m☰[0m
+            [36m</button>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</header>[39m
+      [36m<main[39m
+        [33mclass[39m=[32m"app-content"[39m
+      [36m>[39m
+        [36m<section[39m
+          [33mclass[39m=[32m"future-page"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"overline"[39m
+          [36m>[39m
+            [0mUPCOMING FEATURE · [0m
+            [0m11[0m
+          [36m</span>[39m
+          [36m<h1>[39m
+            [0mDiscover events[0m
+          [36m</h1>[39m
+          [36m<p>[39m
+            [0mThis area is planned for a later phase. Your account and secure navigation are ready.[0m
+          [36m</p>[39m
+          [36m<a[39m
+            [33mdata-discover[39m=[32m"true"[39m
+            [33mhref[39m=[32m"/app"[39m
+          [36m>[39m
+            [0mBack to home →[0m
+          [36m</a>[39m
+        [36m</section>[39m
+      [36m</main>[39m
+      [36m<footer[39m
+        [33mclass[39m=[32m"site-footer"[39m
+      [36m>[39m
+        [36m<span>[39m
+          [0m✦ EventBook[0m
+        [36m</span>[39m
+        [36m<span>[39m
+          [0mFind your next moment.[0m
+        [36m</span>[39m
+      [36m</footer>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ src/EventCatalog.test.tsx:84:25
+     82|     })).mockResolvedValueOnce(json(200, page([event({ startsAt: '2020-…
+     83|     await openCatalog(fetchMock)
+     84|     expect(await screen.findByText('Jazz Nights')).toBeInTheDocument()
+       |                         ^
+     85|     expect(screen.getByRole('button', { name: /book/i })).toBeDisabled…
+     86|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/7]⎯
+
+ FAIL  src/EventCatalog.test.tsx > upcoming event catalog > shows loading, empty, and recoverable error states
+TestingLibraryElementError: Unable to find an element with the text: /loading events/i. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"app-shell"[39m
+    [36m>[39m
+      [36m<header[39m
+        [33mclass[39m=[32m"site-header"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"header-inner"[39m
+        [36m>[39m
+          [36m<a[39m
+            [33mclass[39m=[32m"brand"[39m
+            [33mdata-discover[39m=[32m"true"[39m
+            [33mhref[39m=[32m"/app"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"brand-mark"[39m
+            [36m>[39m
+              [0m✦[0m
+            [36m</span>[39m
+            [0m EventBook[0m
+          [36m</a>[39m
+          [36m<nav[39m
+            [33maria-label[39m=[32m"Main navigation"[39m
+            [33mclass[39m=[32m"desktop-nav"[39m
+          [36m>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/app"[39m
+            [36m>[39m
+              [0mHome[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33maria-current[39m=[32m"page"[39m
+              [33mclass[39m=[32m"active"[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/events"[39m
+            [36m>[39m
+              [0mDiscover[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/bookings"[39m
+            [36m>[39m
+              [0mMy Bookings[0m
+            [36m</a>[39m
+          [36m</nav>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"header-actions"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"role-badge"[39m
+            [36m>[39m
+              [0mMember[0m
+            [36m</span>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"text-button"[39m
+            [36m>[39m
+              [0mLog out[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33maria-expanded[39m=[32m"false"[39m
+              [33maria-label[39m=[32m"Toggle menu"[39m
+              [33mclass[39m=[32m"menu-button"[39m
+            [36m>[39m
+              [0m☰[0m
+            [36m</button>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</header>[39m
+      [36m<main[39m
+        [33mclass[39m=[32m"app-content"[39m
+      [36m>[39m
+        [36m<section[39m
+          [33mclass[39m=[32m"future-page"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"overline"[39m
+          [36m>[39m
+            [0mUPCOMING FEATURE · [0m
+            [0m11[0m
+          [36m</span>[39m
+          [36m<h1>[39m
+            [0mDiscover events[0m
+          [36m</h1>[39m
+          [36m<p>[39m
+            [0mThis area is planned for a later phase. Your account and secure navigation are ready.[0m
+          [36m</p>[39m
+          [36m<a[39m
+            [33mdata-discover[39m=[32m"true"[39m
+            [33mhref[39m=[32m"/app"[39m
+          [36m>[39m
+            [0mBack to home →[0m
+          [36m</a>[39m
+        [36m</section>[39m
+      [36m</main>[39m
+      [36m<footer[39m
+        [33mclass[39m=[32m"site-footer"[39m
+      [36m>[39m
+        [36m<span>[39m
+          [0m✦ EventBook[0m
+        [36m</span>[39m
+        [36m<span>[39m
+          [0mFind your next moment.[0m
+        [36m</span>[39m
+      [36m</footer>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/EventCatalog.test.tsx:95:19
+     93|       .mockResolvedValueOnce(json(200, page([])))
+     94|     const user = await openCatalog(fetchMock)
+     95|     expect(screen.getByText(/loading events/i)).toBeInTheDocument()
+       |                   ^
+     96|     resolveCatalog(json(503, { status: 503, title: 'Service Unavailabl…
+     97|     expect(await screen.findByText('Catalog temporarily unavailable'))…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/7]⎯
+
+ FAIL  src/EventCatalog.test.tsx > upcoming event catalog > uses server pagination metadata and requests the selected page
+TestingLibraryElementError: Unable to find an element with the text: Jazz Nights. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"app-shell"[39m
+    [36m>[39m
+      [36m<header[39m
+        [33mclass[39m=[32m"site-header"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"header-inner"[39m
+        [36m>[39m
+          [36m<a[39m
+            [33mclass[39m=[32m"brand"[39m
+            [33mdata-discover[39m=[32m"true"[39m
+            [33mhref[39m=[32m"/app"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"brand-mark"[39m
+            [36m>[39m
+              [0m✦[0m
+            [36m</span>[39m
+            [0m EventBook[0m
+          [36m</a>[39m
+          [36m<nav[39m
+            [33maria-label[39m=[32m"Main navigation"[39m
+            [33mclass[39m=[32m"desktop-nav"[39m
+          [36m>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/app"[39m
+            [36m>[39m
+              [0mHome[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33maria-current[39m=[32m"page"[39m
+              [33mclass[39m=[32m"active"[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/events"[39m
+            [36m>[39m
+              [0mDiscover[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/bookings"[39m
+            [36m>[39m
+              [0mMy Bookings[0m
+            [36m</a>[39m
+          [36m</nav>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"header-actions"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"role-badge"[39m
+            [36m>[39m
+              [0mMember[0m
+            [36m</span>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"text-button"[39m
+            [36m>[39m
+              [0mLog out[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33maria-expanded[39m=[32m"false"[39m
+              [33maria-label[39m=[32m"Toggle menu"[39m
+              [33mclass[39m=[32m"menu-button"[39m
+            [36m>[39m
+              [0m☰[0m
+            [36m</button>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</header>[39m
+      [36m<main[39m
+        [33mclass[39m=[32m"app-content"[39m
+      [36m>[39m
+        [36m<section[39m
+          [33mclass[39m=[32m"future-page"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"overline"[39m
+          [36m>[39m
+            [0mUPCOMING FEATURE · [0m
+            [0m11[0m
+          [36m</span>[39m
+          [36m<h1>[39m
+            [0mDiscover events[0m
+          [36m</h1>[39m
+          [36m<p>[39m
+            [0mThis area is planned for a later phase. Your account and secure navigation are ready.[0m
+          [36m</p>[39m
+          [36m<a[39m
+            [33mdata-discover[39m=[32m"true"[39m
+            [33mhref[39m=[32m"/app"[39m
+          [36m>[39m
+            [0mBack to home →[0m
+          [36m</a>[39m
+        [36m</section>[39m
+      [36m</main>[39m
+      [36m<footer[39m
+        [33mclass[39m=[32m"site-footer"[39m
+      [36m>[39m
+        [36m<span>[39m
+          [0m✦ EventBook[0m
+        [36m</span>[39m
+        [36m<span>[39m
+          [0mFind your next moment.[0m
+        [36m</span>[39m
+      [36m</footer>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"app-shell"[39m
+    [36m>[39m
+      [36m<header[39m
+        [33mclass[39m=[32m"site-header"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"header-inner"[39m
+        [36m>[39m
+          [36m<a[39m
+            [33mclass[39m=[32m"brand"[39m
+            [33mdata-discover[39m=[32m"true"[39m
+            [33mhref[39m=[32m"/app"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"brand-mark"[39m
+            [36m>[39m
+              [0m✦[0m
+            [36m</span>[39m
+            [0m EventBook[0m
+          [36m</a>[39m
+          [36m<nav[39m
+            [33maria-label[39m=[32m"Main navigation"[39m
+            [33mclass[39m=[32m"desktop-nav"[39m
+          [36m>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/app"[39m
+            [36m>[39m
+              [0mHome[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33maria-current[39m=[32m"page"[39m
+              [33mclass[39m=[32m"active"[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/events"[39m
+            [36m>[39m
+              [0mDiscover[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/bookings"[39m
+            [36m>[39m
+              [0mMy Bookings[0m
+            [36m</a>[39m
+          [36m</nav>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"header-actions"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"role-badge"[39m
+            [36m>[39m
+              [0mMember[0m
+            [36m</span>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"text-button"[39m
+            [36m>[39m
+              [0mLog out[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33maria-expanded[39m=[32m"false"[39m
+              [33maria-label[39m=[32m"Toggle menu"[39m
+              [33mclass[39m=[32m"menu-button"[39m
+            [36m>[39m
+              [0m☰[0m
+            [36m</button>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</header>[39m
+      [36m<main[39m
+        [33mclass[39m=[32m"app-content"[39m
+      [36m>[39m
+        [36m<section[39m
+          [33mclass[39m=[32m"future-page"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"overline"[39m
+          [36m>[39m
+            [0mUPCOMING FEATURE · [0m
+            [0m11[0m
+          [36m</span>[39m
+          [36m<h1>[39m
+            [0mDiscover events[0m
+          [36m</h1>[39m
+          [36m<p>[39m
+            [0mThis area is planned for a later phase. Your account and secure navigation are ready.[0m
+          [36m</p>[39m
+          [36m<a[39m
+            [33mdata-discover[39m=[32m"true"[39m
+            [33mhref[39m=[32m"/app"[39m
+          [36m>[39m
+            [0mBack to home →[0m
+          [36m</a>[39m
+        [36m</section>[39m
+      [36m</main>[39m
+      [36m<footer[39m
+        [33mclass[39m=[32m"site-footer"[39m
+      [36m>[39m
+        [36m<span>[39m
+          [0m✦ EventBook[0m
+        [36m</span>[39m
+        [36m<span>[39m
+          [0mFind your next moment.[0m
+        [36m</span>[39m
+      [36m</footer>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ src/EventCatalog.test.tsx:112:25
+    110|     })))
+    111|     const user = await openCatalog(fetchMock)
+    112|     expect(await screen.findByText('Jazz Nights')).toBeInTheDocument()
+       |                         ^
+    113|     expect(screen.getByText(/page 1 of 2/i)).toBeInTheDocument()
+    114|     await user.click(screen.getByRole('button', { name: /next/i }))
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/7]⎯
+
+ FAIL  src/EventCatalog.test.tsx > upcoming event catalog > offers supported server sorting options and sends sortBy and direction
+TestingLibraryElementError: Unable to find an element with the text: Jazz Nights. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"app-shell"[39m
+    [36m>[39m
+      [36m<header[39m
+        [33mclass[39m=[32m"site-header"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"header-inner"[39m
+        [36m>[39m
+          [36m<a[39m
+            [33mclass[39m=[32m"brand"[39m
+            [33mdata-discover[39m=[32m"true"[39m
+            [33mhref[39m=[32m"/app"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"brand-mark"[39m
+            [36m>[39m
+              [0m✦[0m
+            [36m</span>[39m
+            [0m EventBook[0m
+          [36m</a>[39m
+          [36m<nav[39m
+            [33maria-label[39m=[32m"Main navigation"[39m
+            [33mclass[39m=[32m"desktop-nav"[39m
+          [36m>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/app"[39m
+            [36m>[39m
+              [0mHome[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33maria-current[39m=[32m"page"[39m
+              [33mclass[39m=[32m"active"[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/events"[39m
+            [36m>[39m
+              [0mDiscover[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/bookings"[39m
+            [36m>[39m
+              [0mMy Bookings[0m
+            [36m</a>[39m
+          [36m</nav>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"header-actions"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"role-badge"[39m
+            [36m>[39m
+              [0mMember[0m
+            [36m</span>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"text-button"[39m
+            [36m>[39m
+              [0mLog out[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33maria-expanded[39m=[32m"false"[39m
+              [33maria-label[39m=[32m"Toggle menu"[39m
+              [33mclass[39m=[32m"menu-button"[39m
+            [36m>[39m
+              [0m☰[0m
+            [36m</button>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</header>[39m
+      [36m<main[39m
+        [33mclass[39m=[32m"app-content"[39m
+      [36m>[39m
+        [36m<section[39m
+          [33mclass[39m=[32m"future-page"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"overline"[39m
+          [36m>[39m
+            [0mUPCOMING FEATURE · [0m
+            [0m11[0m
+          [36m</span>[39m
+          [36m<h1>[39m
+            [0mDiscover events[0m
+          [36m</h1>[39m
+          [36m<p>[39m
+            [0mThis area is planned for a later phase. Your account and secure navigation are ready.[0m
+          [36m</p>[39m
+          [36m<a[39m
+            [33mdata-discover[39m=[32m"true"[39m
+            [33mhref[39m=[32m"/app"[39m
+          [36m>[39m
+            [0mBack to home →[0m
+          [36m</a>[39m
+        [36m</section>[39m
+      [36m</main>[39m
+      [36m<footer[39m
+        [33mclass[39m=[32m"site-footer"[39m
+      [36m>[39m
+        [36m<span>[39m
+          [0m✦ EventBook[0m
+        [36m</span>[39m
+        [36m<span>[39m
+          [0mFind your next moment.[0m
+        [36m</span>[39m
+      [36m</footer>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"app-shell"[39m
+    [36m>[39m
+      [36m<header[39m
+        [33mclass[39m=[32m"site-header"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"header-inner"[39m
+        [36m>[39m
+          [36m<a[39m
+            [33mclass[39m=[32m"brand"[39m
+            [33mdata-discover[39m=[32m"true"[39m
+            [33mhref[39m=[32m"/app"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"brand-mark"[39m
+            [36m>[39m
+              [0m✦[0m
+            [36m</span>[39m
+            [0m EventBook[0m
+          [36m</a>[39m
+          [36m<nav[39m
+            [33maria-label[39m=[32m"Main navigation"[39m
+            [33mclass[39m=[32m"desktop-nav"[39m
+          [36m>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/app"[39m
+            [36m>[39m
+              [0mHome[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33maria-current[39m=[32m"page"[39m
+              [33mclass[39m=[32m"active"[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/events"[39m
+            [36m>[39m
+              [0mDiscover[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/bookings"[39m
+            [36m>[39m
+              [0mMy Bookings[0m
+            [36m</a>[39m
+          [36m</nav>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"header-actions"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"role-badge"[39m
+            [36m>[39m
+              [0mMember[0m
+            [36m</span>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"text-button"[39m
+            [36m>[39m
+              [0mLog out[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33maria-expanded[39m=[32m"false"[39m
+              [33maria-label[39m=[32m"Toggle menu"[39m
+              [33mclass[39m=[32m"menu-button"[39m
+            [36m>[39m
+              [0m☰[0m
+            [36m</button>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</header>[39m
+      [36m<main[39m
+        [33mclass[39m=[32m"app-content"[39m
+      [36m>[39m
+        [36m<section[39m
+          [33mclass[39m=[32m"future-page"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"overline"[39m
+          [36m>[39m
+            [0mUPCOMING FEATURE · [0m
+            [0m11[0m
+          [36m</span>[39m
+          [36m<h1>[39m
+            [0mDiscover events[0m
+          [36m</h1>[39m
+          [36m<p>[39m
+            [0mThis area is planned for a later phase. Your account and secure navigation are ready.[0m
+          [36m</p>[39m
+          [36m<a[39m
+            [33mdata-discover[39m=[32m"true"[39m
+            [33mhref[39m=[32m"/app"[39m
+          [36m>[39m
+            [0mBack to home →[0m
+          [36m</a>[39m
+        [36m</section>[39m
+      [36m</main>[39m
+      [36m<footer[39m
+        [33mclass[39m=[32m"site-footer"[39m
+      [36m>[39m
+        [36m<span>[39m
+          [0m✦ EventBook[0m
+        [36m</span>[39m
+        [36m<span>[39m
+          [0mFind your next moment.[0m
+        [36m</span>[39m
+      [36m</footer>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ src/EventCatalog.test.tsx:128:18
+    126|     })).mockResolvedValue(json(200, page([event()])))
+    127|     const user = await openCatalog(fetchMock)
+    128|     await screen.findByText('Jazz Nights')
+       |                  ^
+    129|     const sort = screen.getByRole('combobox', { name: /sort events/i })
+    130|     expect(sort).toHaveTextContent('Date')
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/7]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  7 failed (7)
+   Start at  18:52:39
+   Duration  7.32s (tests 93%, environment 4%, import 1%, transform 1%, setup 1%)
+

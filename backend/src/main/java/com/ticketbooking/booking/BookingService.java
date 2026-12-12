@@ -69,6 +69,8 @@ class BookingService {
         long eventId = bookings.findEventIdById(bookingId).orElseThrow(
                 () -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Booking not found"));
         // All inventory and management paths lock the event before touching booking rows.
+        // One lock order (event, then booking) prevents deadlocks between concurrent bookings,
+        // cancellations and admin changes to the same event.
         events.lockForCancellation(eventId);
         Booking booking = bookings.findByIdForUpdate(bookingId).orElseThrow(
                 () -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Booking not found"));
@@ -88,6 +90,8 @@ class BookingService {
     }
 
     private BookingResponse createBooking(long eventId, int tickets, long userId) {
+        // The outbox row commits in the same transaction as the seat deduction: an email is
+        // recorded only for a committed booking, and a failed outbox insert rolls the booking back.
         EventBookingSnapshot snapshot = events.reserve(eventId, tickets);
         Booking booking = bookings.saveAndFlush(new Booking(userId, snapshot.eventId(), tickets,
                 snapshot.unitPrice(), snapshot.currency(), clock.instant()));
@@ -108,6 +112,8 @@ class BookingService {
         idempotency.lock(userId, key);
         Instant now = clock.instant();
         var previous = idempotency.findActive(userId, key, now);
+        // A retry replays the stored first response unchanged, even if the event or its price has
+        // changed since, so a client unsure whether it booked sees exactly what the server returned.
         if (previous.isPresent()) {
             if (!previous.get().fingerprint().equals(fingerprint)) {
                 throw new ResponseStatusException(HttpStatus.CONFLICT,
@@ -119,6 +125,7 @@ class BookingService {
         BookingResponse booking = createBooking(eventId, tickets, userId);
         String payload = json.writeValueAsString(booking);
         var response = new BookingIdempotencyStore.SavedResponse(fingerprint, HttpStatus.CREATED.value(), payload);
+        // Saved in the booking's transaction: if the booking fails, the key is not consumed.
         idempotency.save(userId, key, fingerprint, response, now, now.plus(expiration));
         return response;
     }

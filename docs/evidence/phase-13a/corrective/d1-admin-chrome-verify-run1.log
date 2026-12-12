@@ -1,0 +1,26 @@
+Phase 13A D1 Chrome verification, admin deletion dialog (built-in browser pane, Chromium), 2026-12-12
+App: Vite dev server on localhost:5173 proxying the local backend; branch chore/final-qa-documentation at 18a6538.
+The user signed in manually as the local admin test account; Claude did not read, type or log the credentials.
+Pane viewport 351 x 993 px, so this check ran at the narrow (mobile-width) layout.
+Key presses were real keyboard events from the automation tool; focus was read with document.activeElement after each step.
+
+Dialog for P11-1796998920-12 (Phase 11 Showcase 13), dismissed without deleting:
+  on open: focus Keep event
+  after backdrop click (above the dialog): Keep event | inDialog=true
+  Shift+Tab x3: Confirm deletion, Keep event, Confirm deletion | all inDialog=true
+  Tab x3: Keep event, Confirm deletion, Keep event | all inDialog=true
+  header hit-test at top: EventBook, Log out, menu toggle -> all hit booking-backdrop
+  real click at the Log out position: dialog still open, still on /admin, focus Keep event (inDialog=true)
+  Escape: dialog closed, focus returned to "Delete P11-1796998920-12"; event still listed
+
+Conflict protection, P12B-BOOKED-004637 (P12B Booked Gala Renamed; 1 confirmed booking, so deletion must be refused):
+  Confirm deletion -> network: DELETE /api/events/31 -> 409 Conflict (the only DELETE request in the session)
+  alert: "Event cannot be deleted while confirmed bookings exist"; Confirm deletion disabled; focus on dialog (inDialog=true)
+  Tab x2: Keep event, Keep event | inDialog=true (disabled confirm button opens no gap)
+  Shift+Tab x2: Keep event, Keep event | inDialog=true
+  after backdrop click: Keep event | inDialog=true
+  Escape: dialog closed, focus returned to "Delete P12B-BOOKED-004637"; event still listed; no "deleted" announcement
+
+Database after the check (read-only transaction): both events active; P12B-BOOKED-004637 still has 1 confirmed booking.
+
+Not checked in Chrome: the pending-request state. A real request cannot be held open in the browser without changing the page or app, so this is covered by the existing tests ("prevents duplicate deletion and ignores Escape while the request is pending", "keeps keyboard focus inside the dialog while deletion is pending").

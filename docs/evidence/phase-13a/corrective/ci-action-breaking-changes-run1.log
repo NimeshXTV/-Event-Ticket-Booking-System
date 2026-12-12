@@ -1,0 +1,472 @@
+=== actions/checkout v7.0.0 2026-06-18T13:53:05Z
+## What's Changed
+* block checking out fork pr for pull_request_target and workflow_run by @aiqiaoy in https://github.com/actions/checkout/pull/2454
+* Bump actions/publish-immutable-action from 0.0.3 to 0.0.4 in the minor-actions-dependencies group across 1 directory by @dependabot[bot] in https://github.com/actions/checkout/pull/2458
+* Bump flatted from 3.3.1 to 3.4.2 by @dependabot[bot] in https://github.com/actions/checkout/pull/2460
+* Bump js-yaml from 4.1.0 to 4.2.0 by @dependabot[bot] in https://github.com/actions/checkout/pull/2461
+* Bump @actions/core and @actions/tool-cache and Remove uuid by @dependabot[bot] in https://github.com/actions/checkout/pull/2459
+* upgrade module to esm and update dependencies by @aiqiaoy in https://github.com/actions/checkout/pull/2463
+* Bump the minor-npm-dependencies group across 1 directory with 3 updates by @dependabot[bot] in https://github.com/actions/checkout/pull/2462
+* getting ready for checkout v7 release by @aiqiaoy in https://github.com/actions/checkout/pull/2464
+* update error wording by @aiqiaoy in https://github.com/actions/checkout/pull/2467
+
+## New Contributors
+* @aiqiaoy made their first contribution in https://github.com/actions/checkout/pull/2454
+
+**Full Changelog**: https://github.com/actions/checkout/compare/v6.0.3...v7.0.0
+=== actions/checkout v6.0.0 2025-11-20T16:24:08Z
+## What's Changed
+* Update README to include Node.js 24 support details and requirements by @salmanmkc in https://github.com/actions/checkout/pull/2248
+* Persist creds to a separate file by @ericsciple in https://github.com/actions/checkout/pull/2286
+* v6-beta by @ericsciple in https://github.com/actions/checkout/pull/2298
+* update readme/changelog for v6 by @ericsciple in https://github.com/actions/checkout/pull/2311
+
+
+**Full Changelog**: https://github.com/actions/checkout/compare/v5.0.0...v6.0.0
+=== actions/checkout v5.0.0 2025-08-11T12:39:13Z
+## What's Changed
+* Update actions checkout to use node 24 by @salmanmkc in https://github.com/actions/checkout/pull/2226
+* Prepare v5.0.0 release by @salmanmkc in https://github.com/actions/checkout/pull/2238
+
+## ⚠️ Minimum Compatible Runner Version
+
+**v2.327.1**  
+[Release Notes](https://github.com/actions/runner/releases/tag/v2.327.1)
+
+Make sure your runner is updated to this version or newer to use this release.
+
+**Full Changelog**: https://github.com/actions/checkout/compare/v4...v5.0.0
+=== actions/checkout v4.0.0 2023-10-17T15:41:17Z
+## What's Changed
+* Update default runtime to node20 by @takost in https://github.com/actions/checkout/pull/1436
+* Support fetching without the --progress option by @simonbaird in https://github.com/actions/checkout/pull/1067
+* Release 4.0.0 by @takost in https://github.com/actions/checkout/pull/1447
+
+## New Contributors
+* @takost made their first contribution in https://github.com/actions/checkout/pull/1436
+* @simonbaird made their first contribution in https://github.com/actions/checkout/pull/1067
+
+**Full Changelog**: https://github.com/actions/checkout/compare/v3...v4.0.0
+=== actions/checkout v3.0.0 2022-03-01T17:48:27Z
+- Updated to the node16 runtime by default
+  - This requires a minimum [Actions Runner](https://github.com/actions/runner/releases/tag/v2.285.0) version of v2.285.0 to run, which is by default available in GHES 3.4 or later.
+=== actions/checkout v2.0.0 2019-12-13T05:05:33Z
+- Improved fetch performance
+  - The default behavior now fetches only the commit being checked-out
+- Script authenticated git commands
+  - Persists the input `token` in the local git config
+  - Enables your scripts to run authenticated git commands
+  - Post-job cleanup removes the token
+  - Opt out by setting the input `persist-credentials: false`
+- Creates a local branch
+  - No longer detached HEAD when checking out a branch
+  - A local branch is created with the corresponding upstream branch set
+- Improved layout
+  - The input `path` is always relative to $GITHUB_WORKSPACE
+  - Aligns better with container actions, where $GITHUB_WORKSPACE gets mapped in
+- Fallback to REST API download
+  - When Git 2.18 or higher is not in the PATH, the REST API will be used to download the files
+- Removed input `submodules`
+
+=== actions/checkout v1.0.0 2019-08-01T12:59:53Z
+
+=== actions/setup-java v6.0.0 2026-08-24T15:53:25Z
+## What's Changed
+* dist: Migrate from Zulu Discovery API to Azul Metadata API by @jameswald in https://github.com/actions/setup-java/pull/1010
+* feat: add .mvn/extensions.xml to Maven cache key pattern by @brunoborges with @Copilot in https://github.com/actions/setup-java/pull/1041
+* Migrate to ESM and upgrade dependencies by @priyagupta108 in https://github.com/actions/setup-java/pull/1078
+* Map Zulu x86 architecture to i686 for Azul Metadata API by @brunoborges in https://github.com/actions/setup-java/pull/1079
+* Rename jdkFile input to jdk-file with deprecated alias by @brunoborges in https://github.com/actions/setup-java/pull/1083
+* Infer distribution from asdf .tool-versions vendor prefix by @brunoborges in https://github.com/actions/setup-java/pull/1084
+* Add Maven compiler problem matcher for javac diagnostics by @brunoborges in https://github.com/actions/setup-java/pull/1086
+* feat: expose cache-primary-key output (#597) by @brunoborges in https://github.com/actions/setup-java/pull/1088
+* docs: clarify V6 ESM migration is not a user-facing breaking change by @brunoborges in https://github.com/actions/setup-java/pull/1090
+* Support multi-field Java versions like `18.0.1.1` by @brunoborges in https://github.com/actions/setup-java/pull/1092
+* docs: document seeding the Maven cache for plugin dependencies by @brunoborges in https://github.com/actions/setup-java/pull/1094
+* docs: clarify Maven cache paths and key hash inputs by @brunoborges in https://github.com/actions/setup-java/pull/1096
+* Support pinning java-version as "latest" by @brunoborges in https://github.com/actions/setup-java/pull/1093
+* chore(deps-dev): bump eslint from 10.6.0 to 10.7.0 by @dependabot[bot] in https://github.com/actions/setup-java/pull/1101
+* chore(deps-dev): bump eslint-plugin-n from 18.2.1 to 18.2.2 by @dependabot[bot] in https://github.com/actions/setup-java/pull/1103
+* chore(deps-dev): bump prettier from 3.9.4 to 3.9.5 by @dependabot[bot] in https://github.com/actions/setup-java/pull/1105
+* chore(deps): bump actions/checkout from 6 to 7 by @dependabot[bot] in https://github.com/actions/setup-java/pull/1106
+* chore(deps-dev): bump @types/node from 26.1.0 to 26.1.1 by @dependabot[bot] in https://github.com/actions/setup-java/pull/1104
+* dist: Cover Tencent Kona JDK 25 by @johnshajiang in https://github.com/actions/setup-java/pull/1108
+* chore(deps-dev): bump typescript from 6.0.3 to 7.0.2 by @dependabot[bot] in https://github.com/actions/setup-java/pull/1102
+* Preserve Maven toolchains across repeated setup-java runs (#1099) by @brunoborges in https://github.com/actions/setup-java/pull/1111
+* dist: Support Liberica NIK (#878) by @asm0dey in https://github.com/actions/setup-java/pull/1112
+* Fix template injection (zizmor alert #118) in e2e-versions.yml by @brunoborges with @Copilot in https://github.com/actions/setup-java/pull/1114
+* Fix template injection in e2e-versions.yml (zizmor alert #122) by @brunoborges with @Copilot in https://github.com/actions/setup-java/pull/1120
+* Disable persisted checkout credentials in e2e workflow by @brunoborges with @Copilot in https://github.com/actions/setup-java/pull/1115
+* feat: Update recommended configuration for GPG signing by @wetneb in https://github.com/actions/setup-java/pull/608
+* Cache Maven and Gradle wrapper distributions separately from the dependency cache by @brunoborges in https://github.com/actions/setup-java/pull/1097
+* Consolidate cache-dependency-path e2e workflow and add maven/sbt coverage by @brunoborges in https://github.com/actions/setup-java/pull/1124
+* Use gpg.passphraseEnvName instead of the deprecated gpg.passphrase server by @brunoborges in https://github.com/actions/setup-java/pull/1123
+* Extract repeated directory-check assertions into check-dir.sh helper by @brunoborges in https://github.com/actions/setup-java/pull/1127
+* Consolidate duplicate jobs in e2e-versions workflow by @brunoborges in https://github.com/actions/setup-java/pull/1125
+* Use YAML anchors to reduce boilerplate in e2e-versions workflow by @brunoborges in https://github.com/actions/setup-java/pull/1126
+* Updated msft json for now by @jmjaffe37 in https://github.com/actions/setup-java/pull/1129
+* Document missing action inputs in README by @brunoborges in https://github.com/actions/setup-java/pull/1130
+* chore(deps): bump @actions/cache to 6.2.0 by @philip-gai in https://github.com/actions/setup-java/pull/1128
+* Add an option to disable Java problem matchers by @brunoborges in https://github.com/actions/setup-java/pull/1133
+* docs: update setup-java examples by @HarithaVattikuti in https://github.com/actions/setup-java/pull/1131
+* Clarify credential environment variable inputs by @brunoborges in https://github.com/actions/setup-java/pull/1134
+* chore(deps-dev): bump @typescript-eslint/eslint-plugin from 8.63.0 to 8.64.0 by @dependabot[bot] in https://github.com/actions/setup-java/pull/1135
+* chore(deps): bump actions/setup-python from 6 to 7 by @dependabot[bot] in https://github.com/actions/setup-java/pull/1143
+* chore(deps): bump fast-xml-parser from 5.9.3 to 5.10.1 by @dependabot[bot] in https://github.com/actions/setup-java/pull/1142
+* chore(deps-dev): bump @typescript-eslint/parser from 8.64.0 to 8.65.0 by @dependabot[bot] in https://github.com/actions/setup-java/pull/1138
+* chore(deps-dev): bump lint-staged from 17.0.8 to 17.2.0 by @dependabot[bot] in https://github.com/actions/setup-java/pull/1136
+* chore(deps-dev): bump typescript from 6.0.3 to 7.0.2 by @dependabot[bot] in https://github.com/actions/setup-java/pull/1137
+* chore(deps): fix npm audited vulnerabilities by @mhoffrog in https://github.com/actions/setup-java/pull/1140
+* Fix formatting issues in README.md by @brunoborges in https://github.com/actions/setup-java/pull/1144
+* Remediate npm audit findings and rebuild distributions by @brunoborges with @Copilot in https://github.com/actions/setup-java/pull/1145
+* Set GRAALVM_HOME for GraalVM distributions by @brunoborges with @Copilot in https://github.com/actions/setup-java/pull/1146
+* Add force-download option for reproducible JDK builds by @brunoborges with @Copilot in https://github.com/actions/setup-java/pull/1148
+* Add OpenJDK distribution by @brunoborges with @Copilot in https://github.com/actions/setup-java/pull/1147
+* Support Temurin JDKs with JMOD files by @brunoborges with @Copilot in https://github.com/actions/setup-java/pull/1149
+* Document Java package compatibility by distribution by @brunoborges in https://github.com/actions/setup-java/pull/1152
+* Fix caching when wrapper distributions are absent by @brunoborges in https://github.com/actions/setup-java/pull/1151
+* Reject invalid boolean input values by @brunoborges in https://github.com/actions/setup-java/pull/1160
+* Fail on mismatched Maven toolchain ID counts by @brunoborges in https://github.com/actions/setup-java/pull/1161
+* Consolidate JDK metadata retry handling by @brunoborges in https://github.com/actions/setup-java/pull/1162
+* Add direct setup orchestration tests by @brunoborges in https://github.com/actions/setup-java/pull/1163
+* Harden java-package validation across distributions by @brunoborges in https://github.com/actions/setup-java/pull/1165
+* Verify JDK downloads with vendor checksums by @brunoborges in https://github.com/actions/setup-java/pull/1167
+* Reduce change-time Java E2E matrix by @brunoborges in https://github.com/actions/setup-java/pull/1170
+* Add read-only mode for dependency caching by @brunoborges in https://github.com/actions/setup-java/pull/1169
+* Test Temurin 25 on hosted runners by @brunoborges in https://github.com/actions/setup-java/pull/1172
+* Restore dependency and wrapper caches concurrently by @brunoborges in https://github.com/actions/setup-java/pull/1174
+* Add dependency cache path overrides by @brunoborges in https://github.com/actions/setup-java/pull/1175
+* Centralize OS/architecture capability validation by @brunoborges in https://github.com/actions/setup-java/pull/1178
+* Optimize Temurin tool-cache fast path with lazy loading by @brunoborges in https://github.com/actions/setup-java/pull/1179
+* Optimize Maven configuration warm path by @brunoborges in https://github.com/actions/setup-java/pull/1182
+* Fix macOS e2e workflow assertions by @brunoborges in https://github.com/actions/setup-java/pull/1184
+* Remove legacy Adopt distributions in v6 by @brunoborges with @Copilot in https://github.com/actions/setup-java/pull/1185
+* chore(deps): bump actions/upload-artifact from 6 to 7 by @dependabot[bot] in https://github.com/actions/setup-java/pull/1190
+* Reimagine setup-java README by @brunoborges in https://github.com/actions/setup-java/pull/1192
+* Document deprecation of setup-java v1 through v4 by @brunoborges in https://github.com/actions/setup-java/pull/1198
+* Update setup-java README action from v6 to v5 by @brunoborges in https://github.com/actions/setup-java/pull/1199
+* Highlight major changes in setup-java v5 by @brunoborges in https://github.com/actions/setup-java/pull/1200
+* Highlight major changes in setup-java v6 by @brunoborges in https://github.com/actions/setup-java/pull/1203
+* chore(deps): bump brace-expansion from 5.0.8 to 5.0.9 by @dependabot[bot] in https://github.com/actions/setup-java/pull/1202
+* Add conditional JDK caching by @brunoborges in https://github.com/actions/setup-java/pull/1201
+* docs: fix README and advanced usage inconsistencies with actual behavior by @brunoborges in https://github.com/actions/setup-java/pull/1204
+* Move the extracted JDK into the tool-cache instead of copying it by @brunoborges in https://github.com/actions/setup-java/pull/1206
+* docs: drop benchmark numbers from the JDK caching section by @brunoborges in https://github.com/actions/setup-java/pull/1205
+* docs: correct the mvn-toolchain-id default in README and action.yml by @brunoborges in https://github.com/actions/setup-java/pull/1207
+* Cache resolved JDK releases to remove the vendor API from warm jobs by @brunoborges in https://github.com/actions/setup-java/pull/1208
+* Report concrete versions for floating Oracle JDK downloads by @jdubois in https://github.com/actions/setup-java/pull/1213
+* Import Maven signing keys into an isolated GPG home by @jdubois in https://github.com/actions/setup-java/pull/1214
+* Reuse the tool cache for floating versions the resolution cache identified by @brunoborges in https://github.com/actions/setup-java/pull/1219
+* Fix JetBrains Runtime release pagination by @jdubois in https://github.com/actions/setup-java/pull/1218
+* Fix JDK resolution cache platform identity by @jdubois in https://github.com/actions/setup-java/pull/1210
+* fix: select musl JDK artifacts on Alpine for Dragonwell, Corretto, Zulu and Liberica by @brunoborges in https://github.com/actions/setup-java/pull/1220
+* Fix SapMachine early-access filtering by @jdubois in https://github.com/actions/setup-java/pull/1217
+* Fix JetBrains GitHub token resolution by @jdubois in https://github.com/actions/setup-java/pull/1224
+* Include gradle.properties in Gradle cache key by @jdubois in https://github.com/actions/setup-java/pull/1225
+* Handle early dependency cache failures during Java setup by @jdubois in https://github.com/actions/setup-java/pull/1226
+* Fix js-yaml audit vulnerability by @brunoborges in https://github.com/actions/setup-java/pull/1228
+* Fix failing GitHub Actions job for graalvm 24-ea by @brunoborges with @Copilot in https://github.com/actions/setup-java/pull/1227
+* Update setup-java for Microsoft's Build of OpenJDK: now pointing task to CDN that is always up-to-date by @jmjaffe37 in https://github.com/actions/setup-java/pull/1236
+* chore(deps-dev): bump globals from 17.8.0 to 17.9.0 by @dependabot[bot] in https://github.com/actions/setup-java/pull/1233
+* chore(deps-dev): bump @types/semver from 7.7.1 to 7.8.0 by @dependabot[bot] in https://github.com/actions/setup-java/pull/1229
+* chore(deps-dev): bump lint-staged from 17.2.0 to 17.3.0 by @dependabot[bot] in https://github.com/actions/setup-java/pull/1231
+* chore(deps-dev): bump @typescript-eslint/eslint-plugin from 8.65.0 to 8.67.0 by @dependabot[bot] in https://github.com/actions/setup-java/pull/1232
+* Test JDK 26 installation from SDKMAN by @brunoborges in https://github.com/actions/setup-java/pull/1238
+* Add support for multiple Maven servers by @brunoborges in https://github.com/actions/setup-java/pull/1239
+* Add Maven dependency-resolution repositories by @brunoborges in https://github.com/actions/setup-java/pull/1240
+* Add Red Hat Build of OpenJDK support by @brunoborges in https://github.com/actions/setup-java/pull/1241
+* Fix Oracle macOS E2E version check by @brunoborges in https://github.com/actions/setup-java/pull/1243
+* ci: constrain cache e2e job modes by @philip-gai in https://github.com/actions/setup-java/pull/1244
+* Expose contributing guide to GitHub by @brunoborges in https://github.com/actions/setup-java/pull/1245
+* Set default signature verification for supported distributions by @johnoliver in https://github.com/actions/setup-java/pull/1246
+* chore(deps): combine open Dependabot npm updates by @brunoborges in https://github.com/actions/setup-java/pull/1252
+* Prepare documentation for v6 release by @brunoborges in https://github.com/actions/setup-java/pull/1253
+
+## New Contributors
+* @jameswald made their first contribution in https://github.com/actions/setup-java/pull/1010
+* @asm0dey made their first contribution in https://github.com/actions/setup-java/pull/1112
+* @wetneb made their first contribution in https://github.com/actions/setup-java/pull/608
+* @philip-gai made their first contribution in https://github.com/actions/setup-java/pull/1128
+
+**Full Changelog**: https://github.com/actions/setup-java/compare/v5.7.0...v6.0.0
+=== actions/setup-java v5.0.0 2025-08-21T03:19:48Z
+## What's Changed
+
+### Breaking Changes
+* Upgrade to node 24 by @salmanmkc in https://github.com/actions/setup-java/pull/888
+
+Make sure your runner is updated to this version or newer to use this release. v2.327.1 [Release Notes](https://github.com/actions/runner/releases/tag/v2.327.1)
+
+### Dependency Upgrades
+* Upgrade Publish Immutable Action by @HarithaVattikuti in https://github.com/actions/setup-java/pull/798
+* Upgrade eslint-plugin-jest from 27.9.0 to 28.11.0 by @dependabot[bot] in https://github.com/actions/setup-java/pull/730
+* Upgrade undici from 5.28.5 to 5.29.0 by @dependabot[bot] in https://github.com/actions/setup-java/pull/833
+* Upgrade form-data to bring in fix for critical vulnerability by @gowridurgad in https://github.com/actions/setup-java/pull/887
+* Upgrade actions/checkout from 4 to 5 by @dependabot[bot] in https://github.com/actions/setup-java/pull/896
+
+### Bug Fixes
+* Prevent default installation of JetBrains pre-releases by @priyagupta108 in https://github.com/actions/setup-java/pull/859
+* Improve Error Handling for Setup-Java Action to Help Debug Intermittent Failures by @gowridurgad in https://github.com/actions/setup-java/pull/848
+
+## New Contributors
+* @gowridurgad made their first contribution in https://github.com/actions/setup-java/pull/848
+* @salmanmkc made their first contribution in https://github.com/actions/setup-java/pull/888
+
+**Full Changelog**: https://github.com/actions/setup-java/compare/v4...v5.0.0
+=== actions/setup-java v4.0.0 2023-11-29T14:29:16Z
+## What's Changed
+
+In the scope of this release, the version of the Node.js runtime was updated to 20. The majority of dependencies were updated to the latest versions. From now on, the code for the setup-java will run on Node.js 20 instead of Node.js 16.
+
+## Breaking changes
+
+* Update Node.js runtime to version 20 by @aparnajyothi-y in https://github.com/actions/setup-java/pull/558
+
+## Non-breaking changes
+
+* Adding support for microsoft openjdk 21.0.0 by @ralfstuckert in https://github.com/actions/setup-java/pull/546
+* Update @actions/cache dependency and documentation by @IvanZosimov in https://github.com/actions/setup-java/pull/549
+* Implementation of the cache-dependency-path option to control caching dependency by @itchyny in https://github.com/actions/setup-java/pull/499
+
+## New Contributors
+* @ralfstuckert made their first contribution in https://github.com/actions/setup-java/pull/546
+* @itchyny made their first contribution in https://github.com/actions/setup-java/pull/499
+
+**Full Changelog**: https://github.com/actions/setup-java/compare/v3...v4.0.0
+=== actions/setup-java v3.0.0 2022-02-24T13:22:59Z
+In scope of this release we changed version of the runtime Node.js for the setup-java action and updated package-lock.json file to  v2.
+### Breaking Changes
+With the update to Node 16 in [#290](https://github.com/actions/setup-java/pull/290), all scripts will now be run with Node 16 rather than Node 12.
+=== actions/setup-java v2.0.0 2021-04-05T10:17:38Z
+# The major release actions/setup-java@v2
+
+See more details in [README file](https://github.com/actions/setup-java/blob/main/README.md).
+
+This action provides the following functionality for GitHub Actions runners:
+- Downloading and setting up a requested version of Java. See [Usage](#Usage) for a list of supported distributions
+- Extracting and caching custom version of Java from a local file
+- Configuring runner for publishing using Apache Maven
+- Configuring runner for publishing using Gradle
+- Configuring runner for using GPG private key
+- Registering problem matchers for error output
+
+## V2 vs V1
+- V2 supports custom distributions and provides support for Zulu OpenJDK and Adopt OpenJDK out of the box. V1 supports only Zulu OpenJDK
+- V2 requires you to specify distribution along with the version. V1 defaults to Zulu OpenJDK, only version input is required. Follow [the migration guide](docs/switching-to-v2.md) to switch from V1 to V2
+
+## Usage
+Inputs `java-version` and `distribution` are mandatory. See [Supported distributions](../README.md#Supported-distributions) section for a list of available options.
+
+### Basic
+**Adopt OpenJDK**
+```yaml
+steps:
+- uses: actions/checkout@v2
+- uses: actions/setup-java@v2
+  with:
+    distribution: 'adopt' # See 'Supported distributions' for available options
+    java-version: '11'
+- run: java -cp java HelloWorldApp
+```
+
+**Zulu OpenJDK**
+```yaml
+steps:
+- uses: actions/checkout@v2
+- uses: actions/setup-java@v2
+  with:
+    distribution: 'zulu' # See 'Supported distributions' for available options
+    java-version: '11'
+- run: java -cp java HelloWorldApp
+```
+
+#### Supported version syntax
+The `java-version` input supports an exact version or a version range using [SemVer](https://semver.org/) notation:
+- major versions: `8`, `11`, `15`
+- more specific versions: `11.0`, `11.0.4`, `8.0.232`, `8.0.282+8`
+- early access (EA) versions: `15-ea`, `15.0.0-ea`, `15.0.0-ea.2`, `15.0.0+2-ea`
+
+#### Supported distributions
+Currently, the following distributions are supported:
+| Keyword | Distribution | Official site | License |
+|-|-|-|-|
+| `zulu` | Zulu OpenJDK | [Link](https://www.azul.com/downloads/zulu-community/?package=jdk) | [Link](https://www.azul.com/products/zulu-and-zulu-enterprise/zulu-terms-of-use/) |
+| `adopt` | Adopt OpenJDK | [Link](https://adoptopenjdk.net/) | [Link](https://adoptopenjdk.net/about.html)
+
+**NOTE:** The different distributors can provide discrepant list of available versions / supported configurations. Please refer to the official documentation to see the list of supported versions.
+=== actions/setup-node v7.0.0 2026-07-14T02:46:05Z
+## What's Changed
+
+### Enhancements:
+* Add cache-primary-key and cache-matched-key as outputs by @gowridurgad in https://github.com/actions/setup-node/pull/1577
+* Migrate to ESM and upgrade dependencies by @gowridurgad in https://github.com/actions/setup-node/pull/1574
+
+### Bug fixes:
+* Remove dummy NODE_AUTH_TOKEN export by @gowridurgad in https://github.com/actions/setup-node/pull/1558
+* Only use `mirrorToken` in `getManifest` if it's provided by @deiga in https://github.com/actions/setup-node/pull/1548
+
+### Documentation updates:
+* Add documentation for publishing to npm with Trusted Publisher (OIDC) by @chiranjib-swain in https://github.com/actions/setup-node/pull/1536
+* docs: Update restore-only cache documentation by @priya-kinthali in https://github.com/actions/setup-node/pull/1550
+* docs: Update caching recommendations to mitigate cache poisoning risks by @chiranjib-swain in https://github.com/actions/setup-node/pull/1567
+
+### Dependency update:
+* Upgrade @actions/cache to 5.1.0, log cache write denied by @jasongin in https://github.com/actions/setup-node/pull/1569
+
+## New Contributors
+* @chiranjib-swain made their first contribution in https://github.com/actions/setup-node/pull/1536
+* @deiga made their first contribution in https://github.com/actions/setup-node/pull/1548
+* @jasongin made their first contribution in https://github.com/actions/setup-node/pull/1569
+
+**Full Changelog**: https://github.com/actions/setup-node/compare/v6...v7.0.0
+=== actions/setup-node v6.0.0 2025-10-14T02:55:17Z
+## What's Changed
+
+**Breaking Changes**
+
+- Limit automatic caching to npm, update workflows and documentation by @priyagupta108 in https://github.com/actions/setup-node/pull/1374
+
+**Dependency Upgrades**
+
+- Upgrade ts-jest from 29.1.2 to 29.4.1 and document breaking changes in v5 by @dependabot[bot] in [#1336](https://github.com/actions/setup-node/pull/1336)
+- Upgrade prettier from 2.8.8 to 3.6.2 by @dependabot[bot] in [#1334](https://github.com/actions/setup-node/pull/1334)
+- Upgrade actions/publish-action from 0.3.0 to 0.4.0 by @dependabot[bot] in [#1362](https://github.com/actions/setup-node/pull/1362)
+
+
+**Full Changelog**: https://github.com/actions/setup-node/compare/v5...v6.0.0
+=== actions/setup-node v5.0.0 2025-09-04T02:52:29Z
+## What's Changed
+
+### Breaking Changes
+* Enhance caching in setup-node with automatic package manager detection by @priya-kinthali in https://github.com/actions/setup-node/pull/1348
+
+This update, introduces automatic caching when a valid `packageManager` field is present in your `package.json`. This aims to improve workflow performance and make dependency management more seamless. 
+To disable this automatic caching, set `package-manager-cache: false`
+```yaml
+steps:
+- uses: actions/checkout@v5
+- uses: actions/setup-node@v5
+  with:
+    package-manager-cache: false
+```
+* Upgrade action to use node24 by @salmanmkc in https://github.com/actions/setup-node/pull/1325
+
+Make sure your runner is on version v2.327.1 or later to ensure compatibility with this release. [See Release Notes](https://github.com/actions/runner/releases/tag/v2.327.1)
+
+
+### Dependency Upgrades
+* Upgrade @octokit/request-error and @actions/github by @dependabot[bot] in https://github.com/actions/setup-node/pull/1227
+* Upgrade uuid from 9.0.1 to 11.1.0 by @dependabot[bot] in https://github.com/actions/setup-node/pull/1273
+* Upgrade undici from 5.28.5 to 5.29.0 by @dependabot[bot] in https://github.com/actions/setup-node/pull/1295
+* Upgrade form-data to bring in fix for critical vulnerability by @gowridurgad in https://github.com/actions/setup-node/pull/1332
+* Upgrade actions/checkout from 4 to 5 by @dependabot[bot] in https://github.com/actions/setup-node/pull/1345
+
+## New Contributors
+* @priya-kinthali made their first contribution in https://github.com/actions/setup-node/pull/1348
+* @salmanmkc made their first contribution in https://github.com/actions/setup-node/pull/1325
+
+**Full Changelog**: https://github.com/actions/setup-node/compare/v4...v5.0.0
+=== actions/setup-node v4.0.0 2023-10-23T14:55:24Z
+## What's Changed
+In scope of this release we changed version of node runtime for action from node16 to node20 and updated dependencies in https://github.com/actions/setup-node/pull/866
+
+Besides, release contains such changes as:
+* Upgrade actions/checkout to v4 by @gmembre-zenika in https://github.com/actions/setup-node/pull/868
+* Update actions/checkout for documentation and yaml by @dmitry-shibanov in https://github.com/actions/setup-node/pull/876
+
+## New Contributors
+* @gmembre-zenika made their first contribution in https://github.com/actions/setup-node/pull/868
+
+**Full Changelog**: https://github.com/actions/setup-node/compare/v3...v4.0.0
+=== actions/setup-node v3.0.0 2022-02-24T13:45:59Z
+In scope of this release we changed version of the runtime Node.js for the setup-node action and updated package-lock.json file to  v2. 
+### Breaking Changes
+ - With the update to Node 16 in https://github.com/actions/setup-node/pull/414, all scripts will now be run with Node 16 rather than Node 12. 
+ - We removed deprecated `version` input (https://github.com/actions/setup-node/pull/424). Please use `node-version` input instead.
+=== actions/setup-node v2.0.0 2020-05-19T13:39:28Z
+This is a beta release.
+
+- Downloads LTS versions from `node-versions` releases for reliability.  Falls back to nodejs.org dist on misses or failures 
+- Full semver spec support
+- Support for upcoming GHES
+=== actions/upload-artifact v7.0.0 2026-02-26T18:21:17Z
+## v7 What's new
+
+### Direct Uploads
+
+Adds support for uploading single files directly (unzipped). Callers can set the new `archive` parameter to `false` to skip zipping the file during upload. Right now, we only support single files. The action will fail if the glob passed resolves to multiple files. The `name` parameter is also ignored with this setting. Instead, the name of the artifact will be the name of the uploaded file.
+
+### ESM
+
+To support new versions of the `@actions/*` packages, we've upgraded the package to ESM.
+
+## What's Changed
+* Add proxy integration test by @Link- in https://github.com/actions/upload-artifact/pull/754
+* Upgrade the module to ESM and bump dependencies by @danwkennedy in https://github.com/actions/upload-artifact/pull/762
+* Support direct file uploads by @danwkennedy in https://github.com/actions/upload-artifact/pull/764
+
+## New Contributors
+* @Link- made their first contribution in https://github.com/actions/upload-artifact/pull/754
+
+**Full Changelog**: https://github.com/actions/upload-artifact/compare/v6...v7.0.0
+=== actions/upload-artifact v6.0.0 2025-12-12T18:51:31Z
+## v6 - What's new
+
+> [!IMPORTANT]
+> actions/upload-artifact@v6 now runs on Node.js 24 (`runs.using: node24`) and requires a minimum Actions Runner version of 2.327.1. If you are using self-hosted runners, ensure they are updated before upgrading.
+### Node.js 24
+
+This release updates the runtime to Node.js 24. v5 had preliminary support for Node.js 24, however this action was by default still running on Node.js 20. Now this action by default will run on Node.js 24.
+
+## What's Changed
+* Upload Artifact Node 24 support by @salmanmkc in https://github.com/actions/upload-artifact/pull/719
+* fix: update @actions/artifact for Node.js 24 punycode deprecation by @salmanmkc in https://github.com/actions/upload-artifact/pull/744
+* prepare release v6.0.0 for Node.js 24 support by @salmanmkc in https://github.com/actions/upload-artifact/pull/745
+
+
+**Full Changelog**: https://github.com/actions/upload-artifact/compare/v5.0.0...v6.0.0
+=== actions/upload-artifact v5.0.0 2025-10-24T18:19:29Z
+## What's Changed
+
+**BREAKING CHANGE:** this update supports Node `v24.x`. This is not a breaking change per-se but we're treating it as such.
+
+* Update README.md by @GhadimiR in https://github.com/actions/upload-artifact/pull/681
+* Update README.md by @nebuk89 in https://github.com/actions/upload-artifact/pull/712
+* Readme: spell out the first use of GHES by @danwkennedy in https://github.com/actions/upload-artifact/pull/727
+* Update GHES guidance to include reference to Node 20 version by @patrikpolyak in https://github.com/actions/upload-artifact/pull/725
+* Bump `@actions/artifact` to `v4.0.0`
+* Prepare `v5.0.0` by @danwkennedy in https://github.com/actions/upload-artifact/pull/734
+
+## New Contributors
+* @GhadimiR made their first contribution in https://github.com/actions/upload-artifact/pull/681
+* @nebuk89 made their first contribution in https://github.com/actions/upload-artifact/pull/712
+* @danwkennedy made their first contribution in https://github.com/actions/upload-artifact/pull/727
+* @patrikpolyak made their first contribution in https://github.com/actions/upload-artifact/pull/725
+
+**Full Changelog**: https://github.com/actions/upload-artifact/compare/v4...v5.0.0
+=== actions/upload-artifact v4.0.0 2023-12-14T16:38:02Z
+## What's Changed
+
+The release of upload-artifact@v4 and download-artifact@v4 are major changes to the backend architecture of Artifacts. They have numerous performance and behavioral improvements.
+
+ℹ️ However, this is a major update that includes breaking changes. Artifacts created with versions v3 and below are not compatible with the v4 actions. Uploads and downloads _must_ use the same major actions versions. There are also key differences from previous versions that may require updates to your workflows.
+
+For more information, please see:
+1. The [changelog](https://github.blog/changelog/2023-12-14-github-actions-artifacts-v4-is-now-generally-available/) post.
+2. The [README](https://github.com/actions/upload-artifact/blob/main/README.md).
+3. The [migration documentation](https://github.com/actions/upload-artifact/blob/main/docs/MIGRATION.md).
+4. As well as the underlying npm package, [@actions/artifact](https://github.com/actions/toolkit/tree/main/packages/artifact) documentation.
+
+## New Contributors
+* @vmjoseph made their first contribution in https://github.com/actions/upload-artifact/pull/464
+
+**Full Changelog**: https://github.com/actions/upload-artifact/compare/v3...v4.0.0
+=== actions/upload-artifact v3.0.0 2022-03-03T17:56:46Z
+## What's Changed
+- Update default runtime to node16 (#293)
+- Update package-lock.json file version to 2 (#302)
+
+### Breaking Changes
+With the update to Node 16, all scripts will now be run with Node 16 rather than Node 12.
+=== actions/upload-artifact v1.0.0 2019-08-01T13:04:52Z
+

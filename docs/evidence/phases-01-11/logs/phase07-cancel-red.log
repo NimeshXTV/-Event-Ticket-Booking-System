@@ -1,0 +1,816 @@
+[INFO] Scanning for projects...
+[INFO] Loaded 24837 auto-discovered prefixes for remote repository central (prefixes-central.txt)
+[INFO] 
+[INFO] ---------------------< com.ticketbooking:backend >----------------------
+[INFO] Building  0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] Loaded 24837 auto-discovered prefixes for remote repository maven-central (prefixes-maven-central.txt)
+[WARNING] Could not transfer metadata /.meta/prefixes.txt from/to flyway-community-db-support (https://maven.pkg.github.com/flyway/flyway-community-db-support): HTTP Status: 401
+[INFO] 
+[INFO] --- jacoco:0.8.11:prepare-agent (default) @ backend ---
+[INFO] argLine set to -javaagent:/home/nimesh/.m2/repository/org/jacoco/org.jacoco.agent/0.8.11/org.jacoco.agent-0.8.11-runtime.jar=destfile=/home/nimesh/IncubyteAssessment/Event-Ticket-Booking-System/backend/target/jacoco.exec
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ backend ---
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] Copying 6 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.14.1:compile (default-compile) @ backend ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ backend ---
+[INFO] Copying 1 resource from src/test/resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.14.1:testCompile (default-testCompile) @ backend ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 15 source files with javac [debug parameters release 21] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ backend ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.ticketbooking.BookingHistoryCancellationAcceptanceTest
+14:43:26.558 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.ticketbooking.BackendApplication for test class com.ticketbooking.BookingHistoryCancellationAcceptanceTest
+14:43:26.664 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.ticketbooking.BackendApplication for test class com.ticketbooking.BookingHistoryCancellationAcceptanceTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::               (v4.0.10)
+
+2026-12-11T14:43:27.080+05:30  INFO 2139640 --- [           main] BookingHistoryCancellationAcceptanceTest : Starting BookingHistoryCancellationAcceptanceTest using Java 21.0.6 with PID 2139640 (started by nimesh in /home/nimesh/IncubyteAssessment/Event-Ticket-Booking-System/backend)
+2026-12-11T14:43:27.081+05:30  INFO 2139640 --- [           main] BookingHistoryCancellationAcceptanceTest : No active profile set, falling back to 1 default profile: "default"
+2026-12-11T14:43:28.029+05:30  INFO 2139640 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Multiple Spring Data modules found, entering strict repository configuration mode
+2026-12-11T14:43:28.031+05:30  INFO 2139640 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-11T14:43:28.163+05:30  INFO 2139640 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 123 ms. Found 3 JPA repository interfaces.
+2026-12-11T14:43:28.231+05:30  INFO 2139640 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Multiple Spring Data modules found, entering strict repository configuration mode
+2026-12-11T14:43:28.232+05:30  INFO 2139640 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data Redis repositories in DEFAULT mode.
+2026-12-11T14:43:28.252+05:30  INFO 2139640 --- [           main] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.ticketbooking.auth.UserRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-12-11T14:43:28.253+05:30  INFO 2139640 --- [           main] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.ticketbooking.booking.BookingRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-12-11T14:43:28.253+05:30  INFO 2139640 --- [           main] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.ticketbooking.event.EventRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-12-11T14:43:28.253+05:30  INFO 2139640 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 5 ms. Found 0 Redis repository interfaces.
+2026-12-11T14:43:28.801+05:30  INFO 2139640 --- [           main] org.testcontainers.images.PullPolicy     : Image pull policy will be performed by: DefaultPullPolicy()
+2026-12-11T14:43:28.803+05:30  INFO 2139640 --- [           main] o.t.utility.ImageNameSubstitutor         : Image name substitution will be performed by: DefaultImageNameSubstitutor (composite of 'ConfigurationFileImageNameSubstitutor' and 'PrefixingImageNameSubstitutor')
+2026-12-11T14:43:28.829+05:30  INFO 2139640 --- [           main] org.testcontainers.DockerClientFactory   : Testcontainers version: 2.0.5
+2026-12-11T14:43:29.186+05:30  INFO 2139640 --- [           main] o.t.d.DockerClientProviderStrategy       : Loaded org.testcontainers.dockerclient.UnixSocketClientProviderStrategy from ~/.testcontainers.properties, will try it first
+2026-12-11T14:43:29.680+05:30  INFO 2139640 --- [           main] o.t.d.DockerClientProviderStrategy       : Found Docker environment with local Unix socket (unix:///var/run/docker.sock)
+2026-12-11T14:43:29.681+05:30  INFO 2139640 --- [           main] org.testcontainers.DockerClientFactory   : Docker host IP address is localhost
+2026-12-11T14:43:29.693+05:30  INFO 2139640 --- [           main] org.testcontainers.DockerClientFactory   : Connected to docker: 
+  Server Version: 29.1.3
+  API Version: 1.52
+  Operating System: Linux Mint 22.1
+  Total Memory: 7608 MB
+2026-12-11T14:43:29.821+05:30  INFO 2139640 --- [           main] tc.testcontainers/ryuk:0.14.0            : Creating container for image: testcontainers/ryuk:0.14.0
+2026-12-11T14:43:29.826+05:30  INFO 2139640 --- [           main] o.t.utility.RegistryAuthLocator          : Failure when attempting to lookup auth config. Please ignore if you don't have images in an authenticated registry. Details: (dockerImageName: testcontainers/ryuk:0.14.0, configFile: /home/nimesh/.docker/config.json, configEnv: DOCKER_AUTH_CONFIG). Falling back to docker-java default behaviour. Exception message: Status 404: No config supplied. Checked in order: /home/nimesh/.docker/config.json (file not found), DOCKER_AUTH_CONFIG (not set)
+2026-12-11T14:43:29.925+05:30  INFO 2139640 --- [           main] tc.testcontainers/ryuk:0.14.0            : Container testcontainers/ryuk:0.14.0 is starting: 75a3fa12e025661efc902a4122a23659f166a91755b5deead6c17f83356b0e90
+2026-12-11T14:43:30.194+05:30  INFO 2139640 --- [           main] tc.testcontainers/ryuk:0.14.0            : Container testcontainers/ryuk:0.14.0 started in PT0.373410341S
+2026-12-11T14:43:30.199+05:30  INFO 2139640 --- [           main] o.t.utility.RyukResourceReaper           : Ryuk started - will monitor and terminate Testcontainers containers on JVM exit
+2026-12-11T14:43:30.199+05:30  INFO 2139640 --- [           main] org.testcontainers.DockerClientFactory   : Checking the system...
+2026-12-11T14:43:30.199+05:30  INFO 2139640 --- [           main] org.testcontainers.DockerClientFactory   : ✔︎ Docker server version should be at least 1.6.0
+2026-12-11T14:43:30.200+05:30  INFO 2139640 --- [           main] tc.redis:7-alpine                        : Creating container for image: redis:7-alpine
+2026-12-11T14:43:30.245+05:30  INFO 2139640 --- [           main] tc.redis:7-alpine                        : Container redis:7-alpine is starting: 36480ea56286bf1df24e4a9ca3d9c5fb8f6403994604a7fcbe94cca06ba67d63
+2026-12-11T14:43:30.425+05:30  INFO 2139640 --- [           main] tc.redis:7-alpine                        : Container redis:7-alpine started in PT0.225499733S
+2026-12-11T14:43:30.426+05:30  INFO 2139640 --- [           main] tc.postgres:17-alpine                    : Creating container for image: postgres:17-alpine
+2026-12-11T14:43:30.463+05:30  INFO 2139640 --- [           main] tc.postgres:17-alpine                    : Container postgres:17-alpine is starting: c845aa935219b8611727c0d6a29d1c25a6a21cc8bb44d3fdc0f993e705b69ffa
+2026-12-11T14:43:31.372+05:30  INFO 2139640 --- [           main] tc.postgres:17-alpine                    : Container postgres:17-alpine started in PT0.94608482S
+2026-12-11T14:43:31.373+05:30  INFO 2139640 --- [           main] tc.postgres:17-alpine                    : Container is started (JDBC URL: jdbc:postgresql://localhost:33055/test?loggerLevel=OFF)
+2026-12-11T14:43:31.743+05:30  INFO 2139640 --- [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://localhost:33055/test?loggerLevel=OFF (PostgreSQL 17.12)
+2026-12-11T14:43:31.791+05:30  INFO 2139640 --- [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table "public"."flyway_schema_history" does not exist yet
+2026-12-11T14:43:31.796+05:30  INFO 2139640 --- [           main] o.f.core.internal.command.DbValidate     : Successfully validated 6 migrations (execution time 00:00.020s)
+2026-12-11T14:43:31.812+05:30  INFO 2139640 --- [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "public"."flyway_schema_history" ...
+2026-12-11T14:43:31.862+05:30  INFO 2139640 --- [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "public": << Empty Schema >>
+2026-12-11T14:43:31.870+05:30  INFO 2139640 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "1 - create users"
+2026-12-11T14:43:31.894+05:30  INFO 2139640 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "2 - unique normalized user email"
+2026-12-11T14:43:31.907+05:30  INFO 2139640 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "3 - create events"
+2026-12-11T14:43:31.923+05:30  INFO 2139640 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "4 - index upcoming events"
+2026-12-11T14:43:31.937+05:30  INFO 2139640 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "5 - create bookings and notification outbox"
+2026-12-11T14:43:31.959+05:30  INFO 2139640 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "6 - create booking idempotency"
+2026-12-11T14:43:31.980+05:30  INFO 2139640 --- [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 6 migrations to schema "public", now at version v6 (execution time 00:00.050s)
+2026-12-11T14:43:32.125+05:30  INFO 2139640 --- [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-11T14:43:32.182+05:30  INFO 2139640 --- [           main] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.2.25.Final
+2026-12-11T14:43:32.664+05:30  INFO 2139640 --- [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-11T14:43:32.696+05:30  INFO 2139640 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-11T14:43:32.718+05:30  INFO 2139640 --- [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@1f43dd07
+2026-12-11T14:43:32.719+05:30  INFO 2139640 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-11T14:43:32.816+05:30  INFO 2139640 --- [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:postgresql://localhost:33055/test?loggerLevel=OFF]
+	Database driver: PostgreSQL JDBC Driver
+	Database dialect: PostgreSQLDialect
+	Database version: 17.12
+	Default catalog/schema: test/public
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-11T14:43:34.306+05:30  INFO 2139640 --- [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-11T14:43:34.353+05:30  INFO 2139640 --- [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-11T14:43:34.468+05:30  INFO 2139640 --- [           main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-11T14:43:36.817+05:30  INFO 2139640 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-11T14:43:36.818+05:30  INFO 2139640 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-11T14:43:36.843+05:30  INFO 2139640 --- [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint beneath base path '/actuator'
+2026-12-11T14:43:36.849+05:30  INFO 2139640 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 30 ms
+2026-12-11T14:43:36.961+05:30  INFO 2139640 --- [           main] BookingHistoryCancellationAcceptanceTest : Started BookingHistoryCancellationAcceptanceTest in 10.211 seconds (process running for 11.65)
+2026-12-11T14:43:37.000+05:30  WARN 2139640 --- [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+2026-12-11T14:43:37.000+05:30  WARN 2139640 --- [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+Java HotSpot(TM) 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+WARNING: A Java agent has been loaded dynamically (/home/nimesh/.m2/repository/net/bytebuddy/byte-buddy-agent/1.17.8/byte-buddy-agent-1.17.8.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /api/events/1/book
+       Parameters = {}
+          Headers = [Content-Type:"application/json;charset=UTF-8", Authorization:"Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxIiwicm9sZSI6IlVTRVIiLCJleHAiOjE3OTY5ODA3MTcsImlhdCI6MTc5Njk4MDQxN30.ALRIVG3y5euP9eDSADTyFRInc6JxLRCx9dOSsve0I1Y", Content-Length:"13"]
+             Body = {"tickets":1}
+    Session Attrs = {}
+
+Handler:
+             Type = com.ticketbooking.booking.BookingController
+           Method = com.ticketbooking.booking.BookingController#book(long, BookingRequest, String, Jwt)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 201
+    Error message = null
+          Headers = [Content-Type:"application/json", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY"]
+     Content type = application/json
+             Body = {"id":1,"userId":1,"eventId":1,"tickets":1,"unitPrice":10.00,"totalPrice":10.00,"currency":"INR","status":"CONFIRMED","bookedAt":"2026-12-11T09:13:37.286770626Z","cancelledAt":null}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /api/bookings/1/cancel
+       Parameters = {}
+          Headers = [Authorization:"Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxIiwicm9sZSI6IlVTRVIiLCJleHAiOjE3OTY5ODA3MTcsImlhdCI6MTc5Njk4MDQxN30.ALRIVG3y5euP9eDSADTyFRInc6JxLRCx9dOSsve0I1Y"]
+             Body = null
+    Session Attrs = {}
+
+Handler:
+             Type = org.springframework.web.servlet.resource.ResourceHttpRequestHandler
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = org.springframework.web.servlet.resource.NoResourceFoundException
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 404
+    Error message = null
+          Headers = [Content-Type:"application/problem+json", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY"]
+     Content type = application/problem+json
+             Body = {"detail":"No static resource api/bookings/1/cancel.","instance":"/api/bookings/1/cancel","status":404,"title":"Not Found"}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /api/events/2/book
+       Parameters = {}
+          Headers = [Content-Type:"application/json;charset=UTF-8", Authorization:"Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIyIiwicm9sZSI6IlVTRVIiLCJleHAiOjE3OTY5ODA3MTcsImlhdCI6MTc5Njk4MDQxN30.m7c_gvQW6JfRWa_ScItLlYl35RsPdpP6T9aGJqun3Fs", Content-Length:"13"]
+             Body = {"tickets":1}
+    Session Attrs = {}
+
+Handler:
+             Type = com.ticketbooking.booking.BookingController
+           Method = com.ticketbooking.booking.BookingController#book(long, BookingRequest, String, Jwt)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 201
+    Error message = null
+          Headers = [Content-Type:"application/json", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY"]
+     Content type = application/json
+             Body = {"id":2,"userId":2,"eventId":2,"tickets":1,"unitPrice":10.00,"totalPrice":10.00,"currency":"INR","status":"CONFIRMED","bookedAt":"2026-12-11T09:13:37.730779683Z","cancelledAt":null}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /api/bookings/2/cancel
+       Parameters = {}
+          Headers = [Authorization:"Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIyIiwicm9sZSI6IlVTRVIiLCJleHAiOjE3OTY5ODA3MTcsImlhdCI6MTc5Njk4MDQxN30.m7c_gvQW6JfRWa_ScItLlYl35RsPdpP6T9aGJqun3Fs"]
+             Body = null
+    Session Attrs = {}
+
+Handler:
+             Type = org.springframework.web.servlet.resource.ResourceHttpRequestHandler
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = org.springframework.web.servlet.resource.NoResourceFoundException
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 404
+    Error message = null
+          Headers = [Content-Type:"application/problem+json", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY"]
+     Content type = application/problem+json
+             Body = {"detail":"No static resource api/bookings/2/cancel.","instance":"/api/bookings/2/cancel","status":404,"title":"Not Found"}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /api/events/3/book
+       Parameters = {}
+          Headers = [Content-Type:"application/json;charset=UTF-8", Authorization:"Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIzIiwicm9sZSI6IlVTRVIiLCJleHAiOjE3OTY5ODA3MTcsImlhdCI6MTc5Njk4MDQxN30.RQkeHCRNQWNAT43-s2PP290YZ90q6cb7PjSeZUJLCnQ", Content-Length:"13"]
+             Body = {"tickets":1}
+    Session Attrs = {}
+
+Handler:
+             Type = com.ticketbooking.booking.BookingController
+           Method = com.ticketbooking.booking.BookingController#book(long, BookingRequest, String, Jwt)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 201
+    Error message = null
+          Headers = [Content-Type:"application/json", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY"]
+     Content type = application/json
+             Body = {"id":3,"userId":3,"eventId":3,"tickets":1,"unitPrice":10.00,"totalPrice":10.00,"currency":"INR","status":"CONFIRMED","bookedAt":"2026-12-11T09:13:37.763456080Z","cancelledAt":null}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /api/bookings/3/cancel
+       Parameters = {}
+          Headers = []
+             Body = null
+    Session Attrs = {}
+
+Handler:
+             Type = null
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 401
+    Error message = null
+          Headers = [WWW-Authenticate:"Bearer resource_metadata="http://localhost/.well-known/oauth-protected-resource"", Content-Type:"application/problem+json", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY"]
+     Content type = application/problem+json
+             Body = {"detail":"Authentication required","instance":"/api/bookings/3/cancel","status":401,"title":"Unauthorized"}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /api/bookings/3/cancel
+       Parameters = {}
+          Headers = [Authorization:"Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiI0Iiwicm9sZSI6IlVTRVIiLCJleHAiOjE3OTY5ODA3MTcsImlhdCI6MTc5Njk4MDQxN30.q6Iz56889bH0YvMksXMAHl9EXj3NUapVKg-79CPM49k"]
+             Body = null
+    Session Attrs = {}
+
+Handler:
+             Type = org.springframework.web.servlet.resource.ResourceHttpRequestHandler
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = org.springframework.web.servlet.resource.NoResourceFoundException
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 404
+    Error message = null
+          Headers = [Content-Type:"application/problem+json", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY"]
+     Content type = application/problem+json
+             Body = {"detail":"No static resource api/bookings/3/cancel.","instance":"/api/bookings/3/cancel","status":404,"title":"Not Found"}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /api/events/14/book
+       Parameters = {}
+          Headers = [Content-Type:"application/json;charset=UTF-8", Authorization:"Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiI5Iiwicm9sZSI6IlVTRVIiLCJleHAiOjE3OTY5ODA3MTcsImlhdCI6MTc5Njk4MDQxN30.22VE0chsvgTEoA0Mu8ph6XpmM6cRtWYL9cuGf_751TI", Content-Length:"13"]
+             Body = {"tickets":2}
+    Session Attrs = {}
+
+Handler:
+             Type = com.ticketbooking.booking.BookingController
+           Method = com.ticketbooking.booking.BookingController#book(long, BookingRequest, String, Jwt)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 201
+    Error message = null
+          Headers = [Content-Type:"application/json", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY"]
+     Content type = application/json
+             Body = {"id":16,"userId":9,"eventId":14,"tickets":2,"unitPrice":10.00,"totalPrice":20.00,"currency":"INR","status":"CONFIRMED","bookedAt":"2026-12-11T09:13:37.954194149Z","cancelledAt":null}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /api/events/15/book
+       Parameters = {}
+          Headers = [Content-Type:"application/json;charset=UTF-8", Authorization:"Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMCIsInJvbGUiOiJVU0VSIiwiZXhwIjoxNzk2OTgwNzE3LCJpYXQiOjE3OTY5ODA0MTd9.hc3E-wK3HrZZfOr3mbNHci7bLf9EFx4QZ90S2bmSbCQ", Content-Length:"13"]
+             Body = {"tickets":1}
+    Session Attrs = {}
+
+Handler:
+             Type = com.ticketbooking.booking.BookingController
+           Method = com.ticketbooking.booking.BookingController#book(long, BookingRequest, String, Jwt)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 201
+    Error message = null
+          Headers = [Content-Type:"application/json", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY"]
+     Content type = application/json
+             Body = {"id":17,"userId":10,"eventId":15,"tickets":1,"unitPrice":10.00,"totalPrice":10.00,"currency":"INR","status":"CONFIRMED","bookedAt":"2026-12-11T09:13:37.995837626Z","cancelledAt":null}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /api/events/16/book
+       Parameters = {}
+          Headers = [Content-Type:"application/json;charset=UTF-8", Authorization:"Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMiIsInJvbGUiOiJVU0VSIiwiZXhwIjoxNzk2OTgwNzE4LCJpYXQiOjE3OTY5ODA0MTh9.PKBQRXYF8P7wqhMPaWgd1dyaXnWJRnLyYAasLStztR0", Idempotency-Key:"cancel-replay", Content-Length:"13"]
+             Body = {"tickets":1}
+    Session Attrs = {}
+
+Handler:
+             Type = com.ticketbooking.booking.BookingController
+           Method = com.ticketbooking.booking.BookingController#book(long, BookingRequest, String, Jwt)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 201
+    Error message = null
+          Headers = [Content-Type:"application/json", Content-Length:"184", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY"]
+     Content type = application/json
+             Body = {"id":18,"userId":12,"eventId":16,"tickets":1,"unitPrice":10.00,"totalPrice":10.00,"currency":"INR","status":"CONFIRMED","bookedAt":"2026-12-11T09:13:38.033041041Z","cancelledAt":null}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /api/bookings/18/cancel
+       Parameters = {}
+          Headers = [Authorization:"Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMiIsInJvbGUiOiJVU0VSIiwiZXhwIjoxNzk2OTgwNzE4LCJpYXQiOjE3OTY5ODA0MTh9.PKBQRXYF8P7wqhMPaWgd1dyaXnWJRnLyYAasLStztR0"]
+             Body = null
+    Session Attrs = {}
+
+Handler:
+             Type = org.springframework.web.servlet.resource.ResourceHttpRequestHandler
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = org.springframework.web.servlet.resource.NoResourceFoundException
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 404
+    Error message = null
+          Headers = [Content-Type:"application/problem+json", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY"]
+     Content type = application/problem+json
+             Body = {"detail":"No static resource api/bookings/18/cancel.","instance":"/api/bookings/18/cancel","status":404,"title":"Not Found"}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /api/events/17/book
+       Parameters = {}
+          Headers = [Content-Type:"application/json;charset=UTF-8", Authorization:"Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMyIsInJvbGUiOiJVU0VSIiwiZXhwIjoxNzk2OTgwNzE4LCJpYXQiOjE3OTY5ODA0MTh9.XhR5lDD13bBPiwvPytLexDTeTu2PlM7X3czk7MCdj4w", Content-Length:"13"]
+             Body = {"tickets":1}
+    Session Attrs = {}
+
+Handler:
+             Type = com.ticketbooking.booking.BookingController
+           Method = com.ticketbooking.booking.BookingController#book(long, BookingRequest, String, Jwt)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 201
+    Error message = null
+          Headers = [Content-Type:"application/json", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY"]
+     Content type = application/json
+             Body = {"id":19,"userId":13,"eventId":17,"tickets":1,"unitPrice":10.00,"totalPrice":10.00,"currency":"INR","status":"CONFIRMED","bookedAt":"2026-12-11T09:13:38.075770532Z","cancelledAt":null}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /api/events/18/book
+       Parameters = {}
+          Headers = [Content-Type:"application/json;charset=UTF-8", Authorization:"Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxNSIsInJvbGUiOiJVU0VSIiwiZXhwIjoxNzk2OTgwNzE4LCJpYXQiOjE3OTY5ODA0MTh9.jNGAm4D6wbsEDISyemn2kuAZpUQYgvxJWgXa49lIsww", Content-Length:"13"]
+             Body = {"tickets":1}
+    Session Attrs = {}
+
+Handler:
+             Type = com.ticketbooking.booking.BookingController
+           Method = com.ticketbooking.booking.BookingController#book(long, BookingRequest, String, Jwt)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 201
+    Error message = null
+          Headers = [Content-Type:"application/json", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY"]
+     Content type = application/json
+             Body = {"id":20,"userId":15,"eventId":18,"tickets":1,"unitPrice":10.00,"totalPrice":10.00,"currency":"INR","status":"CONFIRMED","bookedAt":"2026-12-11T09:13:38.151333203Z","cancelledAt":null}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /api/events/19/book
+       Parameters = {}
+          Headers = [Content-Type:"application/json;charset=UTF-8", Authorization:"Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxNyIsInJvbGUiOiJVU0VSIiwiZXhwIjoxNzk2OTgwNzE4LCJpYXQiOjE3OTY5ODA0MTh9.El1-j7fOR0eg0IcHn50O_0y9R7BGijAmQ_SBg2aC7GY", Content-Length:"13"]
+             Body = {"tickets":2}
+    Session Attrs = {}
+
+Handler:
+             Type = com.ticketbooking.booking.BookingController
+           Method = com.ticketbooking.booking.BookingController#book(long, BookingRequest, String, Jwt)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 201
+    Error message = null
+          Headers = [Content-Type:"application/json", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY"]
+     Content type = application/json
+             Body = {"id":21,"userId":17,"eventId":19,"tickets":2,"unitPrice":10.00,"totalPrice":20.00,"currency":"INR","status":"CONFIRMED","bookedAt":"2026-12-11T09:13:38.192060339Z","cancelledAt":null}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /api/bookings/21/cancel
+       Parameters = {}
+          Headers = [Authorization:"Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxNyIsInJvbGUiOiJVU0VSIiwiZXhwIjoxNzk2OTgwNzE4LCJpYXQiOjE3OTY5ODA0MTh9.El1-j7fOR0eg0IcHn50O_0y9R7BGijAmQ_SBg2aC7GY"]
+             Body = null
+    Session Attrs = {}
+
+Handler:
+             Type = org.springframework.web.servlet.resource.ResourceHttpRequestHandler
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = org.springframework.web.servlet.resource.NoResourceFoundException
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 404
+    Error message = null
+          Headers = [Content-Type:"application/problem+json", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY"]
+     Content type = application/problem+json
+             Body = {"detail":"No static resource api/bookings/21/cancel.","instance":"/api/bookings/21/cancel","status":404,"title":"Not Found"}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+[ERROR] Tests run: 12, Failures: 9, Errors: 0, Skipped: 0, Time elapsed: 12.17 s <<< FAILURE! -- in com.ticketbooking.BookingHistoryCancellationAcceptanceTest
+[ERROR] com.ticketbooking.BookingHistoryCancellationAcceptanceTest.cancellationAtOrAfterStartIsRejectedWithoutMutation -- Time elapsed: 0.718 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: 
+
+expected: 409
+ but was: 404
+	at com.ticketbooking.BookingHistoryCancellationAcceptanceTest.cancellationAtOrAfterStartIsRejectedWithoutMutation(BookingHistoryCancellationAcceptanceTest.java:198)
+
+[ERROR] com.ticketbooking.BookingHistoryCancellationAcceptanceTest.cancellationOutboxFailureRollsBackInventoryAndBookingState -- Time elapsed: 0.032 s <<< FAILURE!
+java.lang.AssertionError: 
+
+Expecting code to raise a throwable.
+	at com.ticketbooking.BookingHistoryCancellationAcceptanceTest.cancellationOutboxFailureRollsBackInventoryAndBookingState(BookingHistoryCancellationAcceptanceTest.java:308)
+
+[ERROR] com.ticketbooking.BookingHistoryCancellationAcceptanceTest.cancellationRequiresOwnerAndRejectsMissingOrAlreadyCancelledBooking -- Time elapsed: 0.063 s <<< FAILURE!
+java.lang.AssertionError: Status expected:<403> but was:<404>
+	at org.springframework.test.util.AssertionErrors.fail(AssertionErrors.java:62)
+	at org.springframework.test.util.AssertionErrors.assertEquals(AssertionErrors.java:129)
+	at org.springframework.test.web.servlet.result.StatusResultMatchers.lambda$matcher$0(StatusResultMatchers.java:600)
+	at org.springframework.test.web.servlet.MockMvc$1.andExpect(MockMvc.java:212)
+	at com.ticketbooking.BookingHistoryCancellationAcceptanceTest.cancellationRequiresOwnerAndRejectsMissingOrAlreadyCancelledBooking(BookingHistoryCancellationAcceptanceTest.java:171)
+
+[ERROR] com.ticketbooking.BookingHistoryCancellationAcceptanceTest.concurrentCancellationRestoresSeatsAndCreatesOutboxExactlyOnce -- Time elapsed: 0.041 s <<< FAILURE!
+java.lang.AssertionError: 
+
+Expecting actual:
+  [404, 404]
+to contain exactly in any order:
+  [200, 409]
+elements not found:
+  [200, 409]
+and elements not expected:
+  [404, 404]
+
+	at com.ticketbooking.BookingHistoryCancellationAcceptanceTest.concurrentCancellationRestoresSeatsAndCreatesOutboxExactlyOnce(BookingHistoryCancellationAcceptanceTest.java:216)
+
+[ERROR] com.ticketbooking.BookingHistoryCancellationAcceptanceTest.cancellationRacingWithBookingPreservesInventoryAndOutboxCounts -- Time elapsed: 0.034 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: 
+
+expected: 200
+ but was: 404
+	at com.ticketbooking.BookingHistoryCancellationAcceptanceTest.cancellationRacingWithBookingPreservesInventoryAndOutboxCounts(BookingHistoryCancellationAcceptanceTest.java:233)
+
+[ERROR] com.ticketbooking.BookingHistoryCancellationAcceptanceTest.cancellationDoesNotChangeStoredSuccessfulIdempotencyResponse -- Time elapsed: 0.044 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: 
+
+expected: 200
+ but was: 404
+	at com.ticketbooking.BookingHistoryCancellationAcceptanceTest.cancellationDoesNotChangeStoredSuccessfulIdempotencyResponse(BookingHistoryCancellationAcceptanceTest.java:330)
+
+[ERROR] com.ticketbooking.BookingHistoryCancellationAcceptanceTest.cancellationRacingWithSeatAdditionPreservesCapacityInvariant -- Time elapsed: 0.073 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: 
+
+Expecting actual:
+  [404, 200]
+to contain exactly (and in same order):
+  [200, 200]
+but some elements were not found:
+  [200]
+and others were not expected:
+  [404]
+
+	at com.ticketbooking.BookingHistoryCancellationAcceptanceTest.cancellationRacingWithSeatAdditionPreservesCapacityInvariant(BookingHistoryCancellationAcceptanceTest.java:254)
+
+[ERROR] com.ticketbooking.BookingHistoryCancellationAcceptanceTest.cancellationRacingWithDeletionOrRestrictedUpdateRespectsEventLock -- Time elapsed: 0.040 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: 
+
+expected: 200
+ but was: 404
+	at com.ticketbooking.BookingHistoryCancellationAcceptanceTest.cancellationRacingWithDeletionOrRestrictedUpdateRespectsEventLock(BookingHistoryCancellationAcceptanceTest.java:272)
+
+[ERROR] com.ticketbooking.BookingHistoryCancellationAcceptanceTest.ownerCancelsAndInventoryHistoryPriceAndOutboxStayConsistent -- Time elapsed: 0.029 s <<< FAILURE!
+java.lang.AssertionError: Status expected:<200> but was:<404>
+	at org.springframework.test.util.AssertionErrors.fail(AssertionErrors.java:62)
+	at org.springframework.test.util.AssertionErrors.assertEquals(AssertionErrors.java:129)
+	at org.springframework.test.web.servlet.result.StatusResultMatchers.lambda$matcher$0(StatusResultMatchers.java:600)
+	at org.springframework.test.web.servlet.MockMvc$1.andExpect(MockMvc.java:212)
+	at com.ticketbooking.BookingHistoryCancellationAcceptanceTest.ownerCancelsAndInventoryHistoryPriceAndOutboxStayConsistent(BookingHistoryCancellationAcceptanceTest.java:136)
+
+[INFO] 
+[INFO] Results:
+[INFO] 
+[ERROR] Failures: 
+[ERROR]   BookingHistoryCancellationAcceptanceTest.cancellationAtOrAfterStartIsRejectedWithoutMutation:198 
+expected: 409
+ but was: 404
+[ERROR]   BookingHistoryCancellationAcceptanceTest.cancellationDoesNotChangeStoredSuccessfulIdempotencyResponse:330 
+expected: 200
+ but was: 404
+[ERROR]   BookingHistoryCancellationAcceptanceTest.cancellationOutboxFailureRollsBackInventoryAndBookingState:308 
+Expecting code to raise a throwable.
+[ERROR]   BookingHistoryCancellationAcceptanceTest.cancellationRacingWithBookingPreservesInventoryAndOutboxCounts:233 
+expected: 200
+ but was: 404
+[ERROR]   BookingHistoryCancellationAcceptanceTest.cancellationRacingWithDeletionOrRestrictedUpdateRespectsEventLock:272 
+expected: 200
+ but was: 404
+[ERROR]   BookingHistoryCancellationAcceptanceTest.cancellationRacingWithSeatAdditionPreservesCapacityInvariant:254 
+Expecting actual:
+  [404, 200]
+to contain exactly (and in same order):
+  [200, 200]
+but some elements were not found:
+  [200]
+and others were not expected:
+  [404]
+
+[ERROR]   BookingHistoryCancellationAcceptanceTest.cancellationRequiresOwnerAndRejectsMissingOrAlreadyCancelledBooking:171 Status expected:<403> but was:<404>
+[ERROR]   BookingHistoryCancellationAcceptanceTest.concurrentCancellationRestoresSeatsAndCreatesOutboxExactlyOnce:216 
+Expecting actual:
+  [404, 404]
+to contain exactly in any order:
+  [200, 409]
+elements not found:
+  [200, 409]
+and elements not expected:
+  [404, 404]
+
+[ERROR]   BookingHistoryCancellationAcceptanceTest.ownerCancelsAndInventoryHistoryPriceAndOutboxStayConsistent:136 Status expected:<200> but was:<404>
+[INFO] 
+[ERROR] Tests run: 12, Failures: 9, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[ERROR] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  25.875 s
+[INFO] Finished at: 2026-12-11T14:43:38+05:30
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.5.6:test (default-test) on project backend: There are test failures.
+[ERROR] 
+[ERROR] See /home/nimesh/IncubyteAssessment/Event-Ticket-Booking-System/backend/target/surefire-reports for the individual test results.
+[ERROR] See dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

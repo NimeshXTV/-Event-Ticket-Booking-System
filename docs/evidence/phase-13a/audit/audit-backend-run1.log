@@ -1,0 +1,64 @@
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::               (v4.0.10)
+
+2026-12-12T13:36:23.996+05:30  INFO 2527162 --- [event-ticket-booking] [           main] com.ticketbooking.BackendApplication     : Starting BackendApplication using Java 21.0.6 with PID 2527162 (/home/nimesh/IncubyteAssessment/Event-Ticket-Booking-System/backend/target/classes started by nimesh in /home/nimesh/IncubyteAssessment/Event-Ticket-Booking-System/backend)
+2026-12-12T13:36:23.998+05:30  INFO 2527162 --- [event-ticket-booking] [           main] com.ticketbooking.BackendApplication     : No active profile set, falling back to 1 default profile: "default"
+2026-12-12T13:36:24.799+05:30  INFO 2527162 --- [event-ticket-booking] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Multiple Spring Data modules found, entering strict repository configuration mode
+2026-12-12T13:36:24.799+05:30  INFO 2527162 --- [event-ticket-booking] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-12T13:36:24.900+05:30  INFO 2527162 --- [event-ticket-booking] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 94 ms. Found 3 JPA repository interfaces.
+2026-12-12T13:36:24.942+05:30  INFO 2527162 --- [event-ticket-booking] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Multiple Spring Data modules found, entering strict repository configuration mode
+2026-12-12T13:36:24.943+05:30  INFO 2527162 --- [event-ticket-booking] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data Redis repositories in DEFAULT mode.
+2026-12-12T13:36:24.955+05:30  INFO 2527162 --- [event-ticket-booking] [           main] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.ticketbooking.auth.UserRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-12-12T13:36:24.955+05:30  INFO 2527162 --- [event-ticket-booking] [           main] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.ticketbooking.booking.BookingRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-12-12T13:36:24.955+05:30  INFO 2527162 --- [event-ticket-booking] [           main] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.ticketbooking.event.EventRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-12-12T13:36:24.955+05:30  INFO 2527162 --- [event-ticket-booking] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 3 ms. Found 0 Redis repository interfaces.
+2026-12-12T13:36:25.528+05:30  INFO 2527162 --- [event-ticket-booking] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8080 (http)
+2026-12-12T13:36:25.541+05:30  INFO 2527162 --- [event-ticket-booking] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-12T13:36:25.542+05:30  INFO 2527162 --- [event-ticket-booking] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.27]
+2026-12-12T13:36:25.595+05:30  INFO 2527162 --- [event-ticket-booking] [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 1553 ms
+2026-12-12T13:36:25.951+05:30  INFO 2527162 --- [event-ticket-booking] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-12T13:36:26.122+05:30  INFO 2527162 --- [event-ticket-booking] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@158e6fc2
+2026-12-12T13:36:26.126+05:30  INFO 2527162 --- [event-ticket-booking] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-12T13:36:26.153+05:30  INFO 2527162 --- [event-ticket-booking] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://localhost:55432/ticketbooking (PostgreSQL 17.12)
+2026-12-12T13:36:26.217+05:30  INFO 2527162 --- [event-ticket-booking] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 6 migrations (execution time 00:00.024s)
+2026-12-12T13:36:26.251+05:30  INFO 2527162 --- [event-ticket-booking] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "public": 6
+2026-12-12T13:36:26.254+05:30  INFO 2527162 --- [event-ticket-booking] [           main] o.f.core.internal.command.DbMigrate      : Schema "public" is up to date. No migration necessary.
+2026-12-12T13:36:26.355+05:30  INFO 2527162 --- [event-ticket-booking] [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-12T13:36:26.396+05:30  INFO 2527162 --- [event-ticket-booking] [           main] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.2.25.Final
+2026-12-12T13:36:26.716+05:30  INFO 2527162 --- [event-ticket-booking] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-12T13:36:26.793+05:30  INFO 2527162 --- [event-ticket-booking] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:postgresql://localhost:55432/ticketbooking]
+	Database driver: PostgreSQL JDBC Driver
+	Database dialect: PostgreSQLDialect
+	Database version: 17.12
+	Default catalog/schema: ticketbooking/public
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-12T13:36:27.416+05:30  INFO 2527162 --- [event-ticket-booking] [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-12T13:36:27.459+05:30  INFO 2527162 --- [event-ticket-booking] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-12T13:36:27.515+05:30  INFO 2527162 --- [event-ticket-booking] [           main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-12T13:36:29.253+05:30  INFO 2527162 --- [event-ticket-booking] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint beneath base path '/actuator'
+2026-12-12T13:36:29.304+05:30  INFO 2527162 --- [event-ticket-booking] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8080 (http) with context path '/'
+2026-12-12T13:36:29.316+05:30  INFO 2527162 --- [event-ticket-booking] [           main] com.ticketbooking.BackendApplication     : Started BackendApplication in 5.676 seconds (process running for 6.042)
+2026-12-12T13:36:29.518+05:30  WARN 2527162 --- [event-ticket-booking] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+2026-12-12T13:36:29.518+05:30  WARN 2527162 --- [event-ticket-booking] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
+2026-12-12T13:36:30.048+05:30  INFO 2527162 --- [event-ticket-booking] [nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-12T13:36:30.048+05:30  INFO 2527162 --- [event-ticket-booking] [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-12T13:36:30.050+05:30  INFO 2527162 --- [event-ticket-booking] [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 2 ms
+2026-12-12T13:36:58.065+05:30  INFO 2527162 --- [event-ticket-booking] [nio-8080-exec-3] o.springdoc.api.AbstractOpenApiResource  : Init duration for springdoc-openapi is: 208 ms
+2026-12-12T13:39:26.488+05:30  INFO 2527162 --- [event-ticket-booking] [ionShutdownHook] o.s.boot.tomcat.GracefulShutdown         : Commencing graceful shutdown. Waiting for active requests to complete
+2026-12-12T13:39:26.491+05:30  INFO 2527162 --- [event-ticket-booking] [tomcat-shutdown] o.s.boot.tomcat.GracefulShutdown         : Graceful shutdown complete
+2026-12-12T13:39:26.509+05:30  INFO 2527162 --- [event-ticket-booking] [ionShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-12-12T13:39:26.512+05:30  INFO 2527162 --- [event-ticket-booking] [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-12-12T13:39:26.518+05:30  INFO 2527162 --- [event-ticket-booking] [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.

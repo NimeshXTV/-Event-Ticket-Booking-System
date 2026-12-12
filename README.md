@@ -1,20 +1,169 @@
-# Event Ticket Booking System
+# EventBook: Event Ticket Booking System
 
-Event Ticket Booking System for the Incubyte TDD Kata. The backend currently supports authentication, event management and discovery, booking, idempotency, history, and cancellation. Features are added on feature branches using Red-Green-Refactor.
+EventBook is a full-stack event ticket booking application built for the Incubyte TDD assessment.
+- **Customers** can discover upcoming events, book tickets safely under concurrent demand, review their bookings and cancel them, and receive confirmation and cancellation emails.
+- **Administrators** can create, edit, extend and delete events.
 
-## Local setup
+The backend is Java 21 and Spring Boot; Incubyte Careers approved this choice of language and framework by email. The frontend is React and TypeScript. The backend was developed test-first (Red-Green-Refactor) on feature branches; where the history departs from that process, it is disclosed under [My AI Usage](#my-ai-usage).
 
-Requirements: Java 21, Docker with Compose, and Node.js 22 with npm.
+![EventBook event catalog](docs/screenshots/04-event-catalog.png)
+
+## Contents
+
+- [Features](#features)
+- [Screenshots](#screenshots)
+- [Tech stack](#tech-stack)
+- [Architecture](#architecture)
+- [Repository structure](#repository-structure)
+- [Running locally](#running-locally)
+- [Configuration](#configuration)
+- [API](#api)
+- [Testing](#testing)
+- [Engineering decisions and trade-offs](#engineering-decisions-and-trade-offs)
+- [Known limitations](#known-limitations)
+- [My AI Usage](#my-ai-usage)
+
+## Features
+
+**Customers**
+- **Accounts:** register and sign in. Sessions use a 30-minute JWT held only in memory.
+- **Discovery:** browse upcoming events with cover images. Search by name, venue, category, date range and price range, and sort and page through the results.
+- **Event pages:** see details, price and live seat availability. Sold-out and started events cannot be booked.
+- **Booking:** book tickets through a review dialog. The server takes the price from the event and checks inventory under a row lock. Retries are safe because each booking carries an idempotency key.
+- **My Bookings:** list confirmed and cancelled bookings, and cancel a booking before the event starts, which restores its seats.
+- **Email:** confirmation and cancellation emails are sent by a background worker with persistent retries.
+
+**Administrators**
+- **First account:** provisioned from configuration, never through public registration.
+- **Events:** create events (code, name, venue, category, UTC start time, INR price, capacity, optional cover image URL) and edit their details and prices.
+- **Seats:** add seats to an existing event.
+- **Deletion:** soft-delete events. Deletion, and changes to start time or venue, are refused while confirmed bookings exist.
+
+## Screenshots
+
+| Event details | Booking review |
+|---|---|
+| ![Event details](docs/screenshots/06-event-details.png) | ![Booking review dialog](docs/screenshots/07-booking-review.png) |
+| **My Bookings** | **Admin event management** |
+| ![My Bookings with confirmed and cancelled bookings](docs/screenshots/14-my-bookings.png) | ![Admin event management](docs/screenshots/11-admin-dashboard.png) |
+| **Sign in** | **Admin create event** |
+| ![Sign in](docs/screenshots/01-login.png) | ![Admin create event form](docs/screenshots/10-admin-create-event.png) |
+
+<p>
+  <img src="docs/screenshots/15-mobile-catalog.png" alt="Mobile catalog" width="200">
+  <img src="docs/screenshots/16-mobile-event-card.png" alt="Mobile event card" width="200">
+  <img src="docs/screenshots/18-mobile-my-bookings.png" alt="Mobile My Bookings" width="200">
+</p>
+
+All 18 screenshots, including registration, search, confirmation, the sold-out state and cancellation, are in [docs/screenshots](docs/screenshots/README.md).
+
+## Tech stack
+
+| Layer | Technology |
+|---|---|
+| Backend | Java 21, Spring Boot 4, Spring Web MVC, Spring Data JPA, Spring Security (OAuth2 resource server, HS256 JWT), Bean Validation, Spring Mail, springdoc-openapi, Maven Wrapper |
+| Data | PostgreSQL 17 with Flyway migrations; Redis 7 for the catalog cache |
+| Frontend | React 19, TypeScript, Vite, React Router, TanStack Query, Tailwind CSS |
+| Testing | JUnit 5, Spring Boot Test, Testcontainers (PostgreSQL and Redis), GreenMail, JaCoCo; Vitest, Testing Library, Vitest V8 coverage, oxlint |
+| Local services | Docker Compose: PostgreSQL, Redis, Mailpit (local SMTP and web inbox) |
+| CI | GitHub Actions: backend `verify`; frontend lint, tests and build |
+
+## Architecture
+
+```mermaid
+flowchart LR
+    SPA["React SPA"] -- "/api + Bearer JWT" --> API["Spring Boot modular monolith<br/>auth · event · booking · notification"]
+    API --> PG[("PostgreSQL<br/>Flyway V1–V6")]
+    API -- "catalog cache-aside" --> RD[("Redis")]
+    API -- "outbox worker" --> SMTP["SMTP / Mailpit"]
+```
+
+The backend is one Spring Boot application split into feature packages that talk through narrow interfaces. A booking runs as one PostgreSQL transaction, which:
+1. locks the event row
+2. deducts seats
+3. stores the booking
+4. records the idempotency response
+5. writes an email outbox row
+
+A scheduled worker delivers the outbox with persistent retries. Redis caches the upcoming-events listing and falls back to PostgreSQL when unavailable.
+
+[docs/architecture.md](docs/architecture.md) explains each part and its trade-offs.
+
+## Repository structure
+
+```text
+backend/                 Spring Boot application (Maven Wrapper)
+  src/main/java/com/ticketbooking/
+    auth/                registration, login, JWT issuing, admin provisioning
+    event/               event management, discovery, Redis catalog cache
+    booking/             booking, idempotency, history, cancellation
+    notification/        transactional outbox and scheduled email delivery
+    security/            resource-server configuration and ProblemDetail errors
+  src/main/resources/db/migration/   Flyway migrations V1–V6
+  src/test/java/         integration tests (Testcontainers) and unit tests
+frontend/                React + TypeScript single-page application (Vite)
+  src/                   pages by feature (auth, catalog, bookings, admin), API client, tests
+docs/                    architecture, API reference, test report, screenshots, evidence
+prompts/                 AI conversation record policy and attribution correction note
+compose.yaml             local PostgreSQL, Redis and Mailpit
+.env.example             every configuration variable, with local defaults
+.github/workflows/ci.yml continuous integration
+```
+
+## Running locally
+
+**Requirements:**
+- Java 21
+- Node.js 22 with npm
+- Docker with Compose
+- `openssl`, to generate a secret
+
+The steps below were checked from a fresh clone on 2026-12-12 (see [docs/test-report.md](docs/test-report.md)).
+
+### 1. Configure the environment
 
 ```sh
 cp .env.example .env
-# Set JWT_SECRET in .env to the output of: openssl rand -base64 32
+```
+
+Edit `.env`:
+- Set `JWT_SECRET` to the output of `openssl rand -base64 32`. The backend refuses to start without a secret of at least 32 bytes.
+- If port `5432` is already in use, set `DB_PORT` to a free port such as `55432`. Compose and the backend both read it.
+
+`.env` is ignored by Git. Keep it private.
+
+### 2. Provision the first administrator (optional, needed to manage events)
+
+Public registration always creates customer accounts. To create the administrator, choose your own credentials and set them in `.env` before the first backend start:
+
+```sh
+ADMIN_PROVISIONING_ENABLED=true
+ADMIN_NAME="Your Name"
+ADMIN_EMAIL=admin@example.com
+ADMIN_PASSWORD=<choose a password of 8-72 characters>
+```
+
+When it starts, the backend creates this account once.
+- **Later starts:** it never changes an existing account or resets its password. Afterwards you may set `ADMIN_PROVISIONING_ENABLED=false`.
+- **Invalid settings:** startup fails.
+- **Email already taken:** startup also fails if that email already belongs to a customer.
+
+### 3. Start PostgreSQL, Redis and Mailpit
+
+```sh
 docker compose up -d --wait
 ```
 
-PostgreSQL is available on `localhost:5432`, Redis on `localhost:6379`, and Mailpit's SMTP server on `localhost:1025`. Open Mailpit at <http://localhost:8025> to inspect local email. The services are bound to the local machine. If port 5432 is already in use, set `DB_PORT` to a free port (for example `55432`) in `.env` before starting Compose; the backend will use the same value when you load `.env`.
+| Service | Address |
+|---|---|
+| PostgreSQL | `localhost:${DB_PORT:-5432}` |
+| Redis | `localhost:6379` |
+| Mailpit SMTP | `localhost:1025` |
+| Mailpit inbox | <http://localhost:8025> |
 
-In a shell where you start the backend, load the local environment values and run Maven:
+All services are bound to `127.0.0.1`.
+
+### 4. Start the backend
 
 ```sh
 set -a
@@ -24,7 +173,13 @@ cd backend
 ./mvnw spring-boot:run
 ```
 
-In a second shell, start the frontend:
+The backend listens on <http://localhost:8080>.
+- **Migrations:** Flyway applies V1–V6 automatically at startup, and Hibernate then checks the schema (`ddl-auto=validate`). There is no separate migration command.
+- **Health:** `curl localhost:8080/actuator/health` returns `{"groups":["liveness","readiness"],"status":"UP"}` without authentication.
+
+### 5. Start the frontend
+
+In a second shell:
 
 ```sh
 cd frontend
@@ -32,85 +187,210 @@ npm ci
 npm run dev
 ```
 
-The Vite development URL is printed by the command (normally <http://localhost:5173>). Open `/register` to create a USER account, then sign in at `/login`. The Vite development server proxies `/api` to the backend at `http://localhost:8080`. For a same-origin production deployment, reverse-proxy `/api` to the backend; alternatively set `VITE_API_BASE_URL` in `frontend/.env.local` before building, and configure the backend's CORS policy for that origin.
+Open <http://localhost:5173>.
+1. Register a customer at `/register` and sign in at `/login`.
+2. Sign in as the administrator from step 2 to open **Admin** and create events.
 
-## Frontend authentication
+The Vite server proxies `/api` to `localhost:8080`.
 
-EventBook provides responsive registration and login pages, a protected application shell, member navigation, and an ADMIN-only route boundary. Registration sends `name`, `email`, and `password` to `POST /api/auth/register` and then directs the user to login. Login sends `email` and `password` to `POST /api/auth/login`. The frontend reads `accessToken`, `tokenType`, and `expiresIn`; it uses the signed token's `sub`, `role`, and `exp` claims for the UI. The backend remains authoritative for access control.
+Booking and cancellation emails appear in Mailpit at <http://localhost:8025>.
 
-The JWT stays in application memory. Logging out, receiving a 401 from an authenticated API request, or reaching token expiration clears the session and TanStack Query cache. Reloading the page requires a new login. Discover, My Bookings and the ADMIN-only `/admin` page are described below; a USER who opens `/admin` is redirected to `/app`.
+The session is held only in memory, so reloading the page signs you out.
 
-## Event management UI
-
-Administrators land on `/admin`, which lists upcoming events and lets them create events, edit details and prices (inventory is never sent with an edit), add seats, and delete events after confirmation. Booking-related conflicts from the backend are shown and the event is kept. Every successful change refreshes the catalog, search, details and admin views. The page uses `GET /api/events`, so it only shows upcoming, non-deleted events: started, past and deleted events cannot be managed from the UI. See [docs/phase-12b-admin-ui.md](docs/phase-12b-admin-ui.md).
-
-## Event management API
-
-All event mutations require an `ADMIN` bearer token. `POST /api/events` creates an event and returns `201`. `PUT /api/events/{id}` updates event details and returns `200`. `POST /api/events/{id}/add-seats` accepts `{ "seats": 50 }` and returns `200`. `DELETE /api/events/{id}` soft-deletes the event and returns `204`. Invalid requests return `400`, duplicate event codes return `409`, and missing or deleted events return `404`; errors use ProblemDetail. Unauthenticated requests return `401` and a `USER` token receives `403`.
-
-Creation requires `eventCode`, `name`, `venue`, `category`, future `startsAt` (ISO-8601 timestamp with offset), nonnegative `ticketPrice` with at most two decimal places, and positive `totalCapacity`. `coverImageUrl` is optional. Currency is fixed to INR and available seats initially equal total capacity. PUT accepts event details but rejects inventory fields; capacity changes use `add-seats`. Event codes are normalized to uppercase and remain unique after soft deletion. Events with confirmed bookings cannot be deleted or have their start time or venue changed; other valid metadata and price changes remain available.
-
-## Event discovery API
-
-`GET /api/events` lists upcoming events. `GET /api/events/search` lists upcoming events with optional, combinable `name` and `venue` case-insensitive partial matches, `category` case-insensitive exact match, `dateFrom` and `dateTo` (`YYYY-MM-DD` UTC dates), and `priceMin` and `priceMax` (INR). Date and price boundaries are inclusive. Started, past, and soft-deleted events are excluded; sold-out upcoming events remain visible. `GET /api/events/{id}` returns details for an event, including a started event, or `404` if the event is missing or soft-deleted. All three routes require a USER or ADMIN bearer token.
-
-List and search accept zero-based `page` (default `0`), `size` (default `20`, maximum `100`), `sortBy` (`startsAt`, `ticketPrice`, or `name`; default `startsAt`), and `direction` (`asc` or `desc`; default `asc`). Event ID breaks sorting ties in ascending order. Responses contain `content`, `page`, `size`, `totalElements`, `totalPages`, `hasNext`, and `hasPrevious`. Invalid ranges, dates, prices, paging, or sorting return `400` ProblemDetail. Filtering and pagination run in PostgreSQL.
-
-`GET /api/events` uses Redis cache-aside for response pages. Pagination and sort options have separate keys in the `event-ticket-booking:catalog:v1` namespace. The TTL is `CATALOG_CACHE_TTL` (default `PT60S`), shortened to the next upcoming event start so started events expire from the listing. Event creation, update, deletion, seat addition, booking and cancellation advance the catalog generation after their database transaction commits; rolled-back changes and idempotency replays do not. An in-flight miss can only populate its original generation. Search and event details always query PostgreSQL. If Redis is unavailable, catalog reads use PostgreSQL and bookings remain authoritative there. A failed generation advance can leave previously cached pages stale until their remaining TTL or the next event start, whichever comes first. `REDIS_COMMAND_TIMEOUT` and `REDIS_CONNECT_TIMEOUT` default to `500ms` to bound cache delays.
-
-## Booking API
-
-`POST /api/events/{id}/book` requires a USER or ADMIN bearer token and a JSON body such as `{ "tickets": 2 }`. Tickets must be a positive JSON integer. The server takes the booking owner from the token, the unit price from the persisted event, and calculates the total in INR. Success returns `201` with the confirmed booking ID, owner ID, event ID, quantity, unit and total prices, status, and timestamp. Repeated bookings by one user are allowed. Invalid quantities return `400`; missing or deleted events return `404`; started events and insufficient seats return `409`; missing authentication returns `401`. Errors use ProblemDetail.
-
-Pass an optional `Idempotency-Key` header to make a booking request safe to retry. The key must be nonblank and at most 128 characters. A successful first request returns `201`. A retry by the same user with the same key, event ID, and ticket quantity returns the original `201` response body without another booking, seat deduction, or outbox row. Reusing an active key for a different event or quantity returns `409` ProblemDetail. Keys are scoped to the authenticated user; omitting the header preserves ordinary repeat-booking behavior. Failed attempts do not consume keys.
-
-Keys expire after 24 hours by default. Set `BOOKING_IDEMPOTENCY_EXPIRATION` to a positive ISO-8601 duration, such as `PT12H`, to change this period. After expiry, the key can be used for a new booking. The original response is stored in PostgreSQL and replayed as it was returned, even if event metadata or price changes. Booking, seat deduction, the `BOOKING_CONFIRMED` outbox row, and the idempotency record commit in one transaction. Requests with the same user and key are serialized by a PostgreSQL transaction advisory lock acquired before the event row lock. Expired records are replaced on reuse; a separate cleanup process for untouched expired records is not yet implemented.
-
-## Booking history and cancellation API
-
-`GET /api/bookings/me` requires a bearer token and returns a JSON array of the authenticated user's confirmed and cancelled bookings. Each item includes the booking ID, current event details (including soft-deleted events), ticket quantity, original unit and total prices, currency, status, booking time, and optional cancellation time. Results are ordered by booking time descending, then booking ID descending. An owner with no bookings receives `[]`. Event details are loaded in a batch to avoid per-booking queries.
-
-`POST /api/bookings/{id}/cancel` requires the booking owner's bearer token, including when the caller has the `ADMIN` role. It returns `200` with the updated booking details and restores the originally booked number of seats. Cancellation is allowed only before the event starts. Missing authentication returns `401`; a different owner receives `403`; a missing booking returns `404`; an already cancelled booking or one whose event has started returns `409`. Errors use ProblemDetail.
-
-Cancellation acquires the event row lock before the booking row lock. Seat restoration, booking status and timestamp, and a `BOOKING_CANCELLED` notification outbox record commit atomically. Concurrent cancellation requests restore seats once. Cancellation does not change a previously stored idempotent booking response, so replaying a successful booking key still returns its original confirmation.
-
-## Email notification delivery
-
-Successful bookings and cancellations store `BOOKING_CONFIRMED` and `BOOKING_CANCELLED` outbox records in their database transactions. The records include recipient, event, quantity and price snapshots. A scheduled worker claims one eligible record at a time in PostgreSQL with `FOR UPDATE SKIP LOCKED`, a unique claim token and a processing lease, then sends a plain-text email through Spring Mail outside the claim transaction. Completion and retry updates require the current claim token. Expired leases can be reclaimed by another worker. Existing records with older payloads use the booking, user and event rows for missing recipient and event fields.
-
-The first delivery attempt is immediate. By default, the worker makes at most five attempts, waiting 1, 5, 15 and 60 minutes between failures. Retry state survives restarts; exhausted records become `FAILED` and are not retried automatically. `SENT` records are not processed again during normal operation. Delivery is **at least once**: if SMTP accepts a message and the worker crashes before recording `SENT`, lease recovery can send a duplicate. Booking and cancellation responses do not wait for SMTP and are unaffected by mail failures.
-
-For local testing, start Compose and the backend as described above, then book or cancel an event and view the messages at <http://localhost:8025>. Set `NOTIFICATION_WORKER_ENABLED=false` to pause delivery. `NOTIFICATION_POLL_INTERVAL_MS`, `NOTIFICATION_BATCH_SIZE`, `NOTIFICATION_LEASE`, `NOTIFICATION_MAX_ATTEMPTS`, and `NOTIFICATION_RETRY_DELAYS` configure polling and retries. The default lease is five minutes; startup rejects a lease that is too short for the configured bounded SMTP connect, read and write timeouts. Set `NOTIFICATION_FROM` to an address accepted by your SMTP provider. Tests disable background polling and invoke workers explicitly against a local test SMTP server.
-
-## Verification
-
-```sh
-cd backend && ./mvnw verify
-cd ../frontend && npm ci && npm run lint && npm test && npm run build
-```
-
-JaCoCo writes backend coverage to `backend/target/site/jacoco/index.html` after `verify`. The backend integration test uses Testcontainers, so Docker must be running. Stop local services with `docker compose down` from the repository root; this retains the PostgreSQL volume.
+**Stopping:** `docker compose down` stops the services and keeps the database volume.
 
 ## Configuration
 
-The backend reads database, Redis, and SMTP settings from the environment variables in `.env.example`; `application.properties` provides matching local defaults. Do not use the sample database password outside local development. Mailpit is for local email inspection only. The frontend uses one typed API client for authentication, events and bookings.
+Every variable is listed in [`.env.example`](.env.example) and mapped in `backend/src/main/resources/application.properties`.
 
-Set `JWT_SECRET` to a fresh base64-encoded 32-byte value before starting the backend (for example, generate one with `openssl rand -base64 32`). `JWT_ACCESS_TOKEN_LIFETIME` accepts an ISO-8601 duration such as `PT30M` and defaults to 30 minutes. `BOOKING_IDEMPOTENCY_EXPIRATION` accepts a positive ISO-8601 duration and defaults to 24 hours.
+| Variables | Purpose | Default |
+|---|---|---|
+| `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASSWORD` | PostgreSQL connection | local Compose values. The sample password is for local use only |
+| `REDIS_HOST`, `REDIS_PORT`, `REDIS_COMMAND_TIMEOUT`, `REDIS_CONNECT_TIMEOUT` | Redis connection and timeouts | `localhost:6379`, `500ms` |
+| `CATALOG_CACHE_TTL` | Catalog cache lifetime | `PT60S` |
+| `SMTP_HOST`, `SMTP_PORT`, `SMTP_USERNAME`, `SMTP_PASSWORD`, `SMTP_AUTH`, `SMTP_STARTTLS`, `SMTP_*_TIMEOUT_MS` | SMTP server | Mailpit on `localhost:1025` |
+| `NOTIFICATION_FROM` | Sender address | `no-reply@ticketbooking.local` |
+| `NOTIFICATION_WORKER_ENABLED`, `NOTIFICATION_POLL_INTERVAL_MS`, `NOTIFICATION_BATCH_SIZE`, `NOTIFICATION_LEASE`, `NOTIFICATION_MAX_ATTEMPTS`, `NOTIFICATION_RETRY_DELAYS` | Email worker: polling, leases and retries | see `.env.example` (5 attempts; retry delays 1, 5, 15 and 60 minutes) |
+| `JWT_SECRET` | HS256 signing key, base64, at least 32 bytes | **none: required** |
+| `JWT_ACCESS_TOKEN_LIFETIME` | Token lifetime | `PT30M` |
+| `BOOKING_IDEMPOTENCY_EXPIRATION` | How long idempotency keys are kept | `PT24H` |
+| `ADMIN_PROVISIONING_ENABLED`, `ADMIN_NAME`, `ADMIN_EMAIL`, `ADMIN_PASSWORD` | First administrator | provisioning off |
 
-To provision the first administrator, set `ADMIN_PROVISIONING_ENABLED=true` and provide `ADMIN_NAME`, `ADMIN_EMAIL`, and a strong `ADMIN_PASSWORD` in the environment before starting the backend. Provisioning creates the admin once and does not change an existing account or reset its password on later starts. Keep these values out of Git and disable provisioning after bootstrap.
+**Frontend:** `VITE_API_BASE_URL` (optional, in `frontend/.env.local`) sets the API origin at build time. It is empty by default, so requests go to the same origin.
+- **Recommended deployment:** serve the built frontend and reverse-proxy `/api` from the same origin.
+- **Separate origin:** the backend has **no CORS configuration**, so serving the frontend from a different origin would need CORS support added to the backend.
+
+## API
+
+| Area | Endpoints |
+|---|---|
+| Authentication (public) | `POST /api/auth/register`, `POST /api/auth/login` |
+| Discovery (signed in) | `GET /api/events`, `GET /api/events/search`, `GET /api/events/{id}` |
+| Event management (ADMIN) | `POST /api/events`, `PUT /api/events/{id}`, `POST /api/events/{id}/add-seats`, `DELETE /api/events/{id}` |
+| Booking (signed in) | `POST /api/events/{id}/book`, with an optional `Idempotency-Key` header |
+| History and cancellation | `GET /api/bookings/me`, `POST /api/bookings/{id}/cancel` (owner only) |
+| Health (public) | `GET /actuator/health` |
+
+Errors use ProblemDetail (`application/problem+json`). Request fields, validation rules and status codes are in [docs/api.md](docs/api.md).
+
+**Swagger and OpenAPI:**
+- **Locations:** springdoc serves the OpenAPI document at `/v3/api-docs` and Swagger UI at `/swagger-ui/index.html`.
+- **Access:** both require a bearer token, so Swagger UI **cannot be opened anonymously in a browser**. Fetch the document with a token as shown in [docs/api.md](docs/api.md#openapi-document-and-swagger-ui).
+
+## Testing
+
+Run each command from the repository root:
+
+```sh
+cd backend && ./mvnw verify                   # 84 tests + JaCoCo report (Docker must be running)
+cd frontend && npm ci && npm run lint && npm test && npm run build
+cd frontend && npm run test:coverage          # 137 tests + V8 coverage report
+```
+
+| | Tests | Lines | Branches | Statements / instructions | Functions / methods |
+|---|---|---|---|---|---|
+| Backend (JaCoCo) | 84 | 95.8% | 81.0% | 96.4% | 97.1% |
+| Frontend (Vitest V8) | 137 | 97.71% | 92.76% | 96.16% | 94.96% |
+
+The backend tests run the full application against real PostgreSQL and Redis containers, including concurrency tests for overselling, cancellation, idempotency and outbox claims. Coverage is reported, not enforced.
+
+Reports are written to `backend/target/site/jacoco/index.html` and `frontend/coverage/index.html`.
+
+[docs/test-report.md](docs/test-report.md) records the tested commit, commands, results, end-to-end, accessibility and responsive checks, and known gaps.
+
+## Engineering decisions and trade-offs
+
+- **Modular monolith instead of services:** a booking, its seat change, its idempotency record and its email row commit in one transaction. The cost is that all modules deploy and scale together.
+- **Pessimistic row lock on the event:** simple and correct under heavy contention for one event. The cost is that bookings for the same event wait in line; this has not been load-tested.
+- **Idempotency keys stored in PostgreSQL:** a retried booking cannot double-book, even across restarts. Expired keys are cleaned up only when the same key is reused.
+- **Transactional outbox and polling worker:** a failing SMTP server cannot fail or roll back bookings, and no message broker is needed. The costs are delivery delayed by up to one poll interval, at-least-once delivery (duplicates are possible), and no tool to replay failed emails.
+- **Redis catalog cache:** uses generation keys and a short TTL, and falls back to the database. A failed invalidation can show a page up to 60 seconds old. Booking always checks live inventory.
+- **Stateless JWT:** no server-side sessions. There are no refresh tokens or revocation, so a token stays valid until it expires.
+- **Token in memory only:** the token is never written to browser storage. The cost is that a reload signs the user out.
+
+## Known limitations
+
+- **Admin listing:** the admin page lists only upcoming, non-deleted events, so started, past and deleted events cannot be managed from the UI.
+- **Security gaps:**
+  - no login rate limiting
+  - registration reveals whether an email address already has an account (`409`)
+  - no password reset or email verification
+- **Validation messages:** server validation errors are generic. Field-level messages come from client-side checks.
+- **No live updates between sessions:** another open session sees changes on its next refetch.
+- **Housekeeping:** expired idempotency records are not cleaned up on a schedule. Failed emails stay `FAILED`, with no replay tool.
+- **Health endpoint:** it includes Redis and mail health, so a Redis or SMTP outage reports `DOWN` while bookings still work. Liveness and readiness configuration is deferred.
+- **Swagger UI:** requires authentication.
+- **Accessibility:** dialogs keep focus inside them, but no screen reader was tested and the page behind a dialog is not made inert. See the [test report](docs/test-report.md#accessibility-and-responsive-checks).
+- **No deployment configuration:** the project is verified locally and in CI only. It has not been deployed or load-tested.
 
 ## My AI Usage
 
-The required detailed section and original session records will be added as part of delivery documentation, based on actual work performed. Every AI-assisted commit must carry the required co-author trailer.
+AI tools did most of the planning, implementation and testing work in this repository. Nimesh directed and approved that work. This section answers the assessment's three questions: which AI tools were used (Tools and their roles), how each was used (Concrete examples and How the work was run), and how AI affected the workflow (Lessons learned and My Reflection on AI-Assisted Development). It also covers how AI output was checked and where the process went wrong.
 
-Phase 10 TDD disclosure: commit `70827bd` implemented login behavior before dedicated login tests were written in `15c2931`. The earlier registration RED cycle did not establish RED evidence for login. This deviated from the agreed test-first process. The follow-up tests for login validation, malformed and expired login tokens, and API network failures passed against the existing implementation before any production change, so they are regression coverage rather than retroactive RED cycles. Original AI conversation records and commit history are preserved; neither is reconstructed to imply a different sequence.
+### Tools and their roles
 
-Phase 12A TDD disclosure: no original RED execution evidence was saved for the six Codex commits (`a5cdbfb` to `3523544`), so their RED runs are unverified. The history test correction `686f219` was written after the history implementation and committed before its GREEN commit. Two cancellation behaviors in `3523544` and two presentational details in `27a2f76` shipped without tests. A retrospective replay, regression coverage, and two corrective TDD cycles followed; they do not change the historical record. See [docs/phase-12a-tdd-audit.md](docs/phase-12a-tdd-audit.md).
+| Tool | Role |
+|---|---|
+| **ChatGPT** | Requirements analysis and initial planning: working through the assessment brief, outlining the architecture, breaking the work into phases, and drafting handover instructions for Codex. |
+| **OpenAI Codex** | Refined the plan, then implemented the foundation and the features up to and including the catalog and booking UI: authentication, event management, discovery, booking and concurrency, idempotency, history and cancellation, catalog cache, email delivery, UI authentication, UI catalog and booking (pull requests #1–#10). It also implemented the booking history and cancellation UI commits audited in Phase 12A. Commits carry `Co-authored-by: Codex <codex@openai.com>`. |
+| **Claude Code (Claude Opus 5.5)** | Phase 12 onward: the Phase 12A TDD audit and corrective cycles, the Phase 12B admin UI, the Phase 12C landing page and end-to-end checkpoint, the Phase 13A quality audit and fixes (dialog focus containment, public health endpoint, CI and coverage tooling), and this documentation, its screenshots and the test report. Commits carry `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`. |
 
-Phase 12B disclosure: commit `93d8efc` claims a 120/120 full-suite run, but that run had 119/120 because of an intermittently failing test that its command chain did not catch. The test was corrected in `fb26dd2` (a test-only synchronization fix, not a RED cycle) and verified over repeated runs. See [docs/phase-12b-admin-ui.md](docs/phase-12b-admin-ui.md).
+Up to commit `035684f`, 86 of the 125 non-merge commits carry the Codex trailer and 38 the Claude trailer. The remaining one, the initial commit `a6ebda9` ("initialize Spring Boot backend"), has no AI trailer because Nimesh created it manually: Nimesh generated the Spring Boot project with Spring Initializr, organised the `backend/` directory, and committed it. The technology and configuration choices behind it came out of earlier AI-assisted planning discussions, but no AI tool generated or committed this commit's content.
 
-Phase 12 checkpoint: the end-to-end workflow, final regression results, remaining limitations and items carried to Phase 13 are in [docs/phase-12-checkpoint.md](docs/phase-12-checkpoint.md). Raw Phase 12 execution logs are kept in [docs/evidence/phase-12](docs/evidence/phase-12).
+### Concrete examples
 
-Claude-assisted commits use `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>` after two empty lines; Codex-assisted commits keep `Co-authored-by: Codex <codex@openai.com>`.
+- **ChatGPT, planning.** Nimesh worked through the assessment brief with ChatGPT and compared public ticketing projects as references (see "Reference research" below). Together they produced a gap analysis and a phased plan, then a handover for Codex.
+- **Codex, reviewing the plan.** Codex reviewed the shared ChatGPT conversation and refined the plan before any code was written.
+- **Codex, implementation with tests first.** Codex wrote failing tests, then the implementation, phase by phase. Three of those tests:
+  - `competingBookingsNeverOversellAndPersistExactlyOneWinner` (`404d51d`): many concurrent bookings against real PostgreSQL never oversell
+  - `concurrentIdenticalRequestsReturnOneBookingAndOneOutboxRecord` (`df3a449`): concurrent retries with one idempotency key create exactly one booking
+  - `concurrentWorkersClaimOneRecordAndStaleTokenCannotCompleteRecoveredClaim` (`6674bad`): the email worker's claim and lease protocol holds
 
-Open finding for Phase 13: `GET /actuator/health` requires authentication (returns `401`), unlike the foundation verification. It is recorded, not yet investigated.
+  The RED and GREEN runs are in [docs/evidence/phases-01-11](docs/evidence/phases-01-11).
+- **Claude Code, auditing Codex's work.** Claude Code audited the Phase 12A Codex commits against the history, and replayed their RED and GREEN states in throwaway copies. That audit found the missing RED evidence and the untested behaviour disclosed below.
+- **Claude Code, fixing defects with TDD.** Claude Code fixed the defects it found through TDD cycles. For example, dialog focus containment (`b14db43` RED, `97ab9a8` GREEN) and the public health endpoint (`e67d1de` RED, `c5c0a78` GREEN).
+- **Claude Code, debugging.** Claude Code traced the intermittent Phase 12B test to a timing race and fixed it in `fb26dd2`.
+- **Claude Code, documentation.** Claude Code wrote the architecture document, the API reference and the test report. It also captured the screenshots with a scripted headless-Chrome run against the running application.
+
+### How the work was run
+
+- **Planning:** requirements were turned into phases, each with acceptance criteria, before any code was written. Each phase ran on its own branch and ended in a pull request.
+- **Reference research:** during planning, the ChatGPT conversation compared several public open-source ticketing projects (QuickTix, a "Ticket Booking Platform" and EventHub) as product and architecture references, and a separate Codex session did a read-only review of QuickTix. The records show that the plan was to start a fresh repository and build this solution feature by feature with TDD.
+  - **Similarity check (2026-12-12), QuickTix only:** of this backend's 769 distinct non-trivial source lines, 10 also appear in QuickTix's main Java sources. All 10 are standard Spring idioms, such as a `BCryptPasswordEncoder` bean or `csrf(AbstractHttpConfigurer::disable)`. QuickTix has no TypeScript frontend to compare.
+  - **Limits:** this lowers the risk of copied code but does not prove there is none. The other referenced projects were not compared, and a line comparison would miss paraphrased code.
+- **Red-Green-Refactor:**
+  - The agreed process was a RED commit containing only failing tests, then a GREEN commit containing only production code, then refactoring with the suite green.
+  - Exit codes of the test commands were checked, and RED and GREEN runs were saved as logs in [docs/evidence](docs/evidence).
+  - Tests that passed immediately were labelled regression coverage, not RED.
+- **Testing and debugging:** the AI tools wrote both tests and implementation. Concurrency behaviour was tested against real PostgreSQL rather than mocks. Failures were investigated from logs and reruns, not assumed away. An example is the intermittent Phase 12B test described below.
+- **Review:** each phase ended with a written report. Claude Code also audited earlier Codex work against the commit history and the saved logs, rather than trusting the earlier reports.
+
+### Human oversight
+
+Nimesh:
+- reviewed and approved the architectural decisions, database design, business rules, implementation phases, frontend design and engineering trade-offs
+- enforced the TDD requirements and approved each phase before the next began
+- reviewed implementation reports
+- managed the GitHub pull requests, verified CI results and authorised every merge
+
+Standing rules included:
+- stop and report before changing production code when a defect is found
+- never amend commits or rewrite history
+- never expose credentials
+- keep complete AI records
+
+Nimesh performed every manual step that involved credentials, such as signing in to the local admin account for the Phase 13A browser check. Nimesh also created the initial commit and corrected the commit attribution history manually (see below).
+
+### AI mistakes and how they were caught
+
+- **Wrong commit identity (Codex).** Early foundation commits were attributed to `AI@users.noreply.github.com`, which belonged to an unrelated GitHub user. Nimesh found this and rewrote the foundation history manually before migrating the repository. The details and original commit IDs are in [prompts/README.md](prompts/README.md#attribution-correction).
+- **Code before tests (Codex, Phase 10).** Commit `70827bd` implemented login behaviour before dedicated login tests were written in `15c2931`.
+  - The earlier registration RED cycle did not establish RED evidence for login, so this departed from the agreed test-first process.
+  - The follow-up tests for login validation, malformed and expired tokens, and API network failures passed against the existing code before any production change. They are therefore regression coverage, not retroactive RED cycles.
+  - The original AI conversation records and commit history are preserved, and neither is rewritten to suggest a different order.
+- **Missing RED evidence and untested behaviour (Codex, Phase 12A).** Found by Claude Code's audit.
+  - No original RED execution evidence was saved for the six Codex commits (`a5cdbfb` to `3523544`), so their RED runs cannot be verified.
+  - The history test correction `686f219` was written after the history implementation and committed before its GREEN commit.
+  - Two cancellation behaviours in `3523544` and two presentational details in `27a2f76` shipped without tests.
+  - A retrospective replay, regression coverage and two corrective TDD cycles followed. They do not change the historical record. See [docs/phase-12a-tdd-audit.md](docs/phase-12a-tdd-audit.md).
+- **An overstated test result (Claude Code, Phase 12B).** Commit `93d8efc` claims a 120/120 full-suite run, but that run had 119/120. An intermittently failing test went unnoticed because the command chain did not catch its failure.
+  - The test was fixed in `fb26dd2`, a test-only synchronisation fix rather than a RED cycle, and verified over repeated runs.
+  - Since then, exit codes are checked directly and every run has its own log. See [docs/phase-12b-admin-ui.md](docs/phase-12b-admin-ui.md).
+- **Smaller slips (Claude Code, Phase 13A).** Both were fixed forward, without amending history, and are recorded in [docs/evidence/phase-13a](docs/evidence/phase-13a/README.md).
+  - A probe script cut off a response before parsing it; the log is kept, and a corrected run follows it.
+  - Coverage reports were first committed under a folder name ignored by Git.
+- **Stale documentation.** The previous README described `GET /actuator/health` as requiring authentication. Phase 13A made it public through a TDD cycle (`e67d1de` RED, `c5c0a78` GREEN), and the documentation now matches.
+
+The Phase 12 checkpoint ([docs/phase-12-checkpoint.md](docs/phase-12-checkpoint.md)) records the end-to-end workflow, regression results, and the limitations carried into Phase 13. Raw logs are in [docs/evidence](docs/evidence).
+
+### Lessons learned
+
+These are observations from the record above:
+- **Saved logs are evidence; a test-first sequence that wasn't recorded can't be proven later.** Phase 12A's missing logs could only be replayed retrospectively, not verified.
+- **Check exit codes directly.** A chained command reported success over a failing run.
+- **An independent audit by a second tool found problems the implementing tool's own reports missed.**
+- **Keep AI tools away from credentials.** Signing in was left to the human.
+
+### My Reflection on AI-Assisted Development
+
+Using AI throughout this project reinforced my belief that the effectiveness of AI-assisted development depends heavily on the developer's own technical understanding.
+
+When a developer does not sufficiently understand the system they are building, it becomes easy to accept AI's recommendations without critically evaluating them. This can gradually replace independent thinking with dependence on the tool.
+
+I believe a developer should first educate themselves, understand the problem, form their own technical opinions, and establish clear engineering principles. They should remain firm on essential requirements while being open to collaboration, alternative perspectives and constructive feedback from AI.
+
+Throughout this project, AI helped accelerate planning, implementation, testing and debugging. However, there were also instances where its output required correction, particularly regarding TDD discipline, test reporting and Git attribution. These experiences highlighted the importance of verification and human oversight.
+
+For me, AI should be a collaborator that strengthens my engineering capabilities, not a substitute for my technical judgment. The responsibility for understanding the system, making decisions and ensuring the quality of the final product ultimately remains mine.
+
+### Conversation records
+
+[prompts/](prompts/README.md) holds the record policy and the attribution correction note. The complete conversation records are **not yet added**: the ChatGPT planning conversation, the Codex sessions and the Claude Code sessions. They will be added before submission, unedited except for permitted redactions.
+
+**Attribution:**
+- Claude-assisted commits end with `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`, after two empty lines.
+- Codex-assisted commits keep `Co-authored-by: Codex <codex@openai.com>`.
+- **Exceptions, found in the Phase 13C audit and left in place to avoid rewriting history:**
+  - Three Codex commits (`782db0b`, `c7f2fe3`, `11b1337`) have one empty line before the trailer instead of two.
+  - The foundation merge `d594f3d` carries the Codex trailer. The other merge commits are GitHub pull-request merges with no AI trailer.
+  - The initial commit `a6ebda9` has no trailer because it was created manually (see above).

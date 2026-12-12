@@ -1,0 +1,68 @@
+incubyte-foundation-backend-verify.log | Tests run: 1, Failures: 0, Errors: 0, Skipped: 0 BUILD SUCCESS 
+incubyte-auth-verify.log | Tests run: 15, Failures: 0, Errors: 0, Skipped: 0 BUILD SUCCESS 
+incubyte-auth-final-verify.log | Tests run: 16, Failures: 0, Errors: 0, Skipped: 0 BUILD SUCCESS 
+event-red.log | Tests run: 4, Failures: 4, Errors: 0, Skipped: 0 BUILD FAILURE 
+event-green.log | Tests run: 4, Failures: 2, Errors: 0, Skipped: 0 BUILD FAILURE 
+event-green2.log | Tests run: 4, Failures: 0, Errors: 0, Skipped: 0 BUILD SUCCESS 
+event-edge-red.log | Tests run: 8, Failures: 2, Errors: 0, Skipped: 0 BUILD FAILURE 
+event-edge-green.log | Tests run: 8, Failures: 0, Errors: 0, Skipped: 0 BUILD SUCCESS 
+event-capacity-red.log | Tests run: 1, Failures: 1, Errors: 0, Skipped: 0 BUILD FAILURE 
+event-update-green.log | Tests run: 9, Failures: 0, Errors: 0, Skipped: 0 BUILD SUCCESS 
+event-update-red.log | Tests run: 1, Failures: 1, Errors: 0, Skipped: 0 BUILD FAILURE 
+event-final-verify.log | Tests run: 27, Failures: 0, Errors: 0, Skipped: 0 BUILD SUCCESS 
+event-discovery-red1.log | Tests run: 2, Failures: 2, Errors: 0, Skipped: 0 BUILD FAILURE 
+event-discovery-green1.log | Tests run: 2, Failures: 0, Errors: 0, Skipped: 0 BUILD SUCCESS 
+event-search-red.log | Tests run: 5, Failures: 3, Errors: 0, Skipped: 0 BUILD FAILURE 
+event-search-green.log | Tests run: 5, Failures: 0, Errors: 0, Skipped: 0 BUILD SUCCESS 
+event-discovery-edge.log | Tests run: 6, Failures: 0, Errors: 0, Skipped: 0 BUILD SUCCESS 
+event-discovery-verify.log | Tests run: 33, Failures: 0, Errors: 0, Skipped: 0 BUILD SUCCESS 
+booking-red1.log | Tests run: 2, Failures: 2, Errors: 0, Skipped: 0 BUILD FAILURE 
+booking-green2.log | Tests run: 2, Failures: 0, Errors: 0, Skipped: 0 BUILD SUCCESS 
+booking-green1.log | Tests run: 2, Failures: 0, Errors: 1, Skipped: 0 BUILD FAILURE 
+booking-restrictions-red.log | Tests run: 1, Failures: 1, Errors: 0, Skipped: 0 BUILD FAILURE 
+booking-restrictions-green.log | Tests run: 14, Failures: 0, Errors: 0, Skipped: 0 BUILD SUCCESS 
+booking-concurrency-check.log | Tests run: 7, Failures: 0, Errors: 0, Skipped: 0 BUILD SUCCESS 
+booking-quantity-red.log | Tests run: 1, Failures: 1, Errors: 0, Skipped: 0 BUILD FAILURE 
+booking-quantity-green.log | Tests run: 8, Failures: 0, Errors: 0, Skipped: 0 BUILD SUCCESS 
+booking-rollback-check.log | Tests run: 11, Failures: 0, Errors: 0, Skipped: 0 BUILD SUCCESS 
+booking-final-verify.log | Tests run: 44, Failures: 0, Errors: 0, Skipped: 0 BUILD SUCCESS 
+booking-final-verify2.log | Tests run: 44, Failures: 0, Errors: 0, Skipped: 0 BUILD SUCCESS 
+idempotency-green-1.log | Tests run: 4, Failures: 0, Errors: 0, Skipped: 0 BUILD SUCCESS 
+idempotency-expanded.log | Tests run: 10, Failures: 0, Errors: 0, Skipped: 0 BUILD SUCCESS 
+idempotency-focused-final.log | Tests run: 10, Failures: 0, Errors: 0, Skipped: 0 BUILD SUCCESS 
+booking-idempotency-verify.log | Tests run: 54, Failures: 0, Errors: 0, Skipped: 0 BUILD SUCCESS 
+booking-idempotency-final-verify.log | Tests run: 54, Failures: 0, Errors: 0, Skipped: 0 BUILD SUCCESS 
+phase07-history-red.log | Tests run: 3, Failures: 3, Errors: 0, Skipped: 0 BUILD FAILURE 
+phase07-history-green.log | Tests run: 3, Failures: 0, Errors: 0, Skipped: 0 BUILD SUCCESS 
+phase07-cancel-red.log | Tests run: 12, Failures: 9, Errors: 0, Skipped: 0 BUILD FAILURE 
+phase07-cancel-green.log | Tests run: 12, Failures: 0, Errors: 0, Skipped: 0 BUILD SUCCESS 
+phase07-final-verify.log | Tests run: 66, Failures: 0, Errors: 0, Skipped: 0 BUILD SUCCESS 
+phase08-cache-red.log | Tests run: 5, Failures: 2, Errors: 0, Skipped: 0 BUILD FAILURE 
+phase08-cache-green.log | Tests run: 5, Failures: 0, Errors: 0, Skipped: 0 BUILD SUCCESS 
+phase08-red2.log | Tests run: 7, Failures: 2, Errors: 0, Skipped: 0 BUILD FAILURE 
+phase08-green2.log | Tests run: 7, Failures: 0, Errors: 0, Skipped: 0 BUILD SUCCESS 
+phase08-refine.log | 
+phase08-outage.log | Tests run: 1, Failures: 0, Errors: 0, Skipped: 0 BUILD SUCCESS 
+phase08-verify.log | Tests run: 76, Failures: 0, Errors: 0, Skipped: 0 BUILD SUCCESS 
+phase08-final-verify.log | Tests run: 76, Failures: 0, Errors: 0, Skipped: 0 BUILD SUCCESS 
+phase09-red1.log | BUILD FAILURE 
+phase09-green1.log | Tests run: 1, Failures: 1, Errors: 0, Skipped: 0 BUILD FAILURE 
+phase09-green1b.log | Tests run: 1, Failures: 0, Errors: 0, Skipped: 0 BUILD SUCCESS 
+phase09-red2.log | Tests run: 2, Failures: 1, Errors: 0, Skipped: 0 BUILD FAILURE 
+phase09-green2.log | Tests run: 2, Failures: 1, Errors: 0, Skipped: 0 BUILD FAILURE 
+phase09-green2b.log | Tests run: 2, Failures: 0, Errors: 0, Skipped: 0 BUILD SUCCESS 
+phase09-complete-focused.log | Tests run: 5, Failures: 0, Errors: 0, Skipped: 0 BUILD SUCCESS 
+phase09-refine.log | Tests run: 6, Failures: 0, Errors: 0, Skipped: 0 BUILD SUCCESS 
+phase09-verify.log | Tests run: 82, Failures: 1, Errors: 76, Skipped: 0 BUILD FAILURE 
+phase09-verify2.log | Tests run: 82, Failures: 0, Errors: 0, Skipped: 0 BUILD SUCCESS 
+phase09-backend-verify.log | Tests run: 82, Failures: 0, Errors: 0, Skipped: 0 BUILD SUCCESS 
+duplicate-test.log | Test Files  1 passed (1) Tests  1 passed | 1 skipped (2) 
+authflows.log | Test Files  1 failed (1) Tests  1 failed | 1 passed (2) 
+authflows-debug.log | Test Files  1 failed (1) Tests  1 failed | 1 passed (2) 
+auth-session-red.log | Test Files  1 passed (1) Tests  6 passed (6) 
+auth-infra-red.log | Test Files  1 failed (1) Tests  1 failed (1) 
+phase10-backend.log | BUILD SUCCESS 
+phase10-vite.log | 
+phase11a-red.log | Test Files  1 failed (1) Tests  7 failed (7) 
+phase11b-red.log | Test Files  1 failed (1) Tests  13 failed (13) 
+phase11c-red.log | Test Files  1 failed (1) Tests  17 failed (17) 

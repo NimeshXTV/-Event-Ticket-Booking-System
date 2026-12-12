@@ -1,0 +1,40 @@
+
+> frontend@0.0.0 dev
+> vite --host 127.0.0.1
+
+
+  VITE v8.4.2  ready in 183 ms
+
+  ➜  Local:   http://127.0.0.1:5173/
+6:26:52 PM [vite] (client) hmr update /src/index.css
+6:26:52 PM [vite] (client) hmr update /src/index.css
+6:27:31 PM [vite] (client) hmr update /src/index.css, /src/auth/AuthContext.tsx
+6:27:31 PM [vite] (client) hmr invalidate /src/auth/AuthContext.tsx Could not Fast Refresh (export "useAuth" removed)
+6:27:31 PM [vite] (client) hmr update /src/App.tsx, /src/auth/AuthPages.tsx
+6:27:31 PM [vite] (client) [console.error] [vite] SyntaxError: The requested module '/src/auth/AuthContext.tsx?t=1796993851524' does not provide an export named 'useAuth'
+6:27:31 PM [vite] (client) [console.error] [vite] Failed to reload /src/App.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above)
+6:27:31 PM [vite] (client) [console.error] [vite] SyntaxError: The requested module '/src/auth/AuthContext.tsx?t=1796993851524' does not provide an export named 'useAuth'
+6:27:31 PM [vite] (client) [console.error] [vite] Failed to reload /src/auth/AuthPages.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above)
+6:27:31 PM [vite] (client) hmr update /src/index.css, /src/auth/AuthPages.tsx
+6:27:31 PM [vite] (client) [Unhandled error] Error: AuthProvider is required
+ > useAuth src/auth/AuthContext.tsx:95:22
+    
+ > Protected src/App.tsx:11:23
+ > Object.react_stack_bottom_frame node_modules/react-dom/cjs/react-dom-client.development.js:28571:19
+ > renderWithHooks node_modules/react-dom/cjs/react-dom-client.development.js:8030:21
+ > updateFunctionComponent node_modules/react-dom/cjs/react-dom-client.development.js:10569:18
+ > beginWork node_modules/react-dom/cjs/react-dom-client.development.js:12205:17
+ > runWithFiberInDEV node_modules/react-dom/cjs/react-dom-client.development.js:1045:29
+ > performUnitOfWork node_modules/react-dom/cjs/react-dom-client.development.js:19176:21
+ > workLoopSync node_modules/react-dom/cjs/react-dom-client.development.js:19004:40
+ > renderRootSync node_modules/react-dom/cjs/react-dom-client.development.js:18985:10
+
+6:27:31 PM [vite] (client) [console.warn] An error occurred in the <Protected> component.
+
+Consider adding an error boundary to your tree to customize error handling behavior.
+Visit https://react.dev/link/error-boundaries to learn more about error boundaries.
+
+6:27:31 PM [vite] (client) hmr update /src/App.tsx, /src/index.css
+6:27:31 PM [vite] (client) hmr update /src/index.css
+6:27:40 PM [vite] (client) hmr update /src/index.css, /src/auth/AuthContext.tsx
+6:29:00 PM [vite] (client) hmr update /src/index.css

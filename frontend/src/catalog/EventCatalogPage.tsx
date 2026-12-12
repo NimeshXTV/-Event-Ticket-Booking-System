@@ -1,9 +1,10 @@
-import { useEffect, useRef, useState } from 'react'
+import { useRef, useState } from 'react'
 import type { FormEvent } from 'react'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { Link, useParams } from 'react-router-dom'
 import { useAuth } from '../auth/auth-state'
 import { ApiError } from '../api/client'
+import { useModalFocus } from '../components/useModalFocus'
 
 type EventSummary = {
   id: number
@@ -93,31 +94,12 @@ function BookingReview({ event, onClose, onConfirmed }: {
   const [pending, setPending] = useState(false)
   const inFlight = useRef(false)
   const dialogRef = useRef<HTMLDivElement>(null)
-  const quantityRef = useRef<HTMLInputElement>(null)
-  const confirmRef = useRef<HTMLButtonElement>(null)
   const key = useRef(newBookingKey())
   const intent = useRef<number | null>(null)
   const count = Number(quantity)
   const valid = Number.isSafeInteger(count) && count >= 1 && count <= event.availableSeats
 
-  useEffect(() => {
-    if (pending) dialogRef.current?.focus()
-  }, [pending])
-
-  const handleDialogKeyDown = (keyEvent: React.KeyboardEvent<HTMLDivElement>) => {
-    if (keyEvent.key === 'Escape' && !pending) onClose()
-    if (keyEvent.key !== 'Tab') return
-    if (pending) {
-      keyEvent.preventDefault()
-      dialogRef.current?.focus()
-    } else if (keyEvent.shiftKey && document.activeElement === quantityRef.current) {
-      keyEvent.preventDefault()
-      confirmRef.current?.focus()
-    } else if (!keyEvent.shiftKey && document.activeElement === confirmRef.current) {
-      keyEvent.preventDefault()
-      quantityRef.current?.focus()
-    }
-  }
+  const { onDialogKeyDown, onBackdropMouseDown } = useModalFocus(dialogRef, pending, onClose)
 
   const changeQuantity = (value: string) => {
     setQuantity(value)
@@ -133,6 +115,9 @@ function BookingReview({ event, onClose, onConfirmed }: {
       setError(`Ticket quantity must be a whole number between 1 and ${event.availableSeats}.`)
       return
     }
+    // Retrying the same quantity reuses the key, so after a network failure with an unknown outcome
+    // the server replays the original booking instead of creating a second one. A different
+    // quantity is a new booking intent and gets a new key.
     if (intent.current !== count) {
       key.current = newBookingKey()
       intent.current = count
@@ -160,14 +145,14 @@ function BookingReview({ event, onClose, onConfirmed }: {
     }
   }
 
-  return <div className="booking-backdrop" role="presentation">
+  return <div className="booking-backdrop" role="presentation" onMouseDown={onBackdropMouseDown}>
     <div className="booking-dialog" role="dialog" aria-modal="true" aria-labelledby="booking-review-title"
-      ref={dialogRef} tabIndex={-1} onKeyDown={handleDialogKeyDown}>
+      ref={dialogRef} tabIndex={-1} onKeyDown={onDialogKeyDown}>
       <span className="overline">YOUR TICKETS</span>
       <h2 id="booking-review-title">Review booking</h2>
       <p className="booking-event-name">{event.name}</p>
       <label className="booking-quantity">Ticket quantity
-        <input ref={quantityRef} autoFocus type="number" min="1" max={event.availableSeats} step="1" value={quantity}
+        <input autoFocus type="number" min="1" max={event.availableSeats} step="1" value={quantity}
           disabled={pending || ambiguous} onChange={changeEvent => changeQuantity(changeEvent.target.value)} />
       </label>
       <div className="booking-total"><span>Estimated total</span><strong>{valid ? formatPrice(event.ticketPrice * count) : '—'}</strong></div>
@@ -176,7 +161,7 @@ function BookingReview({ event, onClose, onConfirmed }: {
       {ambiguous && <p className="booking-note">The server may have completed this booking. Retry this request with the same key to check its result.</p>}
       <div className="booking-actions">
         <button type="button" className="catalog-clear" disabled={pending} onClick={onClose}>Cancel</button>
-        <button ref={confirmRef} type="button" className="event-book-button" disabled={pending} onClick={() => void submit()}>
+        <button type="button" className="event-book-button" disabled={pending} onClick={() => void submit()}>
           {pending ? 'Confirming booking…' : ambiguous ? 'Retry booking' : 'Confirm booking'}
         </button>
       </div>

@@ -1,0 +1,759 @@
+
+> frontend@0.0.0 test
+> vitest run --run src/AuthFlows.test.tsx
+
+
+ RUN  v5.1.2 /home/nimesh/IncubyteAssessment/Event-Ticket-Booking-System/frontend
+
+ ❯ src/AuthFlows.test.tsx (2 tests | 1 failed) 1314ms
+   ❯ registration (2)
+     × shows a duplicate email problem without losing the entered values 1109ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/AuthFlows.test.tsx > registration > shows a duplicate email problem without losing the entered values
+TestingLibraryElementError: Unable to find role="alert"
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"auth-page"[39m
+    [36m>[39m
+      [36m<section[39m
+        [33maria-label[39m=[32m"EventBook introduction"[39m
+        [33mclass[39m=[32m"auth-story"[39m
+      [36m>[39m
+        [36m<a[39m
+          [33mclass[39m=[32m"brand brand-light"[39m
+          [33mdata-discover[39m=[32m"true"[39m
+          [33mhref[39m=[32m"/login"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"brand-mark"[39m
+          [36m>[39m
+            [0m✦[0m
+          [36m</span>[39m
+          [0m EventBook[0m
+        [36m</a>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"story-copy"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"eyebrow"[39m
+          [36m>[39m
+            [0mYOUR NEXT MOMENT STARTS HERE[0m
+          [36m</span>[39m
+          [36m<h1>[39m
+            [0mMake room for[0m
+            [36m<br />[39m
+            [36m<em>[39m
+              [0mthe remarkable.[0m
+            [36m</em>[39m
+          [36m</h1>[39m
+          [36m<p>[39m
+            [0mDiscover what moves you. Save your place. Show up for the moments you will remember.[0m
+          [36m</p>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"story-footer"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"story-orbit"[39m
+          [36m>[39m
+            [0m✺[0m
+          [36m</span>[39m
+          [36m<span>[39m
+            [0mCurated experiences, made effortless.[0m
+          [36m</span>[39m
+        [36m</div>[39m
+      [36m</section>[39m
+      [36m<main[39m
+        [33mclass[39m=[32m"auth-main"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"auth-mobile-brand"[39m
+        [36m>[39m
+          [36m<a[39m
+            [33mclass[39m=[32m"brand"[39m
+            [33mdata-discover[39m=[32m"true"[39m
+            [33mhref[39m=[32m"/login"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"brand-mark"[39m
+            [36m>[39m
+              [0m✦[0m
+            [36m</span>[39m
+            [0m EventBook[0m
+          [36m</a>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"auth-card"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"auth-card-top"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"overline"[39m
+            [36m>[39m
+              [0mEVENTBOOK ACCOUNT[0m
+            [36m</span>[39m
+            [36m<h2>[39m
+              [0mWelcome back[0m
+            [36m</h2>[39m
+            [36m<p>[39m
+              [0mSign in to continue your story.[0m
+            [36m</p>[39m
+          [36m</div>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"success-note"[39m
+            [33mrole[39m=[32m"status"[39m
+          [36m>[39m
+            [0mAccount created. Please sign in.[0m
+          [36m</p>[39m
+          [36m<form[39m
+            [33mnovalidate[39m=[32m""[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"field"[39m
+            [36m>[39m
+              [36m<label[39m
+                [33mfor[39m=[32m"email"[39m
+              [36m>[39m
+                [0mEmail[0m
+              [36m</label>[39m
+              [36m<input[39m
+                [33maria-invalid[39m=[32m"false"[39m
+                [33mautocomplete[39m=[32m"email"[39m
+                [33mid[39m=[32m"email"[39m
+                [33mname[39m=[32m"email"[39m
+                [33mplaceholder[39m=[32m"you@example.com"[39m
+                [33mtype[39m=[32m"email"[39m
+              [36m/>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"field"[39m
+            [36m>[39m
+              [36m<label[39m
+                [33mfor[39m=[32m"password"[39m
+              [36m>[39m
+                [0mPassword[0m
+              [36m</label>[39m
+              [36m<input[39m
+                [33maria-invalid[39m=[32m"false"[39m
+                [33mautocomplete[39m=[32m"current-password"[39m
+                [33mid[39m=[32m"password"[39m
+                [33mname[39m=[32m"password"[39m
+                [33mplaceholder[39m=[32m"Your password"[39m
+                [33mtype[39m=[32m"password"[39m
+              [36m/>[39m
+            [36m</div>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"button "[39m
+              [33mtype[39m=[32m"submit"[39m
+            [36m>[39m
+              [0mSign in[0m
+              [0m [0m
+              [36m<span[39m
+                [33maria-hidden[39m=[32m"true"[39m
+              [36m>[39m
+                [0m→[0m
+              [36m</span>[39m
+            [36m</button>[39m
+          [36m</form>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"auth-switch"[39m
+          [36m>[39m
+            [0mNew to EventBook? [0m
+            [36m<a[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/register"[39m
+            [36m>[39m
+              [0mCreate an account[0m
+            [36m</a>[39m
+          [36m</p>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"auth-footnote"[39m
+        [36m>[39m
+          [0mA little less planning. A lot more living.[0m
+        [36m</div>[39m
+      [36m</main>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"auth-page"[39m
+    [36m>[39m
+      [36m<section[39m
+        [33maria-label[39m=[32m"EventBook introduction"[39m
+        [33mclass[39m=[32m"auth-story"[39m
+      [36m>[39m
+        [36m<a[39m
+          [33mclass[39m=[32m"brand brand-light"[39m
+          [33mdata-discover[39m=[32m"true"[39m
+          [33mhref[39m=[32m"/login"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"brand-mark"[39m
+          [36m>[39m
+            [0m✦[0m
+          [36m</span>[39m
+          [0m EventBook[0m
+        [36m</a>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"story-copy"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"eyebrow"[39m
+          [36m>[39m
+            [0mYOUR NEXT MOMENT STARTS HERE[0m
+          [36m</span>[39m
+          [36m<h1>[39m
+            [0mMake room for[0m
+            [36m<br />[39m
+            [36m<em>[39m
+              [0mthe remarkable.[0m
+            [36m</em>[39m
+          [36m</h1>[39m
+          [36m<p>[39m
+            [0mDiscover what moves you. Save your place. Show up for the moments you will remember.[0m
+          [36m</p>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"story-footer"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"story-orbit"[39m
+          [36m>[39m
+            [0m✺[0m
+          [36m</span>[39m
+          [36m<span>[39m
+            [0mCurated experiences, made effortless.[0m
+          [36m</span>[39m
+        [36m</div>[39m
+      [36m</section>[39m
+      [36m<main[39m
+        [33mclass[39m=[32m"auth-main"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"auth-mobile-brand"[39m
+        [36m>[39m
+          [36m<a[39m
+            [33mclass[39m=[32m"brand"[39m
+            [33mdata-discover[39m=[32m"true"[39m
+            [33mhref[39m=[32m"/login"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"brand-mark"[39m
+            [36m>[39m
+              [0m✦[0m
+            [36m</span>[39m
+            [0m EventBook[0m
+          [36m</a>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"auth-card"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"auth-card-top"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"overline"[39m
+            [36m>[39m
+              [0mEVENTBOOK ACCOUNT[0m
+            [36m</span>[39m
+            [36m<h2>[39m
+              [0mCreate your account[0m
+            [36m</h2>[39m
+            [36m<p>[39m
+              [0mYour ticket to extraordinary starts here.[0m
+            [36m</p>[39m
+          [36m</div>[39m
+          [36m<form[39m
+            [33mnovalidate[39m=[32m""[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"field"[39m
+            [36m>[39m
+              [36m<label[39m
+                [33mfor[39m=[32m"name"[39m
+              [36m>[39m
+                [0mName[0m
+              [36m</label>[39m
+              [36m<input[39m
+                [33maria-invalid[39m=[32m"false"[39m
+                [33mautocomplete[39m=[32m"name"[39m
+                [33mid[39m=[32m"name"[39m
+                [33mname[39m=[32m"name"[39m
+                [33mplaceholder[39m=[32m"Your full name"[39m
+              [36m/>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"field"[39m
+            [36m>[39m
+              [36m<label[39m
+                [33mfor[39m=[32m"email"[39m
+              [36m>[39m
+                [0mEmail[0m
+              [36m</label>[39m
+              [36m<input[39m
+                [33maria-describedby[39m=[32m"email-error"[39m
+                [33maria-invalid[39m=[32m"true"[39m
+                [33mautocomplete[39m=[32m"email"[39m
+                [33mid[39m=[32m"email"[39m
+                [33mname[39m=[32m"email"[39m
+                [33mplaceholder[39m=[32m"you@example.com"[39m
+                [33mtype[39m=[32m"email"[39m
+              [36m/>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"field-error"[39m
+                [33mid[39m=[32m"email-error"[39m
+              [36m>[39m
+                [0mEmail is required[0m
+              [36m</span>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"field"[39m
+            [36m>[39m
+              [36m<label[39m
+                [33mfor[39m=[32m"password"[39m
+              [36m>[39m
+                [0mPassword[0m
+              [36m</label>[39m
+              [36m<input[39m
+                [33maria-describedby[39m=[32m"password-error"[39m
+                [33maria-invalid[39m=[32m"true"[39m
+                [33mautocomplete[39m=[32m"new-password"[39m
+                [33mid[39m=[32m"password"[39m
+                [33mname[39m=[32m"password"[39m
+                [33mplaceholder[39m=[32m"At least 8 characters"[39m
+                [33mtype[39m=[32m"password"[39m
+              [36m/>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"field-error"[39m
+                [33mid[39m=[32m"password-error"[39m
+              [36m>[39m
+                [0mPassword is required[0m
+              [36m</span>[39m
+            [36m</div>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"form-hint"[39m
+            [36m>[39m
+              [0mUse 8–72 characters. Passwords have a 72-byte limit.[0m
+            [36m</p>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"button "[39m
+              [33mtype[39m=[32m"submit"[39m
+            [36m>[39m
+              [0mCreate account[0m
+              [0m [0m
+              [36m<span[39m
+                [33maria-hidden[39m=[32m"true"[39m
+              [36m>[39m
+                [0m→[0m
+              [36m</span>[39m
+            [36m</button>[39m
+          [36m</form>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"auth-switch"[39m
+          [36m>[39m
+            [0mAlready have an account? [0m
+            [36m<a[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/login"[39m
+            [36m>[39m
+              [0mSign in[0m
+            [36m</a>[39m
+          [36m</p>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"auth-footnote"[39m
+        [36m>[39m
+          [0mA little less planning. A lot more living.[0m
+        [36m</div>[39m
+      [36m</main>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"auth-page"[39m
+    [36m>[39m
+      [36m<section[39m
+        [33maria-label[39m=[32m"EventBook introduction"[39m
+        [33mclass[39m=[32m"auth-story"[39m
+      [36m>[39m
+        [36m<a[39m
+          [33mclass[39m=[32m"brand brand-light"[39m
+          [33mdata-discover[39m=[32m"true"[39m
+          [33mhref[39m=[32m"/login"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"brand-mark"[39m
+          [36m>[39m
+            [0m✦[0m
+          [36m</span>[39m
+          [0m EventBook[0m
+        [36m</a>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"story-copy"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"eyebrow"[39m
+          [36m>[39m
+            [0mYOUR NEXT MOMENT STARTS HERE[0m
+          [36m</span>[39m
+          [36m<h1>[39m
+            [0mMake room for[0m
+            [36m<br />[39m
+            [36m<em>[39m
+              [0mthe remarkable.[0m
+            [36m</em>[39m
+          [36m</h1>[39m
+          [36m<p>[39m
+            [0mDiscover what moves you. Save your place. Show up for the moments you will remember.[0m
+          [36m</p>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"story-footer"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"story-orbit"[39m
+          [36m>[39m
+            [0m✺[0m
+          [36m</span>[39m
+          [36m<span>[39m
+            [0mCurated experiences, made effortless.[0m
+          [36m</span>[39m
+        [36m</div>[39m
+      [36m</section>[39m
+      [36m<main[39m
+        [33mclass[39m=[32m"auth-main"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"auth-mobile-brand"[39m
+        [36m>[39m
+          [36m<a[39m
+            [33mclass[39m=[32m"brand"[39m
+            [33mdata-discover[39m=[32m"true"[39m
+            [33mhref[39m=[32m"/login"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"brand-mark"[39m
+            [36m>[39m
+              [0m✦[0m
+            [36m</span>[39m
+            [0m EventBook[0m
+          [36m</a>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"auth-card"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"auth-card-top"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"overline"[39m
+            [36m>[39m
+              [0mEVENTBOOK ACCOUNT[0m
+            [36m</span>[39m
+            [36m<h2>[39m
+              [0mWelcome back[0m
+            [36m</h2>[39m
+            [36m<p>[39m
+              [0mSign in to continue your story.[0m
+            [36m</p>[39m
+          [36m</div>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"success-note"[39m
+            [33mrole[39m=[32m"status"[39m
+          [36m>[39m
+            [0mAccount created. Please sign in.[0m
+          [36m</p>[39m
+          [36m<form[39m
+            [33mnovalidate[39m=[32m""[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"field"[39m
+            [36m>[39m
+              [36m<label[39m
+                [33mfor[39m=[32m"email"[39m
+              [36m>[39m
+                [0mEmail[0m
+              [36m</label>[39m
+              [36m<input[39m
+                [33maria-invalid[39m=[32m"false"[39m
+                [33mautocomplete[39m=[32m"email"[39m
+                [33mid[39m=[32m"email"[39m
+                [33mname[39m=[32m"email"[39m
+                [33mplaceholder[39m=[32m"you@example.com"[39m
+                [33mtype[39m=[32m"email"[39m
+              [36m/>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"field"[39m
+            [36m>[39m
+              [36m<label[39m
+                [33mfor[39m=[32m"password"[39m
+              [36m>[39m
+                [0mPassword[0m
+              [36m</label>[39m
+              [36m<input[39m
+                [33maria-invalid[39m=[32m"false"[39m
+                [33mautocomplete[39m=[32m"current-password"[39m
+                [33mid[39m=[32m"password"[39m
+                [33mname[39m=[32m"password"[39m
+                [33mplaceholder[39m=[32m"Your password"[39m
+                [33mtype[39m=[32m"password"[39m
+              [36m/>[39m
+            [36m</div>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"button "[39m
+              [33mtype[39m=[32m"submit"[39m
+            [36m>[39m
+              [0mSign in[0m
+              [0m [0m
+              [36m<span[39m
+                [33maria-hidden[39m=[32m"true"[39m
+              [36m>[39m
+                [0m→[0m
+              [36m</span>[39m
+            [36m</button>[39m
+          [36m</form>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"auth-switch"[39m
+          [36m>[39m
+            [0mNew to EventBook? [0m
+            [36m<a[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/register"[39m
+            [36m>[39m
+              [0mCreate an account[0m
+            [36m</a>[39m
+          [36m</p>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"auth-footnote"[39m
+        [36m>[39m
+          [0mA little less planning. A lot more living.[0m
+        [36m</div>[39m
+      [36m</main>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"auth-page"[39m
+    [36m>[39m
+      [36m<section[39m
+        [33maria-label[39m=[32m"EventBook introduction"[39m
+        [33mclass[39m=[32m"auth-story"[39m
+      [36m>[39m
+        [36m<a[39m
+          [33mclass[39m=[32m"brand brand-light"[39m
+          [33mdata-discover[39m=[32m"true"[39m
+          [33mhref[39m=[32m"/login"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"brand-mark"[39m
+          [36m>[39m
+            [0m✦[0m
+          [36m</span>[39m
+          [0m EventBook[0m
+        [36m</a>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"story-copy"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"eyebrow"[39m
+          [36m>[39m
+            [0mYOUR NEXT MOMENT STARTS HERE[0m
+          [36m</span>[39m
+          [36m<h1>[39m
+            [0mMake room for[0m
+            [36m<br />[39m
+            [36m<em>[39m
+              [0mthe remarkable.[0m
+            [36m</em>[39m
+          [36m</h1>[39m
+          [36m<p>[39m
+            [0mDiscover what moves you. Save your place. Show up for the moments you will remember.[0m
+          [36m</p>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"story-footer"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"story-orbit"[39m
+          [36m>[39m
+            [0m✺[0m
+          [36m</span>[39m
+          [36m<span>[39m
+            [0mCurated experiences, made effortless.[0m
+          [36m</span>[39m
+        [36m</div>[39m
+      [36m</section>[39m
+      [36m<main[39m
+        [33mclass[39m=[32m"auth-main"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"auth-mobile-brand"[39m
+        [36m>[39m
+          [36m<a[39m
+            [33mclass[39m=[32m"brand"[39m
+            [33mdata-discover[39m=[32m"true"[39m
+            [33mhref[39m=[32m"/login"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"brand-mark"[39m
+            [36m>[39m
+              [0m✦[0m
+            [36m</span>[39m
+            [0m EventBook[0m
+          [36m</a>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"auth-card"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"auth-card-top"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"overline"[39m
+            [36m>[39m
+              [0mEVENTBOOK ACCOUNT[0m
+            [36m</span>[39m
+            [36m<h2>[39m
+              [0mCreate your account[0m
+            [36m</h2>[39m
+            [36m<p>[39m
+              [0mYour ticket to extraordinary starts here.[0m
+            [36m</p>[39m
+          [36m</div>[39m
+          [36m<form[39m
+            [33mnovalidate[39m=[32m""[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"field"[39m
+            [36m>[39m
+              [36m<label[39m
+                [33mfor[39m=[32m"name"[39m
+              [36m>[39m
+                [0mName[0m
+              [36m</label>[39m
+              [36m<input[39m
+                [33maria-invalid[39m=[32m"false"[39m
+                [33mautocomplete[39m=[32m"name"[39m
+                [33mid[39m=[32m"name"[39m
+                [33mname[39m=[32m"name"[39m
+                [33mplaceholder[39m=[32m"Your full name"[39m
+              [36m/>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"field"[39m
+            [36m>[39m
+              [36m<label[39m
+                [33mfor[39m=[32m"email"[39m
+              [36m>[39m
+                [0mEmail[0m
+              [36m</label>[39m
+              [36m<input[39m
+                [33maria-describedby[39m=[32m"email-error"[39m
+                [33maria-invalid[39m=[32m"true"[39m
+                [33mautocomplete[39m=[32m"email"[39m
+                [33mid[39m=[32m"email"[39m
+                [33mname[39m=[32m"email"[39m
+                [33mplaceholder[39m=[32m"you@example.com"[39m
+                [33mtype[39m=[32m"email"[39m
+              [36m/>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"field-error"[39m
+                [33mid[39m=[32m"email-error"[39m
+              [36m>[39m
+                [0mEmail is required[0m
+              [36m</span>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"field"[39m
+            [36m>[39m
+              [36m<label[39m
+                [33mfor[39m=[32m"password"[39m
+              [36m>[39m
+                [0mPassword[0m
+              [36m</label>[39m
+              [36m<input[39m
+                [33maria-describedby[39m=[32m"password-error"[39m
+                [33maria-invalid[39m=[32m"true"[39m
+                [33mautocomplete[39m=[32m"new-password"[39m
+                [33mid[39m=[32m"password"[39m
+                [33mname[39m=[32m"password"[39m
+                [33mplaceholder[39m=[32m"At least 8 characters"[39m
+                [33mtype[39m=[32m"password"[39m
+              [36m/>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"field-error"[39m
+                [33mid[39m=[32m"password-error"[39m
+              [36m>[39m
+                [0mPassword is required[0m
+              [36m</span>[39m
+            [36m</div>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"form-hint"[39m
+            [36m>[39m
+              [0mUse 8–72 characters. Passwords have a 72-byte limit.[0m
+            [36m</p>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"button "[39m
+              [33mtype[39m=[32m"submit"[39m
+            [36m>[39m
+              [0mCreate account[0m
+              [0m [0m
+              [36m<span[39m
+                [33maria-hidden[39m=[32m"true"[39m
+              [36m>[39m
+                [0m→[0m
+              [36m</span>[39m
+            [36m</button>[39m
+          [36m</form>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"auth-switch"[39m
+          [36m>[39m
+            [0mAlready have an account? [0m
+            [36m<a[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/login"[39m
+            [36m>[39m
+              [0mSign in[0m
+            [36m</a>[39m
+          [36m</p>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"auth-footnote"[39m
+        [36m>[39m
+          [0mA little less planning. A lot more living.[0m
+        [36m</div>[39m
+      [36m</main>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ src/AuthFlows.test.tsx:54:25
+     52|     await user.type(screen.getByLabelText(/^password$/i), 'securePass1…
+     53|     await user.click(screen.getByRole('button', { name: /create accoun…
+     54|     expect(await screen.findByRole('alert')).toHaveTextContent('Email …
+       |                         ^
+     55|     expect(screen.getByLabelText(/^email$/i)).toHaveValue('nimesh@exam…
+     56|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed (2)
+   Start at  18:18:12
+   Duration  1.83s (tests 75%, environment 17%, import 4%, setup 3%, transform 1%)
+

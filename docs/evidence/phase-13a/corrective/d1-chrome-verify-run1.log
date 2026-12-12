@@ -1,0 +1,25 @@
+Phase 13A D1 Chrome verification (built-in browser pane, Chromium), 2026-12-12
+App: Vite dev server on localhost:5173 proxying the local backend; branch chore/final-qa-documentation at 97ab9a8.
+Signed in as the disposable Phase 12C customer (example.test). Desktop viewport 1024 px.
+Key presses were real keyboard events from the automation tool; focus was read with document.activeElement after each step.
+
+Booking review dialog (Discover > "Book tickets for Phase 11 Showcase 11"):
+  after backdrop click: INPUT (quantity) | inDialog=true
+  Shift+Tab x4: Confirm booking, Cancel, INPUT, Confirm booking | all inDialog=true
+  Tab x3: INPUT, Cancel, Confirm booking | all inDialog=true
+  header hit-test with page scrolled (scrollY=609): visible menu button -> booking-backdrop; other header controls off-screen
+  header hit-test at top: EventBook, Home, Discover, My Bookings, Log out -> all hit booking-backdrop
+  real click at the Log out position: dialog still open, still on /events, focus Confirm booking (inDialog=true)
+  Escape: dialog closed, focus returned to "Book tickets for Phase 11 Showcase 11"
+
+To exercise cancellation, one disposable booking was created through the UI: booking #13, 1 ticket, Phase 11 Showcase 11. It was left confirmed.
+
+Cancellation dialog (My Bookings > "Cancel booking #13"):
+  after backdrop click: Keep booking | inDialog=true
+  Shift+Tab x3: Confirm cancellation, Keep booking, Confirm cancellation | all inDialog=true
+  Tab x3: Keep booking, Confirm cancellation, Keep booking | all inDialog=true
+  header hit-test at top: EventBook, Home, Discover, My Bookings, Log out -> all hit booking-backdrop
+  real click at the Log out position: dialog still open, still on /bookings, focus Keep booking (inDialog=true)
+  Escape: dialog closed, focus returned to "Cancel booking #13"; booking not cancelled
+
+Administrative deletion dialog: not verified in Chrome in this run. Reading the local admin test password was blocked, so no admin session was available.

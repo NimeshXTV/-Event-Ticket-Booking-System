@@ -1,0 +1,35 @@
+
+> frontend@0.0.0 test
+> vitest run --run src/AuthInfrastructure.test.tsx
+
+
+ RUN  v5.1.2 /home/nimesh/IncubyteAssessment/Event-Ticket-Booking-System/frontend
+
+ ❯ src/AuthInfrastructure.test.tsx (1 test | 1 failed) 91ms
+   × attaches the bearer token, clears private cache, and explains an expired session 90ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/AuthInfrastructure.test.tsx > attaches the bearer token, clears private cache, and explains an expired session
+Error: expect(element).toHaveTextContent()
+
+Expected element to have text content:
+  /session expired/i
+Received:
+
+ ❯ src/AuthInfrastructure.test.tsx:45:40
+     43|   await waitFor(() => expect(screen.getByTestId('identity')).toHaveTex…
+     44|   expect(cache.getQueryData(['my-bookings'])).toBeUndefined()
+     45|   expect(screen.getByTestId('notice')).toHaveTextContent(/session expi…
+       |                                        ^
+     46| })
+     47|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  18:22:21
+   Duration  605ms (environment 56%, tests 17%, import 11%, setup 8%, transform 7%)
+

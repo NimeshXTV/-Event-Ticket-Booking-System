@@ -119,6 +119,39 @@ describe('booking eligibility and review', () => {
     expect(quantity).toHaveFocus()
   })
 
+  test('keeps focus inside the review dialog after a backdrop click so background controls stay unreachable', async () => {
+    const fetchMock = vi.fn().mockResolvedValueOnce(login()).mockResolvedValueOnce(json(200, event()))
+    const user = await openDetails(fetchMock)
+    const trigger = screen.getByRole('button', { name: 'Book tickets' })
+    const dialog = await openReview(user)
+    await user.click(dialog.parentElement!)
+    expect(dialog.contains(document.activeElement)).toBe(true)
+    for (const shift of [true, true, true, false, false, false]) {
+      await user.tab({ shift })
+      expect(dialog.contains(document.activeElement)).toBe(true)
+    }
+    await user.keyboard('{Escape}')
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+    expect(trigger).toHaveFocus()
+    expect(screen.getByRole('button', { name: 'Log out' })).toBeInTheDocument()
+  })
+
+  test('keeps keyboard focus inside the dialog when quantity is locked after an ambiguous failure', async () => {
+    const fetchMock = vi.fn().mockResolvedValueOnce(login()).mockResolvedValueOnce(json(200, event()))
+      .mockRejectedValueOnce(new TypeError('offline'))
+    const user = await openDetails(fetchMock)
+    const dialog = await submitReview(user)
+    const retry = await within(dialog).findByRole('button', { name: /retry booking/i })
+    const cancel = within(dialog).getByRole('button', { name: 'Cancel' })
+    expect(within(dialog).getByRole('spinbutton', { name: /ticket quantity/i })).toBeDisabled()
+    expect(dialog).toHaveFocus()
+    await user.tab({ shift: true }); expect(retry).toHaveFocus()
+    await user.tab({ shift: true }); expect(cancel).toHaveFocus()
+    await user.tab({ shift: true }); expect(retry).toHaveFocus()
+    await user.tab(); expect(cancel).toHaveFocus()
+    await user.tab(); expect(retry).toHaveFocus()
+  })
+
   test('returns focus to the detail booking button after Cancel or Escape', async () => {
     const fetchMock = vi.fn().mockResolvedValueOnce(login()).mockResolvedValueOnce(json(200, event()))
     const user = await openDetails(fetchMock)

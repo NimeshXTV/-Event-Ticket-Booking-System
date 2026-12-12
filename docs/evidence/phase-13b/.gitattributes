@@ -1,0 +1,3 @@
+# Raw execution evidence is kept byte for byte: no line-ending conversion
+# and no whitespace checks.
+* -text -whitespace

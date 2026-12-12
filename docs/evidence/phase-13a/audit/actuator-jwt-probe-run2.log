@@ -1,0 +1,11 @@
+admin GET /actuator -> 200 {"_links":{"self":{"href":"http://localhost:8080/actuator","templated":false},"health":{"href":"http://localhost:8080/actuator/health","temp
+admin GET /actuator/health -> 200 {"groups":["liveness","readiness"],"status":"UP"}
+admin GET /actuator/env -> 404 {"detail":"No static resource actuator/env.","instance":"/actuator/env","status":404,"title":"Not Found"}
+admin GET /v3/api-docs -> 200 {"openapi":"3.1.0","info":{"title":"OpenAPI definition","version":"v0"},"servers":[{"url":"http://localhost:8080","description":"Generated s
+alg=none ADMIN token POST /api/events -> 401
+wrong-key HS256 ADMIN token -> 401
+issued token claim names: ['exp', 'iat', 'role', 'sub'] lifetime s: 1800
+login unknown user -> 401 Invalid credentials
+admin invalid create -> 400 Invalid request content.
+page size 1000 -> 400 Page must be nonnegative and size must be between 1 and 100
+register with role ADMIN -> 201 USER

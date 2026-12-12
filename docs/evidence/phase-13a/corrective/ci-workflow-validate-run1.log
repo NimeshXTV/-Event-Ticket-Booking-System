@@ -1,0 +1,4 @@
+yaml ok; jobs: ['backend', 'frontend']
+backend ['actions/checkout@v7', 'actions/setup-java@v6', './mvnw -B verify', 'actions/upload-artifact@v7']
+frontend ['actions/checkout@v7', 'actions/setup-node@v7', 'npm ci', 'npm run lint', 'npm test', 'npm run build']
+actionlint not installed

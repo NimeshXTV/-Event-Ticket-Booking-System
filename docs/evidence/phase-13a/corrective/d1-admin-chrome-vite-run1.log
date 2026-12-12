@@ -1,0 +1,88 @@
+2:10:13 pm [vite] (client) Re-optimizing dependencies because lockfile has changed
+
+  VITE v8.4.2  ready in 863 ms
+
+  ➜  Local:   http://localhost:5173/
+  ➜  Network: use --host to expose
+2:10:14 pm [vite] (client) [optimizer] bundling dependencies...
+2:10:17 pm [vite] http proxy error: /api/events
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1638:16)
+2:10:19 pm [vite] http proxy error: /api/events
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1638:16)
+2:10:20 pm [vite] http proxy error: /api/events
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1638:16)
+2:10:21 pm [vite] http proxy error: /api/events
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1638:16)
+2:10:22 pm [vite] http proxy error: /api/events
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1638:16)
+2:10:23 pm [vite] http proxy error: /api/events
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1638:16)
+2:10:24 pm [vite] http proxy error: /api/events
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1638:16)
+2:10:25 pm [vite] http proxy error: /api/events
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1638:16)
+2:10:26 pm [vite] http proxy error: /api/events
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1638:16)
+2:10:27 pm [vite] http proxy error: /api/events
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1638:16)
+2:10:28 pm [vite] http proxy error: /api/events
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1638:16)
+2:10:29 pm [vite] http proxy error: /api/events
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1638:16)
+2:10:30 pm [vite] http proxy error: /api/events
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1638:16)
+2:10:31 pm [vite] http proxy error: /api/events
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1638:16)
+2:10:32 pm [vite] http proxy error: /api/events
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1638:16)
+2:10:33 pm [vite] http proxy error: /api/events
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1638:16)
+2:10:34 pm [vite] http proxy error: /api/events
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1638:16)
+2:10:35 pm [vite] http proxy error: /api/events
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1638:16)
+2:10:36 pm [vite] http proxy error: /api/events
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1638:16)
+2:10:37 pm [vite] http proxy error: /api/events
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1638:16)
+2:10:38 pm [vite] http proxy error: /api/events
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1638:16)
+2:10:39 pm [vite] http proxy error: /api/events
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1638:16)
+2:10:40 pm [vite] http proxy error: /api/events
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1638:16)
+2:10:41 pm [vite] http proxy error: /api/events
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1638:16)
+2:10:42 pm [vite] http proxy error: /api/events
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1638:16)
+2:10:44 pm [vite] http proxy error: /api/events
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1638:16)
+2:10:45 pm [vite] http proxy error: /api/events
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1638:16)
