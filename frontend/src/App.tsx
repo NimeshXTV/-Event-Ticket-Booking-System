@@ -7,6 +7,7 @@ import { LoginPage, RegisterPage } from './auth/AuthPages'
 import { EventCatalogPage, EventDetailPage } from './catalog/EventCatalogPage'
 import { BookingHistoryPage } from './bookings/BookingHistoryPage'
 import { AdminEventsPage } from './admin/AdminEventsPage'
+import { ThemeProvider } from './theme/ThemeContext'
 
 function Protected({ admin = false }: { admin?: boolean }) {
   const { identity } = useAuth()
@@ -72,7 +73,7 @@ function AppRoutes() {
 
 function App() {
   const [queryClient] = useState(() => new QueryClient({ defaultOptions: { queries: { retry: false } } }))
-  return <QueryClientProvider client={queryClient}><AuthProvider><BrowserRouter><AppRoutes /></BrowserRouter></AuthProvider></QueryClientProvider>
+  return <ThemeProvider><QueryClientProvider client={queryClient}><AuthProvider><BrowserRouter><AppRoutes /></BrowserRouter></AuthProvider></QueryClientProvider></ThemeProvider>
 }
 
 export default App

@@ -6,6 +6,12 @@
     <meta name="theme-color" content="#F8FAFC" />
     <meta name="description" content="EventBook — discover and book experiences worth remembering." />
     <title>EventBook — moments worth showing up for</title>
+    <script>
+      // Apply the saved theme before the app loads so dark mode does not flash light first.
+      // Mirrors readStoredTheme in src/theme/theme-state.ts.
+      try { document.documentElement.dataset.theme = localStorage.getItem('eventbook.theme') === 'dark' ? 'dark' : 'light' }
+      catch { document.documentElement.dataset.theme = 'light' }
+    </script>
   </head>
   <body>
     <div id="root"></div>
