@@ -8,6 +8,7 @@ import { EventCatalogPage, EventDetailPage } from './catalog/EventCatalogPage'
 import { BookingHistoryPage } from './bookings/BookingHistoryPage'
 import { AdminEventsPage } from './admin/AdminEventsPage'
 import { ThemeProvider } from './theme/ThemeContext'
+import { ThemeToggle } from './components/ThemeToggle'
 
 function Protected({ admin = false }: { admin?: boolean }) {
   const { identity } = useAuth()
@@ -31,7 +32,7 @@ function AppShell() {
     <header className="site-header"><div className="header-inner">
       <Link to="/app" className="brand"><span className="brand-mark">✦</span> EventBook</Link>
       <nav aria-label="Main navigation" className="desktop-nav">{nav}</nav>
-      <div className="header-actions"><span className="role-badge">{identity?.role === 'ADMIN' ? 'Admin' : 'Member'}</span>
+      <div className="header-actions"><ThemeToggle /><span className="role-badge">{identity?.role === 'ADMIN' ? 'Admin' : 'Member'}</span>
         <button className="text-button" onClick={signOut}>Log out</button>
         <button className="menu-button" aria-label="Toggle menu" aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>☰</button>
       </div>

@@ -1,7 +1,7 @@
 import { createContext, useContext } from 'react'
 
 export type Theme = 'light' | 'dark'
-export type ThemeState = { theme: Theme }
+export type ThemeState = { theme: Theme; toggleTheme: () => void }
 
 // Only the theme preference is kept in localStorage; it is independent of the signed-in session.
 export const THEME_STORAGE_KEY = 'eventbook.theme'
@@ -12,6 +12,15 @@ export function readStoredTheme(): Theme {
     return localStorage.getItem(THEME_STORAGE_KEY) === 'dark' ? 'dark' : 'light'
   } catch {
     return 'light'
+  }
+}
+
+/** Saves the preference; when storage is unavailable the theme still applies for this visit. */
+export function storeTheme(theme: Theme) {
+  try {
+    localStorage.setItem(THEME_STORAGE_KEY, theme)
+  } catch {
+    // Storage can be disabled or full.
   }
 }
 
