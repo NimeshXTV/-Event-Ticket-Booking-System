@@ -66,7 +66,7 @@ describe('my booking history', () => {
     await openHistory(fetchMock)
     const card = await screen.findByRole('article')
     expect(within(card).getByText('Past Jazz Night')).toBeInTheDocument()
-    expect(within(card).getByText(/City Hall · 1 Mar 2027/)).toBeInTheDocument()
+    expect(within(card).getByText(/City Hall · 2 Mar 2027, 12:00 AM IST/)).toBeInTheDocument()
     expect(within(card).getByText('Cancelled')).toBeInTheDocument()
     expect(within(card).getByText(/₹\s?2,998/)).toBeInTheDocument()
     expect(within(card).getByText(/Cancelled 12 Dec 2026/)).toBeInTheDocument()
