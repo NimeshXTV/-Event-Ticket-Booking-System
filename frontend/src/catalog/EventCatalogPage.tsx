@@ -6,6 +6,7 @@ import { useAuth } from '../auth/auth-state'
 import { ApiError } from '../api/client'
 import { useModalFocus } from '../components/useModalFocus'
 import { EVENT_CATEGORIES } from '../events/categories'
+import { formatIst } from '../time/ist'
 
 type EventSummary = {
   id: number
@@ -60,11 +61,6 @@ const sortOptions = [
   { value: 'name:asc', label: 'Name: A to Z' },
   { value: 'name:desc', label: 'Name: Z to A' },
 ]
-
-const formatDate = (startsAt: string) => new Intl.DateTimeFormat('en-GB', {
-  timeZone: 'UTC', day: 'numeric', month: 'short', year: 'numeric',
-  hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
-}).format(new Date(startsAt))
 
 const formatPrice = (price: number) => new Intl.NumberFormat('en-IN', {
   style: 'currency', currency: 'INR',
@@ -194,7 +190,7 @@ function EventCard({ event, observedAt, onBook }: { event: EventSummary; observe
     <div className="event-card-body">
       <span className="event-category">{event.category}</span>
       <h2><Link to={`/events/${event.id}`} aria-label={`View details for ${event.name}`}>{event.name}</Link></h2>
-      <p className="event-meta"><time dateTime={event.startsAt}>{formatDate(event.startsAt)} UTC</time></p>
+      <p className="event-meta"><time dateTime={event.startsAt}>{formatIst(event.startsAt)}</time></p>
       <p className="event-meta">{event.venue}</p>
       <div className="event-card-footer">
         <div><strong>{formatPrice(event.ticketPrice)}</strong>
@@ -351,7 +347,7 @@ export function EventDetailPage() {
       <div className="event-detail-content">
         <span className="event-category">{details.data.category}</span>
         <h1>{details.data.name}</h1>
-        <p className="event-meta"><time dateTime={details.data.startsAt}>{formatDate(details.data.startsAt)} UTC</time></p>
+        <p className="event-meta"><time dateTime={details.data.startsAt}>{formatIst(details.data.startsAt)}</time></p>
         <p className="event-meta">{details.data.venue}</p>
         <strong className="event-detail-price">{formatPrice(details.data.ticketPrice)}</strong>
         <p className="event-seats">{availableSeatsLabel(details.data.availableSeats)}</p>

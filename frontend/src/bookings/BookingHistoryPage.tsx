@@ -3,6 +3,7 @@ import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { useAuth } from '../auth/auth-state'
 import { ApiError } from '../api/client'
 import { useModalFocus } from '../components/useModalFocus'
+import { formatIst } from '../time/ist'
 
 export type BookingHistoryItem = {
   id: number
@@ -21,10 +22,7 @@ const price = (amount: number) => new Intl.NumberFormat('en-IN', {
   style: 'currency', currency: 'INR',
 }).format(amount)
 
-const date = (value: string) => `${new Intl.DateTimeFormat('en-GB', {
-  timeZone: 'UTC', day: 'numeric', month: 'short', year: 'numeric',
-  hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
-}).format(new Date(value))} UTC`
+const date = formatIst
 
 type CancellationResponse = {
   id: number; userId: number; eventId: number; tickets: number; unitPrice: number;
