@@ -1,6 +1,10 @@
 # EventBook deployment (AWS, single EC2 instance)
 
-This runbook deploys EventBook to one EC2 instance with Docker Compose, using Amazon RDS for PostgreSQL. It was written for a short assessment deployment of about seven days with zero additional AWS cost, and it was validated locally on a production-like stack (see [Validation](#validation)). The deployment itself has not been performed yet.
+This runbook deploys EventBook to one EC2 instance with Docker Compose, using Amazon RDS for PostgreSQL. It was written for a short assessment deployment and validated locally on a production-like stack (see [Validation](#validation)). The owner reports that the application is live at https://eventbook.webs.vc, administrator authentication works, and 15 demonstration events are present. This documentation update did not access AWS; the validation below describes the earlier local production-like checks.
+
+## Production configuration
+
+This branch includes the existing Mailpit sandbox configuration from `feature/sandbox-email` (commit `c3bba6a`) in `deploy/compose.prod.yaml` and `deploy/.env.production.example`. It matches the documented assessment setup: Mailpit receives SMTP on the private Compose network, and its web inbox is bound only to the instance loopback interface. No server configuration was changed for this documentation update.
 
 ## Architecture
 
@@ -14,10 +18,11 @@ certbot ── renews the Let's Encrypt certificate through the webroot; Nginx r
 
 | Component | Where | Notes |
 |---|---|---|
-| Nginx 1.30 + React build | `eventbook-frontend` image | The only container with published ports (80 and 443) |
+| Nginx 1.30 + React build | `eventbook-frontend` image | The only container with public ports (80 and 443); Mailpit publishes its web inbox on loopback only |
 | Spring Boot backend, Java 21 | `eventbook-backend` image | Not published; reachable only on the Compose network |
 | Redis 7.4 | `redis:7.4-alpine` | 64 MB, `volatile-lru`, no persistence (it holds only the catalog cache) |
 | certbot 5.11.0 | `certbot/certbot:v5.11.0` | Writes certificates to a shared volume; no Docker socket |
+| Mailpit 1.27 | `axllent/mailpit:v1.27` | Sandbox SMTP and inbox; private, no external delivery |
 | PostgreSQL 17 | Amazon RDS `eventbook-db` | Private; TLS with certificate and host-name verification |
 
 Files: [`deploy/compose.prod.yaml`](../deploy/compose.prod.yaml), [`deploy/.env.production.example`](../deploy/.env.production.example), [`deploy/nginx/`](../deploy/nginx), [`deploy/rds/`](../deploy/rds), [`backend/Dockerfile`](../backend/Dockerfile), [`frontend/Dockerfile`](../frontend/Dockerfile) and `backend/src/main/resources/application-prod.properties`. The local development setup (`compose.yaml`, `application.properties`, Vite) is unchanged.
@@ -30,8 +35,9 @@ Files: [`deploy/compose.prod.yaml`](../deploy/compose.prod.yaml), [`deploy/.env.
 | redis | 128 MiB | 73 MiB (filled to its 64 MB maximum) | Evicts only expiring page entries; the catalog generation key has no TTL and is never evicted |
 | nginx | 64 MiB | 10 MiB | 2 worker processes |
 | certbot | 128 MiB | 75 MiB during a renewal | Idle between six-hourly checks |
+| mailpit | 64 MiB | 8 MiB | At most 500 messages, none older than 7 days |
 
-The limits total about 1.2 GiB, leaving room for Ubuntu and Docker. The database pool has at most 10 connections (2 idle), and the `eventbook_app` role is limited to 20 connections.
+The limits total about 1.3 GiB, leaving room for Ubuntu and Docker. The database pool has at most 10 connections (2 idle), and the `eventbook_app` role is limited to 20 connections.
 
 ## Health checks
 
@@ -58,7 +64,14 @@ The site is served at **`https://eventbook.webs.vc`**: a FreeDNS host name whose
 
 ## Email
 
-Booking confirmation and cancellation emails are sent through Gmail SMTP with an App Password from a dedicated Google account. Port 587 is used with STARTTLS required and the server certificate checked; EC2 blocks port 25 by default. Gmail allows about 500 recipients a day, and `NOTIFICATION_FROM` must be the Gmail address. Bookings never depend on SMTP: emails are written to the outbox in the booking transaction and retried up to five times (after 1, 5, 15 and 60 minutes), and the retry state survives restarts.
+**The hosted assessment uses sandbox email delivery.** Booking confirmation and cancellation emails are delivered to a Mailpit container on the same instance, never to real inboxes, so dummy addresses such as `reviewer@example.test` work. No external email account or credentials are involved.
+- **Unchanged behaviour:** bookings never depend on SMTP. Emails are written to the outbox in the booking transaction, sent asynchronously and retried up to five times (after 1, 5, 15 and 60 minutes), and the retry state survives restarts.
+- **Private:** Mailpit's SMTP port (1025) is reachable only on the Compose network. Its web inbox is published on the instance's loopback interface only (`127.0.0.1:8025`), so it is reached through an SSH tunnel:
+  ```sh
+  ssh -L 8025:127.0.0.1:8025 ubuntu@<IP>      # then open http://localhost:8025 on the workstation
+  ```
+- **TLS and authentication:** the backend connects to Mailpit with plain SMTP and no authentication. That is confined to the private Compose network on one instance, and the messages leave nowhere. The settings are fixed in `compose.prod.yaml`. The `prod` profile still defaults to authenticated SMTP with STARTTLS required, so a real provider can be restored by setting the `SMTP_*` values there. RDS TLS and public HTTPS are unaffected.
+- **Retention:** at most 500 messages, none older than 7 days, stored on the `mailpit-data` volume so they survive restarts.
 
 ## Deployment steps
 
@@ -108,7 +121,7 @@ openssl rand -base64 32      # paste the output as JWT_SECRET
 nano .env.production
 ```
 
-Fill in `EVENTBOOK_VERSION=<V>`, `PUBLIC_HOST=eventbook.webs.vc` (already set in the template), the RDS endpoint, the `eventbook_app` password, the Gmail address and App Password, and the JWT secret. For the first start only, set `ADMIN_PROVISIONING_ENABLED=true` with `ADMIN_NAME`, `ADMIN_EMAIL` and a strong `ADMIN_PASSWORD`. Never commit or copy this file anywhere else.
+Fill in `EVENTBOOK_VERSION=<V>`, `PUBLIC_HOST=eventbook.webs.vc` (already set in the template), the RDS endpoint, the `eventbook_app` password and the JWT secret. No SMTP credentials are needed (sandbox email). For the first start only, set `ADMIN_PROVISIONING_ENABLED=true` with `ADMIN_NAME`, `ADMIN_EMAIL` and a strong `ADMIN_PASSWORD`. Never commit or copy this file anywhere else.
 
 Every command below uses the same prefix; define it once per shell:
 
@@ -157,7 +170,7 @@ Provisioning never changes an existing account, so this only removes the passwor
 
 ### 9. Verify
 
-- Register a customer, sign in, book an event and cancel it. Check that the confirmation and cancellation emails arrive in a real inbox, and check the spam folder.
+- Register a customer with a dummy address, sign in, book an event and cancel it. Check that both emails appear in the Mailpit inbox through the SSH tunnel.
 - Refresh deep links such as `/events/<id>` and `/admin`; they must load.
 - `dc ps` shows every service running, with the backend, Redis and Nginx healthy. `docker stats --no-stream` shows memory within the limits.
 - `dc exec certbot certbot renew --dry-run` succeeds.
@@ -180,7 +193,7 @@ Each release is tagged with its git commit, and earlier images stay on the insta
 ## Teardown
 
 ```sh
-dc down -v                                   # removes the containers, the certificate volume and the cache
+dc down -v                                   # removes containers, certificates, cache and Mailpit inbox data
 docker image rm eventbook-backend:<V> eventbook-frontend:<V>
 ```
 
@@ -188,12 +201,13 @@ The EC2 instance, RDS database and any snapshots are deleted in the AWS console 
 
 ## Validation
 
-Validated on 2026-12-13 against a local production-like stack: the production images and `compose.prod.yaml`, plus a test-only override. The override added a TLS PostgreSQL 17 with its own CA, Mailpit, and Pebble (Let's Encrypt's test CA). The certificate flow was first validated with an IP-address certificate and then, after the switch to the host name, with a host-name certificate.
+Validated on 2026-12-13 against a local production-like stack: the production images and `compose.prod.yaml`, plus a test-only override. The initial override added a TLS PostgreSQL 17 with its own CA, Mailpit, and Pebble (Let's Encrypt's test CA). Mailpit was then added to the production Compose configuration and its sandbox delivery was checked separately, as noted below. The certificate flow was first validated with an IP-address certificate and then, after the switch to the host name, with a host-name certificate.
 - **Backend startup:** startup fails with a wrong CA, a host name not in the certificate, or a missing secret. With the right CA, Flyway applied V1–V6 as `eventbook_app` over TLS 1.3.
 - **Certificates:** bootstrap mode served only the ACME challenge and `503`. A certificate for `eventbook.webs.vc` was issued through the webroot with no profile requested, and Nginx switched to application mode by itself. (Pebble chose its 6-day profile for the first order and its 90-day profile for the renewal; Let's Encrypt applies its default profile when none is requested.) HTTPS by IP address was refused at the handshake. An ordinary renewal check was not yet due, and a forced renewal was picked up and served without a restart.
 - **End to end:** registration, sign-in, administrator rights, event creation, booking, an idempotent retry, cancellation, seat counts, Redis caching, and both emails.
 - **Nginx:** single-page routing, cache headers, hidden management paths, and a sign-in rate limit that forged `X-Forwarded-For` headers cannot avoid. The Content-Security-Policy produced no violations in Chrome on any page in either theme, including an external https cover.
+- **Sandbox email:** with only the production Mailpit settings (no test overrides), both emails arrived; Mailpit's SMTP port was not reachable from the host and its inbox was bound to `127.0.0.1`; messages survived Mailpit restarts.
 - **Outages:** with SMTP down, bookings succeeded, readiness stayed `UP` and the email was delivered after a retry. With Redis down, the catalog was served from PostgreSQL. With PostgreSQL down, readiness turned `DOWN` and the backend recovered when the database returned. After a crash, the restart policy brought the backend back.
 - **Redis eviction:** under memory pressure the generation key survived more than 200,000 evictions.
 
-**Not validated locally:** real Let's Encrypt issuance (including the shared `webs.vc` rate limit) and public DNS resolution, Gmail delivery, Amazon RDS itself, and performance on a t3.small. These are checked during deployment (steps 6–9).
+**Evidence boundary:** the local production-like validation above did not test real Let's Encrypt issuance, public DNS, Amazon RDS or t3.small performance. The owner subsequently reported a live deployment and working administrator authentication. This update did not independently repeat those checks or run a scale load test.

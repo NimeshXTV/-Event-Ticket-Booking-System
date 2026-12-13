@@ -3,7 +3,8 @@
 #
 #   docker compose --env-file .env.production -f compose.prod.yaml up -d
 #
-# Only Nginx publishes ports. PostgreSQL is Amazon RDS (TLS, verify-full); Redis is internal.
+# Only Nginx publishes public ports. PostgreSQL is Amazon RDS (TLS, verify-full); Redis is internal.
+# Email is a sandbox: Mailpit on the private Compose network, inbox reachable only through SSH.
 name: eventbook
 
 x-logging: &logging
@@ -44,11 +45,17 @@ services:
       DB_USER: ${DB_USER:?set DB_USER}
       DB_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD}
       REDIS_HOST: redis
-      SMTP_HOST: ${SMTP_HOST:?set SMTP_HOST}
-      SMTP_PORT: ${SMTP_PORT:-587}
-      SMTP_USERNAME: ${SMTP_USERNAME:?set SMTP_USERNAME}
-      SMTP_PASSWORD: ${SMTP_PASSWORD:?set SMTP_PASSWORD}
-      NOTIFICATION_FROM: ${NOTIFICATION_FROM:?set NOTIFICATION_FROM}
+      # Sandbox email: the internal Mailpit container; nothing is delivered outside the instance.
+      # Plain SMTP without authentication is confined to this private Compose network. The prod
+      # profile still defaults to authenticated STARTTLS; RDS TLS and public HTTPS are unaffected.
+      SMTP_HOST: mailpit
+      SMTP_PORT: "1025"
+      SMTP_USERNAME: ""
+      SMTP_PASSWORD: ""
+      SMTP_AUTH: "false"
+      SMTP_STARTTLS: "false"
+      SMTP_STARTTLS_REQUIRED: "false"
+      NOTIFICATION_FROM: ${NOTIFICATION_FROM:-no-reply@eventbook.webs.vc}
       JWT_SECRET: ${JWT_SECRET:?set JWT_SECRET}
       JWT_ACCESS_TOKEN_LIFETIME: ${JWT_ACCESS_TOKEN_LIFETIME:-PT60M}
       ADMIN_PROVISIONING_ENABLED: ${ADMIN_PROVISIONING_ENABLED:-false}
@@ -58,6 +65,8 @@ services:
     depends_on:
       redis:
         condition: service_healthy
+      mailpit:
+        condition: service_started
     mem_limit: 900m
     healthcheck:
       test: ["CMD", "curl", "-fsS", "-o", "/dev/null", "http://127.0.0.1:8080/actuator/health/readiness"]
@@ -82,6 +91,26 @@ services:
       retries: 5
     logging: *logging
 
+  mailpit:
+    image: axllent/mailpit:v1.27
+    restart: unless-stopped
+    # Sandbox inbox for the hosted assessment. SMTP (1025) is reachable only on the Compose network;
+    # the web inbox is published on the instance's loopback interface only, for an SSH tunnel:
+    #   ssh -L 8025:127.0.0.1:8025 ubuntu@<instance>   then open http://localhost:8025
+    # Retention is bounded: at most 500 messages, none older than 7 days.
+    environment:
+      MP_DATABASE: /data/mailpit.db
+      MP_MAX_MESSAGES: "500"
+      MP_MAX_AGE: 7d
+      MP_SMTP_DISABLE_RDNS: "true"
+      MP_DISABLE_VERSION_CHECK: "true"
+    volumes:
+      - mailpit-data:/data
+    ports:
+      - "127.0.0.1:8025:8025"
+    mem_limit: 64m
+    logging: *logging
+
   certbot:
     image: certbot/certbot:v5.11.0
     restart: unless-stopped
@@ -99,3 +128,4 @@ services:
 volumes:
   letsencrypt:
   acme-webroot:
+  mailpit-data:
