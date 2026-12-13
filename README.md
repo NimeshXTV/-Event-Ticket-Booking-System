@@ -79,13 +79,8 @@ All 29 screenshots, including registration, search, confirmation, the sold-out s
 
 ## Architecture
 
-```mermaid
-flowchart LR
-    SPA["React SPA"] -- "/api + Bearer JWT" --> API["Spring Boot modular monolith<br/>auth · event · booking · notification"]
-    API --> PG[("PostgreSQL<br/>Flyway V1–V6")]
-    API -- "catalog cache-aside" --> RD[("Redis")]
-    API -- "outbox worker" --> SMTP["SMTP / Mailpit"]
-```
+<img width="1536" height="1024" alt="EventBook System Architecture Diagram" src="https://github.com/user-attachments/assets/fef575ce-3f1d-4aa9-a192-883551e49bf8" />
+
 
 The backend is one Spring Boot application split into feature packages that talk through narrow interfaces. A booking runs as one PostgreSQL transaction, which:
 1. locks the event row
