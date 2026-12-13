@@ -4,6 +4,11 @@ EventBook is a full-stack event ticket booking application built for the Incubyt
 - **Customers** can discover upcoming events, book tickets safely under concurrent demand, review their bookings and cancel them, and receive confirmation and cancellation emails.
 - **Administrators** can create, edit, extend and delete events.
 
+## Live Application & Project Showcase
+
+- **Live Application:** [EventBook](https://eventbook.webs.vc)
+- **Project Showcase:** [Watch on YouTube](https://youtu.be/JfdB3sK7E2g)
+
 The backend is Java 21 and Spring Boot; Incubyte Careers approved this choice of language and framework by email. The frontend is React and TypeScript. The backend was developed test-first (Red-Green-Refactor) on feature branches; where the history departs from that process, it is disclosed under [My AI Usage](#my-ai-usage).
 
 ![EventBook event catalog](docs/screenshots/04-event-catalog.png)
