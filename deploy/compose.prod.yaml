@@ -85,7 +85,8 @@ services:
   certbot:
     image: certbot/certbot:v5.11.0
     restart: unless-stopped
-    # Checks every 6 hours; Let's Encrypt's renewal information (ARI) decides when to renew.
+    # Renews the eventbook certificate (host name, 90-day Let's Encrypt certificate). Checks every
+    # 6 hours; Let's Encrypt's renewal information (ARI) decides when to renew.
     # Nginx notices the new certificate on the shared volume and reloads itself.
     entrypoint: ["/bin/sh", "-c", "trap exit TERM; while :; do certbot renew --webroot -w /var/www/acme --no-random-sleep-on-renew; sleep 6h & wait $$!; done"]
     volumes:
