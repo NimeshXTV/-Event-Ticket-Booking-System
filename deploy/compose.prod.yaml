@@ -1,0 +1,101 @@
+# EventBook production stack for a single EC2 instance (t3.small, 2 GiB RAM + 2 GiB swap).
+# Images are built on a workstation and loaded onto the server; nothing is built here.
+#
+#   docker compose --env-file .env.production -f compose.prod.yaml up -d
+#
+# Only Nginx publishes ports. PostgreSQL is Amazon RDS (TLS, verify-full); Redis is internal.
+name: eventbook
+
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+
+services:
+  nginx:
+    image: eventbook-frontend:${EVENTBOOK_VERSION:?set EVENTBOOK_VERSION}
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      PUBLIC_HOST: ${PUBLIC_HOST:?set PUBLIC_HOST}
+    volumes:
+      - letsencrypt:/etc/letsencrypt:ro
+      - acme-webroot:/var/www/acme:ro
+    depends_on:
+      - backend
+    mem_limit: 64m
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1/nginx-health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    logging: *logging
+
+  backend:
+    image: eventbook-backend:${EVENTBOOK_VERSION:?set EVENTBOOK_VERSION}
+    restart: unless-stopped
+    environment:
+      DB_HOST: ${DB_HOST:?set DB_HOST}
+      DB_PORT: ${DB_PORT:-5432}
+      DB_NAME: ${DB_NAME:?set DB_NAME}
+      DB_USER: ${DB_USER:?set DB_USER}
+      DB_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD}
+      REDIS_HOST: redis
+      SMTP_HOST: ${SMTP_HOST:?set SMTP_HOST}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_USERNAME: ${SMTP_USERNAME:?set SMTP_USERNAME}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:?set SMTP_PASSWORD}
+      NOTIFICATION_FROM: ${NOTIFICATION_FROM:?set NOTIFICATION_FROM}
+      JWT_SECRET: ${JWT_SECRET:?set JWT_SECRET}
+      JWT_ACCESS_TOKEN_LIFETIME: ${JWT_ACCESS_TOKEN_LIFETIME:-PT60M}
+      ADMIN_PROVISIONING_ENABLED: ${ADMIN_PROVISIONING_ENABLED:-false}
+      ADMIN_NAME: ${ADMIN_NAME:-}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+    depends_on:
+      redis:
+        condition: service_healthy
+    mem_limit: 900m
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "-o", "/dev/null", "http://127.0.0.1:8080/actuator/health/readiness"]
+      interval: 15s
+      timeout: 5s
+      retries: 4
+      start_period: 90s
+    logging: *logging
+
+  redis:
+    image: redis:7.4-alpine
+    restart: unless-stopped
+    # Cache only: no persistence. volatile-lru evicts only expiring page entries, never the
+    # catalog generation key (which has no TTL), so invalidation stays correct under memory pressure.
+    command: ["redis-server", "--maxmemory", "64mb", "--maxmemory-policy", "volatile-lru",
+              "--save", "", "--appendonly", "no"]
+    mem_limit: 128m
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 15s
+      timeout: 3s
+      retries: 5
+    logging: *logging
+
+  certbot:
+    image: certbot/certbot:v5.11.0
+    restart: unless-stopped
+    # Renews the eventbook certificate (host name, 90-day Let's Encrypt certificate). Checks every
+    # 6 hours; Let's Encrypt's renewal information (ARI) decides when to renew.
+    # Nginx notices the new certificate on the shared volume and reloads itself.
+    entrypoint: ["/bin/sh", "-c", "trap exit TERM; while :; do certbot renew --webroot -w /var/www/acme --no-random-sleep-on-renew; sleep 6h & wait $$!; done"]
+    volumes:
+      - letsencrypt:/etc/letsencrypt
+      - acme-webroot:/var/www/acme
+    # Measured peak during issuance and renewal: about 75 MiB.
+    mem_limit: 128m
+    logging: *logging
+
+volumes:
+  letsencrypt:
+  acme-webroot:

@@ -2,7 +2,7 @@
 
 EventBook is a React single-page application backed by a Spring Boot modular monolith. PostgreSQL is the single source of truth. Redis caches the upcoming-events catalog, and an SMTP server delivers booking emails from a transactional outbox. This document describes how the pieces fit together, why each decision was made, and what it costs.
 
-The system was built for an assessment and has been verified locally and in CI. It has not been load-tested or deployed to production. The design choices below aim at correctness under concurrency, not at a particular scale.
+The system was built for an assessment and has been verified locally and in CI. A production setup for a single AWS EC2 instance is described in [deployment.md](deployment.md); it has been validated locally but not yet deployed or load-tested. The design choices below aim at correctness under concurrency, not at a particular scale.
 
 ## System overview
 
@@ -166,12 +166,18 @@ A scheduled worker polls every `NOTIFICATION_POLL_INTERVAL_MS` (default 5 second
 
 `GET /actuator/health` is public and returns only the overall status and the liveness and readiness group names. Component details, other actuator endpoints and the OpenAPI document require authentication.
 
-The overall status includes the database, Redis and SMTP health indicators. A Redis or SMTP outage therefore reports `DOWN` (Spring Boot's default for that status is `503`; this outage case is not covered by an automated test), even though bookings keep working without Redis and email is retried later. How to use liveness and readiness in a real deployment is deferred.
+The overall status includes the database, Redis and SMTP health indicators, so a Redis or SMTP outage reports `DOWN` with `503`, even though bookings keep working without Redis and email is retried later. `HealthProbeTest` covers this case.
+
+`GET /actuator/health/liveness` and `GET /actuator/health/readiness` are also public and return only a status:
+- **Liveness:** the process state only.
+- **Readiness:** the readiness state plus PostgreSQL, the one dependency the application cannot serve without.
+- **Why:** container health checks use readiness. A Redis or SMTP outage keeps the application ready, and stays visible through the overall status and warning logs.
+- **Trade-off:** probe responses reveal nothing beyond `UP` or `DOWN`, but anyone who can reach the backend port can read them. In the production setup only Nginx is published, and it does not proxy `/actuator`.
 
 ## What is deliberately not here
 
 - No microservices, message broker, or separate read store.
-- No horizontal scaling tests, rate limiting, refresh tokens, or real-time updates between sessions.
-- No deployment configuration: the repository runs locally with Docker Compose and builds in GitHub Actions.
+- No horizontal scaling tests, application-level rate limiting (the production Nginx limits sign-in attempts), refresh tokens, or real-time updates between sessions.
+- One deployment target only: a single EC2 instance with Docker Compose ([deployment.md](deployment.md)). No orchestration, load balancer or managed cache.
 
 These were left out to keep the system simple and verifiable, not because the problems are solved.

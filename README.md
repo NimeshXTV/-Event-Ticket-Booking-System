@@ -17,6 +17,7 @@ The backend is Java 21 and Spring Boot; Incubyte Careers approved this choice of
 - [Repository structure](#repository-structure)
 - [Running locally](#running-locally)
 - [Configuration](#configuration)
+- [Deployment](#deployment)
 - [API](#api)
 - [Testing](#testing)
 - [Engineering decisions and trade-offs](#engineering-decisions-and-trade-offs)
@@ -228,6 +229,18 @@ Every variable is listed in [`.env.example`](.env.example) and mapped in `backen
 - **Recommended deployment:** serve the built frontend and reverse-proxy `/api` from the same origin.
 - **Separate origin:** the backend has **no CORS configuration**, so serving the frontend from a different origin would need CORS support added to the backend.
 
+## Deployment
+
+The repository includes a production setup for a single AWS EC2 instance with Amazon RDS PostgreSQL. It has been validated locally on a production-like stack but **not yet deployed**. The full runbook, with build, transfer, certificate, rollback and teardown steps, is in [docs/deployment.md](docs/deployment.md).
+
+- **Containers:** Nginx serves the React build and proxies `/api` from the same origin; the Spring Boot backend, Redis and certbot run alongside it under Docker Compose ([`deploy/compose.prod.yaml`](deploy/compose.prod.yaml)). Only Nginx publishes ports.
+- **Images:** built on a workstation for `linux/amd64` and loaded onto the server; nothing is built on the instance.
+- **Configuration:** `application-prod.properties` (the `prod` profile) connects to RDS over TLS with `verify-full` and requires every secret from the environment. It also disables Swagger and OpenAPI. Settings come from an untracked `.env.production` on the server ([template](deploy/.env.production.example)).
+- **Database:** a least-privilege `eventbook_app` role ([SQL](deploy/rds/eventbook-app-role.sql)); Flyway migrates its own schema at startup.
+- **HTTPS:** served at `https://eventbook.webs.vc` (a FreeDNS host name) with a free Let's Encrypt certificate, renewed automatically. No application route is reachable until the certificate is installed.
+- **Email:** Gmail SMTP with an App Password, STARTTLS required.
+- **Health:** anonymous liveness and readiness probes. Readiness depends only on PostgreSQL, so Redis and SMTP outages do not mark the application unavailable; the overall health still reports them.
+
 ## API
 
 | Area | Endpoints |
@@ -250,14 +263,14 @@ Errors use ProblemDetail (`application/problem+json`). Request fields, validatio
 Run each command from the repository root:
 
 ```sh
-cd backend && ./mvnw verify                   # 97 tests + JaCoCo report (Docker must be running)
+cd backend && ./mvnw verify                   # 99 tests + JaCoCo report (Docker must be running)
 cd frontend && npm ci && npm run lint && npm test && npm run build
 cd frontend && npm run test:coverage          # 224 tests + V8 coverage report
 ```
 
 | | Tests | Lines | Branches | Statements / instructions | Functions / methods |
 |---|---|---|---|---|---|
-| Backend (JaCoCo) | 97 | 96.0% | 81.3% | 96.5% | 97.3% |
+| Backend (JaCoCo) | 99 | 96.0% | 81.3% | 96.5% | 97.3% |
 | Frontend (Vitest V8) | 224 | 98.07% | 92.90% | 96.42% | 95.73% |
 
 The backend tests run the full application against real PostgreSQL and Redis containers, including concurrency tests for overselling, cancellation, idempotency and outbox claims. Coverage is reported, not enforced.
@@ -277,22 +290,22 @@ Reports are written to `backend/target/site/jacoco/index.html` and `frontend/cov
 - **Theme as CSS tokens:** the dark theme is one block of semantic colour tokens and overrides keyed on `data-theme="dark"`, so the light styles stay unchanged and no styling library was added. An inline script in `index.html` applies the saved theme before the bundle loads to avoid a light flash. The trade-off is that new components need a matching dark rule.
 - **Bundled cover photographs:** ten WebP photographs from Wikimedia Commons (about 1 MB in total) ship with the frontend rather than being fetched from a third party at runtime. Their sources, authors and licences are in [frontend/src/assets/covers/ATTRIBUTION.md](frontend/src/assets/covers/ATTRIBUTION.md) and on the public `/credits` page, whose data a test keeps in step with that file.
 - **Stateless JWT:** no server-side sessions. There are no refresh tokens or revocation, so a token stays valid until it expires.
-- **Token in `sessionStorage`:** a reload keeps the user signed in. Only the token is stored; role and expiry are read from its claims on every load, so a reload never extends the session, and an expired or malformed token is discarded. The cost is that any script running on the page can read the token, so a cross-site scripting flaw could steal it until it expires. React escapes rendered text and the app does not inject raw HTML, but no Content Security Policy is configured. An HttpOnly cookie would avoid this exposure, but it needs CSRF protection and backend changes, which are out of scope. Storage is per tab and is normally cleared when the tab closes, but a browser that restores sessions can bring it back, so closing a tab is not a guaranteed logout. Use **Log out** on shared computers.
+- **Token in `sessionStorage`:** a reload keeps the user signed in. Only the token is stored; role and expiry are read from its claims on every load, so a reload never extends the session, and an expired or malformed token is discarded. The cost is that any script running on the page can read the token, so a cross-site scripting flaw could steal it until it expires. React escapes rendered text and the app does not inject raw HTML, and the production Nginx sends a Content-Security-Policy that allows only same-origin scripts plus the hashed inline theme script. The local Vite server sends no policy. An HttpOnly cookie would avoid this exposure, but it needs CSRF protection and backend changes, which are out of scope. Storage is per tab and is normally cleared when the tab closes, but a browser that restores sessions can bring it back, so closing a tab is not a guaranteed logout. Use **Log out** on shared computers.
 
 ## Known limitations
 
 - **Admin listing:** the admin page lists only upcoming, non-deleted events, so started, past and deleted events cannot be managed from the UI.
 - **Security gaps:**
-  - no login rate limiting
+  - login rate limiting exists only in the production Nginx configuration (10 requests per minute per client address), not in the application
   - registration reveals whether an email address already has an account (`409`)
   - no password reset or email verification
 - **Validation messages:** server validation errors are generic. Field-level messages come from client-side checks.
 - **No live updates between sessions:** another open session sees changes on its next refetch.
 - **Housekeeping:** expired idempotency records are not cleaned up on a schedule. Failed emails stay `FAILED`, with no replay tool.
-- **Health endpoint:** it includes Redis and mail health, so a Redis or SMTP outage reports `DOWN` while bookings still work. Liveness and readiness configuration is deferred.
-- **Swagger UI:** requires authentication.
+- **Health endpoint:** the overall status includes Redis and mail health, so a Redis or SMTP outage reports `DOWN` while bookings still work. Container health checks use the readiness probe, which depends only on PostgreSQL.
+- **Swagger UI:** requires authentication, and is disabled in the production profile.
 - **Accessibility:** dialogs keep focus inside them, but no screen reader was tested and the page behind a dialog is not made inert. See the [test report](docs/test-report.md#accessibility-and-responsive-checks).
-- **No deployment configuration:** the project is verified locally and in CI only. It has not been deployed or load-tested.
+- **Not yet deployed:** the production configuration has been validated locally (see [docs/deployment.md](docs/deployment.md#validation)), but not on AWS, and the system has not been load-tested at scale.
 
 ## My AI Usage
 
