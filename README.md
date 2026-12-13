@@ -237,7 +237,7 @@ The repository includes a production setup for a single AWS EC2 instance with Am
 - **Images:** built on a workstation for `linux/amd64` and loaded onto the server; nothing is built on the instance.
 - **Configuration:** `application-prod.properties` (the `prod` profile) connects to RDS over TLS with `verify-full` and requires every secret from the environment. It also disables Swagger and OpenAPI. Settings come from an untracked `.env.production` on the server ([template](deploy/.env.production.example)).
 - **Database:** a least-privilege `eventbook_app` role ([SQL](deploy/rds/eventbook-app-role.sql)); Flyway migrates its own schema at startup.
-- **HTTPS:** a free Let's Encrypt certificate for the public IP address (short-lived profile), renewed automatically. No application route is reachable until the certificate is installed.
+- **HTTPS:** served at `https://eventbook.webs.vc` (a FreeDNS host name) with a free Let's Encrypt certificate, renewed automatically. No application route is reachable until the certificate is installed.
 - **Email:** Gmail SMTP with an App Password, STARTTLS required.
 - **Health:** anonymous liveness and readiness probes. Readiness depends only on PostgreSQL, so Redis and SMTP outages do not mark the application unavailable; the overall health still reports them.
 

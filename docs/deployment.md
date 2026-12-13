@@ -45,11 +45,16 @@ A Redis or SMTP outage keeps readiness `UP`, because the catalog falls back to P
 
 ## HTTPS
 
-The site uses a free, trusted Let's Encrypt certificate for the instance's public IPv4 address, with no domain name.
-- **Issuance:** HTTP-01 validation through the Nginx webroot, using certbot's `--ip-address` and the `shortlived` profile, which Let's Encrypt requires for IP-address certificates. Certificates are valid for about six days.
-- **Renewal:** the certbot container runs `certbot renew` every six hours. The timing comes from Let's Encrypt's renewal information (ARI), and renewals made that way are exempt from rate limits. Nginx checks the certificate every 60 seconds and reloads gracefully when it changes.
+The site is served at **`https://eventbook.webs.vc`**: a FreeDNS host name whose A record points to the instance's public IPv4 address (15.252.71.3). It uses a free, trusted Let's Encrypt certificate for that host name.
+- **Issuance:** standard HTTP-01 validation through the Nginx webroot (`certbot certonly --webroot -d eventbook.webs.vc --cert-name eventbook`). This gives Let's Encrypt's default 90-day certificate, stored at `/etc/letsencrypt/live/eventbook/`.
+- **Renewal:** the certbot container runs `certbot renew` every six hours. The timing comes from Let's Encrypt's renewal information (ARI), normally about 30 days before expiry, and renewals made that way are exempt from rate limits. Nginx checks the certificate every 60 seconds and reloads gracefully when it changes.
 - **Before the first certificate:** Nginx runs in bootstrap mode. Port 80 serves only the ACME challenge and a `503` maintenance page, and nothing listens on port 443. Sign-in and the API are not reachable until a trusted certificate is installed.
-- **Dependencies and limits:** this relies on Let's Encrypt and on port 80 staying open. The certificate is tied to the IP address, so stopping and starting the instance (which changes an auto-assigned public IP) requires a new certificate and a new `PUBLIC_HOST`. Browsers do not apply HSTS to IP addresses, so the HTTP-to-HTTPS redirect is the enforcement. If IP certificates fail, the fallback is a free `sslip.io` host name (`15-252-71-3.sslip.io`) with a normal certificate; that needs a different `server_name` and certbot `-d` option.
+- **After issuance:** port 80 redirects every request to `https://eventbook.webs.vc` and still serves the ACME challenge for renewals. HTTPS requests for any other name, such as the bare IP address, are refused at the TLS handshake. Responses carry `Strict-Transport-Security: max-age=86400` (one day, without `includeSubDomains`).
+- **Dependencies and limits:**
+  - This relies on Let's Encrypt, on the FreeDNS record staying in place, and on port 80 staying open.
+  - Stopping and starting the instance changes an auto-assigned public IP, so the A record would then need updating.
+  - `webs.vc` is not on the Public Suffix List, so Let's Encrypt's limit of 50 new certificates per registered domain per week is shared with every other `webs.vc` user. The first issuance can therefore be refused with a `rateLimited` error; renewals are exempt.
+  - If that happens, wait and retry, or fall back to the IP-address certificate setup validated earlier in this phase (commit `34d7086`).
 
 ## Email
 
@@ -57,7 +62,7 @@ Booking confirmation and cancellation emails are sent through Gmail SMTP with an
 
 ## Deployment steps
 
-Run steps 1 and 2 on the workstation and the rest on the EC2 instance as `ubuntu`. `<IP>` is the instance's public IPv4 address.
+Run steps 1 and 2 on the workstation and the rest on the EC2 instance as `ubuntu`. `<IP>` is the instance's public IPv4 address (15.252.71.3), used for SSH; the site itself is `eventbook.webs.vc`.
 
 ### 1. Verify and build the images (workstation)
 
@@ -103,7 +108,7 @@ openssl rand -base64 32      # paste the output as JWT_SECRET
 nano .env.production
 ```
 
-Fill in `EVENTBOOK_VERSION=<V>`, `PUBLIC_HOST=<IP>`, the RDS endpoint, the `eventbook_app` password, the Gmail address and App Password, and the JWT secret. For the first start only, set `ADMIN_PROVISIONING_ENABLED=true` with `ADMIN_NAME`, `ADMIN_EMAIL` and a strong `ADMIN_PASSWORD`. Never commit or copy this file anywhere else.
+Fill in `EVENTBOOK_VERSION=<V>`, `PUBLIC_HOST=eventbook.webs.vc` (already set in the template), the RDS endpoint, the `eventbook_app` password, the Gmail address and App Password, and the JWT secret. For the first start only, set `ADMIN_PROVISIONING_ENABLED=true` with `ADMIN_NAME`, `ADMIN_EMAIL` and a strong `ADMIN_PASSWORD`. Never commit or copy this file anywhere else.
 
 Every command below uses the same prefix; define it once per shell:
 
@@ -117,7 +122,8 @@ dc config --quiet && echo "configuration valid"   # fails and names any missing 
 ```sh
 dc up -d
 dc ps                                        # backend becomes healthy after Flyway runs (about 30–60 s)
-curl -i http://<IP>/                         # expect 503 "EventBook is being set up"
+dig +short eventbook.webs.vc                 # must print the instance's public IPv4 address
+curl -i http://eventbook.webs.vc/            # expect 503 "EventBook is being set up"
 dc logs backend | grep -E "Successfully applied|Started BackendApplication"
 ```
 
@@ -127,21 +133,21 @@ First a dry run against the Let's Encrypt staging service (nothing is saved), th
 
 ```sh
 dc run --rm --entrypoint certbot certbot certonly --dry-run --webroot -w /var/www/acme \
-   --cert-name eventbook --ip-address <IP> --required-profile shortlived \
+   --cert-name eventbook -d eventbook.webs.vc \
    --agree-tos --email <your-email> --non-interactive
 dc run --rm --entrypoint certbot certbot certonly --webroot -w /var/www/acme \
-   --cert-name eventbook --ip-address <IP> --required-profile shortlived \
+   --cert-name eventbook -d eventbook.webs.vc \
    --agree-tos --email <your-email> --non-interactive
 dc logs nginx | grep eventbook-nginx         # expect "certificate changed, reloaded in app mode" within a minute
-curl -sI https://<IP>/ | head -1             # verified against the system trust store: HTTP/2 200
-curl -sI http://<IP>/login | grep -i location # https://<IP>/login
+curl -sI https://eventbook.webs.vc/ | head -1             # verified against the system trust store: HTTP/2 200
+curl -sI http://eventbook.webs.vc/login | grep -i location # https://eventbook.webs.vc/login
 ```
 
 Running certbot creates a Let's Encrypt account, and `--agree-tos` accepts its subscriber agreement; this is the operator's decision.
 
 ### 8. Finish administrator provisioning
 
-Sign in at `https://<IP>/login` as the administrator. Then set `ADMIN_PROVISIONING_ENABLED=false`, delete the `ADMIN_PASSWORD` value from `.env.production`, and recreate the backend:
+Sign in at `https://eventbook.webs.vc/login` as the administrator. Then set `ADMIN_PROVISIONING_ENABLED=false`, delete the `ADMIN_PASSWORD` value from `.env.production`, and recreate the backend:
 
 ```sh
 dc up -d backend
@@ -182,12 +188,12 @@ The EC2 instance, RDS database and any snapshots are deleted in the AWS console 
 
 ## Validation
 
-Validated on 2026-12-13 against a local production-like stack: the production images and `compose.prod.yaml`, plus a test-only override. The override added a TLS PostgreSQL 17 with its own CA, Mailpit, and Pebble (Let's Encrypt's test CA, with the same `shortlived` profile).
+Validated on 2026-12-13 against a local production-like stack: the production images and `compose.prod.yaml`, plus a test-only override. The override added a TLS PostgreSQL 17 with its own CA, Mailpit, and Pebble (Let's Encrypt's test CA). The certificate flow was first validated with an IP-address certificate and then, after the switch to the host name, with a host-name certificate.
 - **Backend startup:** startup fails with a wrong CA, a host name not in the certificate, or a missing secret. With the right CA, Flyway applied V1–V6 as `eventbook_app` over TLS 1.3.
-- **Certificates:** bootstrap mode served only the ACME challenge and `503`. An IP certificate was issued through the webroot, and Nginx switched to application mode by itself. A forced renewal was picked up and served without a restart.
+- **Certificates:** bootstrap mode served only the ACME challenge and `503`. A certificate for `eventbook.webs.vc` was issued through the webroot with no profile requested, and Nginx switched to application mode by itself. (Pebble chose its 6-day profile for the first order and its 90-day profile for the renewal; Let's Encrypt applies its default profile when none is requested.) HTTPS by IP address was refused at the handshake. An ordinary renewal check was not yet due, and a forced renewal was picked up and served without a restart.
 - **End to end:** registration, sign-in, administrator rights, event creation, booking, an idempotent retry, cancellation, seat counts, Redis caching, and both emails.
 - **Nginx:** single-page routing, cache headers, hidden management paths, and a sign-in rate limit that forged `X-Forwarded-For` headers cannot avoid. The Content-Security-Policy produced no violations in Chrome on any page in either theme, including an external https cover.
 - **Outages:** with SMTP down, bookings succeeded, readiness stayed `UP` and the email was delivered after a retry. With Redis down, the catalog was served from PostgreSQL. With PostgreSQL down, readiness turned `DOWN` and the backend recovered when the database returned. After a crash, the restart policy brought the backend back.
 - **Redis eviction:** under memory pressure the generation key survived more than 200,000 evictions.
 
-**Not validated locally:** real Let's Encrypt issuance, Gmail delivery, Amazon RDS itself, and performance on a t3.small. These are checked during deployment (steps 6–9).
+**Not validated locally:** real Let's Encrypt issuance (including the shared `webs.vc` rate limit) and public DNS resolution, Gmail delivery, Amazon RDS itself, and performance on a t3.small. These are checked during deployment (steps 6–9).
