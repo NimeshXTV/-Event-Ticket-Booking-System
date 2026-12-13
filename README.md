@@ -231,14 +231,14 @@ Every variable is listed in [`.env.example`](.env.example) and mapped in `backen
 
 ## Deployment
 
-The repository includes a production setup for a single AWS EC2 instance with Amazon RDS PostgreSQL. It has been validated locally on a production-like stack but **not yet deployed**. The full runbook, with build, transfer, certificate, rollback and teardown steps, is in [docs/deployment.md](docs/deployment.md).
+The application is deployed at **[https://eventbook.webs.vc](https://eventbook.webs.vc)**. The owner reports that administrator sign-in works and 15 demonstration events with unique cover images have been created. The AWS setup uses one EC2 instance, Amazon RDS PostgreSQL and Docker Compose; see [docs/deployment.md](docs/deployment.md) for the deployment design, operating steps and evidence boundaries.
 
-- **Containers:** Nginx serves the React build and proxies `/api` from the same origin; the Spring Boot backend, Redis and certbot run alongside it under Docker Compose ([`deploy/compose.prod.yaml`](deploy/compose.prod.yaml)). Only Nginx publishes ports.
+- **Containers:** Nginx serves the React build and proxies `/api` from the same origin; the Spring Boot backend, Redis and certbot run alongside it under Docker Compose ([`deploy/compose.prod.yaml`](deploy/compose.prod.yaml)). Only Nginx publishes public ports; the Mailpit web inbox is bound to the instance loopback interface.
 - **Images:** built on a workstation for `linux/amd64` and loaded onto the server; nothing is built on the instance.
 - **Configuration:** `application-prod.properties` (the `prod` profile) connects to RDS over TLS with `verify-full` and requires every secret from the environment. It also disables Swagger and OpenAPI. Settings come from an untracked `.env.production` on the server ([template](deploy/.env.production.example)).
 - **Database:** a least-privilege `eventbook_app` role ([SQL](deploy/rds/eventbook-app-role.sql)); Flyway migrates its own schema at startup.
 - **HTTPS:** served at `https://eventbook.webs.vc` (a FreeDNS host name) with a free Let's Encrypt certificate, renewed automatically. No application route is reachable until the certificate is installed.
-- **Email:** Gmail SMTP with an App Password, STARTTLS required.
+- **Email:** demonstration booking emails are captured in a private Mailpit inbox on the EC2 instance, not delivered to external mailboxes. SMTP stays on the internal Compose network; the inbox is bound to instance loopback and reached through an SSH tunnel. The production Compose configuration in this branch includes the same Mailpit sandbox settings used for the deployed assessment.
 - **Health:** anonymous liveness and readiness probes. Readiness depends only on PostgreSQL, so Redis and SMTP outages do not mark the application unavailable; the overall health still reports them.
 
 ## API
@@ -305,7 +305,7 @@ Reports are written to `backend/target/site/jacoco/index.html` and `frontend/cov
 - **Health endpoint:** the overall status includes Redis and mail health, so a Redis or SMTP outage reports `DOWN` while bookings still work. Container health checks use the readiness probe, which depends only on PostgreSQL.
 - **Swagger UI:** requires authentication, and is disabled in the production profile.
 - **Accessibility:** dialogs keep focus inside them, but no screen reader was tested and the page behind a dialog is not made inert. See the [test report](docs/test-report.md#accessibility-and-responsive-checks).
-- **Not yet deployed:** the production configuration has been validated locally (see [docs/deployment.md](docs/deployment.md#validation)), but not on AWS, and the system has not been load-tested at scale.
+- **Deployment evidence:** the owner reports the site is live and administrator sign-in works. The earlier local production-like tests are recorded in [docs/deployment.md](docs/deployment.md#validation); this documentation update did not access AWS or repeat deployment checks. No scale load test was performed.
 
 ## My AI Usage
 
@@ -317,7 +317,7 @@ AI tools did most of the planning, implementation and testing work in this repos
 |---|---|
 | **ChatGPT** | Requirements analysis and initial planning: working through the assessment brief, outlining the architecture, breaking the work into phases, and drafting handover instructions for Codex. |
 | **OpenAI Codex** | Refined the plan, then implemented the foundation and the features up to and including the catalog and booking UI: authentication, event management, discovery, booking and concurrency, idempotency, history and cancellation, catalog cache, email delivery, UI authentication, UI catalog and booking (pull requests #1–#10). It also implemented the booking history and cancellation UI commits audited in Phase 12A. Commits carry `Co-authored-by: Codex <codex@openai.com>`. |
-| **Claude Code (Claude Opus 5.5)** | Phase 12 onward: the Phase 12A TDD audit and corrective cycles, the Phase 12B admin UI, the Phase 12C landing page and end-to-end checkpoint, the Phase 13A quality audit and fixes (dialog focus containment, public health endpoint, CI and coverage tooling), and this documentation, its screenshots and the test report. Commits carry `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`. |
+| **Claude Code (Claude Opus 5.5)** | Phase 12 onward: the Phase 12A TDD audit and corrective cycles, Phase 12B admin UI, Phase 12C landing page and end-to-end checkpoint, Phase 13 quality work and documentation, and Phase 14 AWS deployment and Mailpit sandbox preparation. Commits carry `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`. |
 
 Up to commit `035684f`, 86 of the 125 non-merge commits carry the Codex trailer and 38 the Claude trailer. The remaining one, the initial commit `a6ebda9` ("initialize Spring Boot backend"), has no AI trailer because Nimesh created it manually: Nimesh generated the Spring Boot project with Spring Initializr, organised the `backend/` directory, and committed it. The technology and configuration choices behind it came out of earlier AI-assisted planning discussions, but no AI tool generated or committed this commit's content.
 
@@ -409,7 +409,7 @@ For me, AI should be a collaborator that strengthens my engineering capabilities
 
 ### Conversation records
 
-[prompts/](prompts/README.md) holds the record policy and the attribution correction note. The complete conversation records are **not yet added**: the ChatGPT planning conversation, the Codex sessions and the Claude Code sessions. They will be added before submission, unedited except for permitted redactions.
+[prompts/](prompts/README.md) contains native JSONL exports of the assessment-related Codex and Claude Code sessions, with permitted redactions and recorded export cutoffs. It also contains the owner-verified [231-message ChatGPT Planning Discussion](prompts/chatgpt/eventbook-chatgpt-history.md). That ChatGPT record was extracted by scrolling the live conversation with a Chrome DevTools script, then sanitized in a separate Codex session; it is browser-derived Markdown rather than a native ChatGPT export. The supplied file was copied unchanged. Original private records and backups remain preserved. See the [export method and verification notes](prompts/README.md#included-exports-and-verification).
 
 **Attribution:**
 - Claude-assisted commits end with `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`, after two empty lines.
